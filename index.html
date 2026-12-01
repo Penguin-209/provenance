@@ -548,15 +548,57 @@ const BADGE_CLS = {
   Mixed:'bg-labelcream border border-labelstroke text-brown',
   Hypothesis:'bg-card border border-date text-date'
 };
-const NAME_POOL = ['Evelin Wood','Sato Haruma','Mei Lin','James Chen','Hana Mori','David Okafor','Yuki Tan','Aisha Bello'];
-const NAME_POOL_ZH = ['伍伊芙琳','佐藤春马','林美','陈詹姆斯','森花','大卫·奥卡福','谷雪','阿伊莎·贝洛'];
-const COMMENT_BODIES = [
-  'I walked past this expecting a fragment and stayed for twenty minutes. The silk is almost transparent, so the bodhisattva is painted on both faces and seems to float inside the case. The moss-green streamers still hold their colour after eleven centuries.',
-  'Seeing a banner made to be carried outdoors, now sealed behind glass in London, is a strange kind of distance. The label gives 1919 as the year it entered the collection, but that is a registration date, not an arrival — and the route it took is still partly guesswork.'
-];
-const COMMENT_BODIES_ZH = [
-  '我本以为只是一件残片，却在展柜前驻足了二十分钟。绢薄得近乎透明，菩萨两面都绘有形象，仿佛悬浮在柜中；隔了十一个世纪，飘带的绿色依旧鲜活。',
-  '一件原本在户外仪仗中举持的幡，如今封存在伦敦的玻璃柜里，这种距离感很奇特。展签写 1919 年入藏，但那只是登记年份，并非抵达年份——它走过的路线，仍有一部分只能推测。'
+/* Two simulated positions per object: a visitor's close reading, then a provenance question.
+   Names and countries are fictional; outer array keyed to ARTIFACTS order. */
+const COMMENTS = [
+  [ // Silk Banner with a Bodhisattva
+    {name:"Elif Demir", nameZh:'艾莉芙·德米尔', country:"Turkey", countryZh:'土耳其',
+      en:"I came for the cave and stayed for the cloth. The silk is so thin the bodhisattva reads from both sides, and the moss-green streamers still have their colour after a thousand years. You can almost imagine it moving in a procession.",
+      zh:'我是为藏经洞而来的，最后却盯着这块绢布看了很久。绢薄到菩萨两面都能看见，绿色飘带过了一千年还留着颜色，几乎能想象它当年在仪仗里被举着前行的样子。'},
+    {name:"James Whitfield", nameZh:'詹姆斯·惠特菲尔德', country:"United Kingdom", countryZh:'英国',
+      en:"The label dates the banner's registration to 1919, but that is a paperwork date, not the date it reached London. The division of Stein's finds between India and Britain still has to be checked batch by batch. Until then, 'acquired in 1907' hides more than it explains.",
+      zh:'展签写这只幡 1919 年登记入藏，但那是文书日期，不是它抵达伦敦的日期。斯坦因采集品在英印之间的分配，仍需按批次逐项核对。在那之前，“1907 年取得”这句话掩盖的东西比它解释的还多。'}
+  ],
+  [ // Kang Hou Gui
+    {name:"Priya Raman", nameZh:'普莉娅·拉曼', country:"India", countryZh:'印度',
+      en:"What stops you is the inscription inside the base — a short text that anchors the vessel to King Wu and the campaign against the San Jian. On the outside, the beast-mask relief and those four ring feet make it feel less like a container than a statement cast in bronze.",
+      zh:'真正让人停下的是器底的铭文——短短几行字，把这件簋与周武王和伐三监的史实连在一起。再看外面的兽面纹和四只圈足，它不像一件容器，更像一句用青铜铸出来的宣告。'},
+    {name:"Nadia Farouk", nameZh:'娜迪娅·法鲁克', country:"Egypt", countryZh:'埃及',
+      en:"The official record says the gui is 'said to have been' from Huixian — that is hearsay, not an excavation. The chain between that claim and the first documented owner in the 20th century is completely missing. A vessel that speaks so clearly about the Zhou says almost nothing about how it left the ground.",
+      zh:'官方记录写它“据传出自”辉县——这是传闻，不是发掘记录。从这句话到二十世纪第一位有据可查的藏家之间，链条完全空缺。这件对周代史说得如此清楚的青铜器，对自己如何出土却几乎沉默。'}
+  ],
+  [ // The Admonitions Scroll
+    {name:"Léa Dubois", nameZh:'蕾娅·杜布瓦', country:"France", countryZh:'法国',
+      en:"Only nine scenes survive, and the scroll is shown just a few weeks a year. Standing in front of the 'spring silkworm' lines and the layers of collector seals, you realise you are looking at a copy that has itself become a record of Chinese collecting history.",
+      zh:'只存九段，每年展出不过几周。站在“春蚕吐丝”般的线条和层层叠叠的收藏印前面，你会意识到：眼前这件摹本，本身也已经变成了一部中国收藏史。'},
+    {name:"Chen Yuling", nameZh:'陈玉玲', country:"China", countryZh:'中国',
+      en:"Everyone can describe the Qianlong mounting; almost no one can say what happened in Beijing in 1900. The story that Johnson escorted a lady to safety and was given the scroll is family oral history, with no document behind it. A display limit of six weeks is sensible — but it cannot substitute for an archive.",
+      zh:'人人都能讲清乾隆的装裱，却几乎没人说得清 1900 年北京发生了什么。约翰逊护送女眷、获赠画卷的说法只是家族口述，没有文书佐证。一年只展六周是合理的保护举措——但它替代不了一份档案。'}
+  ],
+  [ // One of the David Vases
+    {name:"Mateo Silva", nameZh:'马特奥·席尔瓦', country:"Brazil", countryZh:'巴西',
+      en:"The cobalt blue is much deeper in person than in photographs, and the 1351 inscription turns the pair into something like a dated signature. The elephant ears and the crowded bands of dragons and peonies make the height of the vases feel even taller.",
+      zh:'实物上的钴蓝比照片深得多，1351 年的题记让这一对瓶子像留下了一个带日期的签名。象耳、层层叠叠的龙纹与牡丹纹，反而让瓶身显得更高。'},
+    {name:"Hana Sato", nameZh:'佐藤花', country:"Japan", countryZh:'日本',
+      en:"The inscription tells us who donated the pair in 1351; it tells us nothing about the six centuries before they reappeared on the market. The story of a monk in an eastern Beijing temple comes through a retelling that cannot be verified. A famous date can unfortunately make an unknown gap look smaller than it is.",
+      zh:'题记告诉我们 1351 年谁捐了这对瓶，却没有告诉我们它们重新出现在市场上之前的六百年。北京东城寺庙僧人的说法，来自一段无法核实的转述。一个著名的年代，反而容易让人低估那段空白的长度。'}
+  ],
+  [ // Seated Luohan Figure
+    {name:"David Okafor", nameZh:'大卫·奥卡福', country:"Nigeria", countryZh:'尼日利亚',
+      en:"It is life-size, and the face is not an idealised icon but something close to a portrait — the ears are long, the robe green, the hands unusually human. The openwork mountain base makes you forget the iron armature hidden inside until you read the label.",
+      zh:'它是等身大小，脸不是理想化的神像，倒像一尊真实的肖像：长耳、绿袍，双手尤其像人的手。镂空的山形座让你几乎忘了里面还藏着铁骨架，直到读了展签才想起来。'},
+    {name:"Klara Vogel", nameZh:'克拉拉·沃格尔', country:"Germany", countryZh:'德国',
+      en:"The record cannot say which cave this figure came from, and Perzynski's account of visiting 'ruins' in 1912 is disputed. The group was sold off piece by piece to museums in several countries. A virtual reunion is useful, but it should be labelled as a reconstruction, not as the original hall.",
+      zh:'记录说不清这尊像究竟出自哪个洞窟，佩尔津斯基 1912 年探访“废墟”的叙述也存在争议。整组造像被一件件卖给了几个国家的博物馆。虚拟复原很有价值，但应当标明那是重建，而不是原来的罗汉堂。'}
+  ],
+  [ // Sancai Bactrian Camel
+    {name:"Noor Al-Farsi", nameZh:'努尔·法尔西', country:"Oman", countryZh:'阿曼',
+      en:"You notice the silk rolls before the camel — they are stacked across the saddle so carefully that the figure feels like a snapshot of a caravan rather than a tomb object. The green and brown glazes have run into each other in places, which makes the load look almost soft.",
+      zh:'先看到的是驼背上的丝绢，而不是骆驼本身——一卷卷码在鞍上那么仔细，像一支商队的快照，而不像一件明器。绿釉和褐釉有些地方流到了一起，连那些货物看着都几乎柔软起来。'},
+    {name:"Sofía Morales", nameZh:'索菲娅·莫拉莱斯', country:"Spain", countryZh:'西班牙',
+      en:"The camel is associated with General Liu Tingxun's tomb, but the link rests on a rubbing whose whereabouts are now unknown. Without that rubbing, the 'set of thirteen figures from one tomb' is a story told by a 1921 account. The silk on the saddle is easy to read; the tomb is not.",
+      zh:'这匹骆驼被说成出自刘廷荀墓，可依据是如今下落不明的一张拓片。没有那张拓片，“同一座墓出土十三件俑”就只是 1921 年一段转述里的说法。驼背上的丝绢一目了然，它的墓却不是。'}
+  ]
 ];
 const PERSPECTIVES_ZH = [
   ['养护与开放','维持现有陈列，同时公开承诺开展研究，并清晰披露存疑之处。'],
@@ -765,12 +807,12 @@ function renderDetail(){
       <textarea class="js-persp-input mt-4 w-full rounded-xl border border-brown/30 bg-card p-3 font-sans text-[12px] leading-[18px]" rows="2" placeholder="${tr('persp.placeholder')}"></textarea>
     </article>`;
   }).join('');
-  document.getElementById('commentList').innerHTML = COMMENT_BODIES.map((b,i)=>`
+  document.getElementById('commentList').innerHTML = (COMMENTS[selected]||[]).map(c=>`
     <article class="js-comment flex gap-[10px]">
       <span class="w-[45px] h-[45px] rounded-full bg-sand shrink-0"></span>
       <div class="flex-1">
-        <p class="font-serif text-[13px]">${pick(NAME_POOL[i], NAME_POOL_ZH[i])} <span class="font-sans text-[10px] text-brown/55">${tr('comment.example')}</span></p>
-        <p class="js-text font-serif text-[12.5px] leading-[19px] mt-1">${pick(b, COMMENT_BODIES_ZH[i])}</p>
+        <p class="font-serif text-[13px]">${pick(c.name, c.nameZh)} <span class="font-sans text-[10px] text-brown/55">${pick(c.country, c.countryZh)} · ${tr('comment.example')}</span></p>
+        <p class="js-text font-serif text-[12.5px] leading-[19px] mt-1">${pick(c.en, c.zh)}</p>
       </div>
     </article>`).join('');
   document.getElementById('labelList').innerHTML = `
