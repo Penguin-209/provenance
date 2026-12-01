@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>British Museum · Object Stories (hi-fi)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link href="https://miaoda.feishu.cn/fonts/css2?family=Baskervville:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: {
+        cream: '#F1E7D6', sand: '#E7D9C1', card: '#FAF3E6', ink: '#1A1512',
+        brown: '#4A3728', midbrown: '#8A6A46', lightbrown: '#624A39',
+        rust: '#88402C', labelcream: '#FCF6EB', labelstroke: '#BCA68B',
+        date: '#916044', dark: '#0E0C0A', deepcream: '#E7D9C1'
+      },
+      fontFamily: {
+        serif: ['Baskervville', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        cjk: ['Noto Serif SC', 'serif']
+      }
+    }}
+  }
+</script>
+<style>
+  html,body{margin:0;padding:0}
+  body{background:#e7d9c1;-webkit-font-smoothing:antialiased}
+  .screen{display:none;min-height:100vh;padding-bottom:100px}
+  .screen.is-active{display:block}
+  .no-scrollbar::-webkit-scrollbar{display:none}
+  .no-scrollbar{scrollbar-width:none}
+  #sceneStrip img{height:100%;width:auto;max-width:none;display:block}
+  .glass{background:rgba(255,255,255,.15);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}
+  .glass-dark{background:rgba(0,0,0,.30);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(241,231,214,.28)}
+  .nav-item{transition:opacity .18s}
+  .nav-item .indicator{opacity:0}
+  .nav-item.is-active .indicator{opacity:1}
+  /* JS MOUNT: gallery carousel – slide transition */
+  .gallery-slide{display:none;animation:fadeSlide .32s ease}
+  .gallery-slide.is-active{display:block}
+  @keyframes fadeSlide{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+  .gallery-dot.is-active{opacity:.9}
+  /* JS MOUNT: modal / bottom sheet */
+  .sheet{transform:translateY(100%);transition:transform .25s ease}
+  .sheet.is-open{transform:translateY(0)}
+  /* evidence collapsible entries */
+  details summary{list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:'+';color:#88402C;font-size:20px;line-height:1}
+  details[open] summary::after{content:'−'}
+  #sideMenuPanel{background:rgba(250,243,230,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  #sideMenu{left:max(12px, calc(50% - 201px + 12px)); top:160px}
+  /* ===== Dark theme overrides ===== */
+  #app[data-theme="dark"]{background:#1E1613;color:#F5EDE0}
+  #app[data-theme="dark"] .screen{background:#1E1613;color:#F5EDE0}
+  #app[data-theme="dark"] header,.bg-deepcream,.bg-sand{background:#2A201B}
+  #app[data-theme="dark"] .bg-card{background:#2A201B}
+  #app[data-theme="dark"] .bg-labelcream{background:#2A201B}
+  #app[data-theme="dark"] .text-ink{color:#F5EDE0}
+  #app[data-theme="dark"] .text-brown{color:#C9B49A}
+  #app[data-theme="dark"] .text-brown\/80,#app[data-theme="dark"] .text-brown\/85,#app[data-theme="dark"] .text-brown\/65,#app[data-theme="dark"] .text-brown\/60,#app[data-theme="dark"] .text-brown\/55{color:#C9B49A}
+  #app[data-theme="dark"] .text-midbrown{color:#B79B7E}
+  #app[data-theme="dark"] .border-brown\/18,#app[data-theme="dark"] .border-brown\/20,#app[data-theme="dark"] .border-brown\/30{border-color:#4A3728}
+  #app[data-theme="dark"] .border-labelstroke{border-color:#4A3728}
+  #app[data-theme="dark"] .bg-black\/10,#app[data-theme="dark"] .bg-black\/.06,#app[data-theme="dark"] .bg-black\/.08,#app[data-theme="dark"] .bg-black\/.18{background:rgba(245,237,224,.08)}
+  #app[data-theme="dark"] .glass{background:rgba(245,237,224,.12)}
+  #app[data-theme="dark"] .text-rust{color:#D98268}
+  #app[data-theme="dark"] .text-date{color:#C98A6A}
+  body.theme-dark{background:#1E1613}
+  #app[data-theme="dark"] #sideMenuPanel{background:rgba(42,32,27,.94)}
+</style>
+</head>
+<body class="font-sans text-ink">
+<div id="app" class="relative mx-auto w-full max-w-[402px] min-h-screen bg-cream shadow-2xl overflow-hidden">
+
+  <!-- ============ 01 · HOME ============ -->
+  <section class="screen is-active" data-screen="home">
+    <button class="js-button js-entry-lang absolute right-[32px] top-[101px] text-brown" data-goto="language" aria-label="Language">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>
+      </svg>
+    </button>
+    <div class="pt-[215px] flex flex-col items-center">
+      <h1 class="font-serif text-[34px] leading-none tracking-[.05em] text-center">Provenance</h1>
+      <p class="mt-6 font-cjk text-[16px] tracking-[.2em] text-brown/85 text-center">来历</p>
+    </div>
+    <div class="px-[33px] mt-[56px] space-y-4">
+      <button class="js-button js-entry-scan w-full h-[75px] rounded-[10px] bg-black/[.62] text-cream text-left px-5 font-serif text-[17px]" data-goto="scan" data-i18n="home.scan">Scan in the British Museum</button>
+      <button class="js-button js-entry-gallery w-full h-[75px] rounded-[10px] bg-black/10 text-ink text-left px-5 font-serif text-[17px]" data-goto="gallery" data-i18n="home.gallery">Explore the virtual gallery</button>
+    </div>
+  </section>
+
+  <!-- ============ 02 · BROWSE (list) ============ -->
+  <section class="screen" data-screen="browse">
+    <div class="px-[33px] pt-[106px] flex items-center gap-2 js-view-toggle">
+      <button class="js-button js-toggle-grid w-[46px] h-[33px] rounded-full bg-black/[.06] grid place-items-center" data-goto="grid" data-replace="true" aria-label="Grid view">
+        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+      </button>
+      <button class="js-button js-toggle-list w-[46px] h-[33px] rounded-full bg-black/[.18] grid place-items-center" data-goto="browse" data-replace="true" aria-label="List view">
+        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>
+      </button>
+    </div>
+    <div class="js-list mt-[29px] px-[33px] space-y-[21px]" id="browseList"></div>
+  </section>
+
+  <!-- ============ 03 · BROWSE (grid) ============ -->
+  <section class="screen" data-screen="grid">
+    <div class="px-[33px] pt-[106px] flex items-center gap-2 js-view-toggle">
+      <button class="js-button js-toggle-grid w-[46px] h-[33px] rounded-full bg-black/[.18] grid place-items-center" data-goto="grid" data-replace="true" aria-label="Grid view">
+        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+      </button>
+      <button class="js-button js-toggle-list w-[46px] h-[33px] rounded-full bg-black/[.06] grid place-items-center" data-goto="browse" data-replace="true" aria-label="List view">
+        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>
+      </button>
+    </div>
+    <div class="mt-[29px] px-[33px] overflow-x-auto no-scrollbar">
+      <div class="js-grid flex gap-x-[18px]" id="browseGrid"></div>
+    </div>
+    <p class="js-text px-[33px] text-right font-serif italic text-[11.5px] text-brown/80 mt-4" data-i18n="browse.viewMore">View more →</p>
+  </section>
+
+  <!-- ============ 04 · SCAN ============ -->
+  <section class="screen" data-screen="scan">
+    <h1 class="pt-[246px] text-center font-serif text-[22px]" data-i18n="scan.title">Scan an object</h1>
+    <button class="js-button js-scan-frame block w-[250px] h-[250px] mx-auto mt-[39px] relative rounded-[4px]" data-goto="model" aria-label="Scan frame">
+      <span class="absolute left-0 top-0 w-5 h-[2px] bg-brown/55"></span>
+      <span class="absolute left-0 top-0 w-[2px] h-5 bg-brown/55"></span>
+      <span class="absolute right-0 top-0 w-5 h-[2px] bg-brown/55"></span>
+      <span class="absolute right-0 top-0 w-[2px] h-5 bg-brown/55"></span>
+      <span class="absolute left-0 bottom-0 w-5 h-[2px] bg-brown/55"></span>
+      <span class="absolute left-0 bottom-0 w-[2px] h-5 bg-brown/55"></span>
+      <span class="absolute right-0 bottom-0 w-5 h-[2px] bg-brown/55"></span>
+      <span class="absolute right-0 bottom-0 w-[2px] h-5 bg-brown/55"></span>
+    </button>
+    <p class="js-text text-center font-serif italic text-[12px] text-brown/75 mt-[18px]" data-i18n="scan.sub">Tap the screen to open the example object · Silk Banner</p>
+  </section>
+
+  <!-- ============ 05 · OBJECT VIEWER ============ -->
+  <section class="screen bg-dark" data-screen="model" style="background:#0E0C0A">
+    <button class="js-button js-back absolute left-[38px] top-[37px] text-cream" aria-label="Back">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 4L7 12l8 8"/></svg>
+    </button>
+    <p class="js-text absolute left-[38px] top-[76px] font-sans text-[9px] tracking-[.13em] text-cream/55" data-i18n="model.sub">Silk Banner · Dunhuang</p>
+    <img src="assets/model.png" alt="Dunhuang silk banner" class="absolute left-[81px] top-[120px] w-[240px] h-[540px] object-contain">
+    <button class="js-button js-view-details absolute left-[51px] bottom-[32px] w-[140px] h-[40px] rounded-full bg-black/30 border border-cream/28 font-sans text-[11px] text-cream" data-goto="detail" data-index="0" data-i18n="model.details">View details</button>
+    <button class="js-button js-view-scene absolute left-[211px] bottom-[32px] w-[140px] h-[40px] rounded-full glass-dark font-sans text-[11px] text-cream" data-goto="scene" data-i18n="model.scene">View scene</button>
+  </section>
+
+  <!-- ============ 06 · GALLERY (cover flow) ============ -->
+  <section class="screen" data-screen="gallery">
+    <div class="js-gallery relative" id="gallery">
+      <h1 class="pt-[206px] text-center font-serif text-[24px]" data-i18n="gallery.title">Gallery</h1>
+      <div class="relative mt-[54px] h-[300px]" id="galleryFlow"></div>
+      <p class="js-text text-center font-serif text-[14px] mt-[33px]" id="galleryCaption"></p>
+    </div>
+  </section>
+
+  <!-- ============ 07 · SCENE RECONSTRUCTION ============ -->
+  <section class="screen" data-screen="scene" style="background:#0E0C0A">
+    <div id="sceneStrip" class="absolute inset-0 overflow-x-auto no-scrollbar">
+      <img src="assets/scene.jpg" alt="Speculative reconstruction of a Dunhuang procession">
+    </div>
+    <div class="absolute inset-x-0 top-0 h-[190px]" style="background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,0))"></div>
+    <div class="absolute inset-x-0 bottom-0 h-[320px]" style="background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.88))"></div>
+    <button class="js-button js-back absolute left-[38px] top-[37px] text-cream" aria-label="Back">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 4L7 12l8 8"/></svg>
+    </button>
+    <h1 class="js-text absolute left-6 top-[96px] font-serif text-[24px] text-cream" data-i18n="scene.title">Procession at Dunhuang</h1>
+    <p class="js-text absolute left-6 top-[134px] font-sans text-[9px] tracking-[.16em] text-cream/70" data-i18n="scene.sub">Speculative reconstruction</p>
+    <span class="js-tag absolute left-1/2 -translate-x-1/2 bottom-[120px] px-[17px] py-[6px] rounded-full glass-dark text-cream text-[10px]" data-i18n="scene.hint">左右滑动查看</span>
+  </section>
+
+  <!-- ============ 08 · ACCOUNT ============ -->
+  <section class="screen" data-screen="account">
+    <h1 class="pt-[110px] pl-[33px] font-serif text-[30px]" data-i18n="account.name">John Smith</h1>
+    <p class="js-text pt-[28px] pl-[33px] font-sans text-[12px] leading-[22px] text-brown/65" data-i18n="account.email">john.smith@example.com</p>
+    <div class="mx-[33px] mt-[40px] space-y-4">
+      <div class="rounded-[14px] bg-card border border-labelstroke p-5">
+        <p class="js-tag font-sans text-[9px] tracking-[.2em] text-brown/60" data-i18n="account.appearance">APPEARANCE</p>
+        <p class="js-text font-serif text-[13px] leading-[19px] mt-2" data-i18n="account.colour">Colour mode</p>
+        <div class="mt-4 flex gap-2" id="themeToggle">
+          <button class="js-button flex-1 h-[44px] rounded-full font-sans text-[12px]" data-theme-mode="light" data-i18n="account.light">Light</button>
+          <button class="js-button flex-1 h-[44px] rounded-full font-sans text-[12px]" data-theme-mode="dark" data-i18n="account.dark">Dark</button>
+        </div>
+      </div>
+      <button class="js-button w-full rounded-[14px] bg-black/10 flex items-center justify-between px-5 h-[64px] text-left" data-goto="language">
+        <span class="font-serif text-[16px]" data-i18n="account.language">Language</span>
+        <svg class="w-5 h-5 text-brown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ 10 · LANGUAGE ============ -->
+  <section class="screen" data-screen="language">
+    <button class="js-button js-back absolute left-[38px] top-[37px] text-ink" aria-label="Back">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 4L7 12l8 8"/></svg>
+    </button>
+    <h1 class="pt-[226px] text-center font-serif text-[20px]" data-i18n="language.title">Language</h1>
+    <div class="mt-[123px] flex flex-col items-center gap-4">
+      <button class="js-button js-lang-btn w-[150px] h-[75px] rounded-[12px] font-serif text-[15px]" data-lang="en">English</button>
+      <button class="js-button js-lang-btn w-[150px] h-[75px] rounded-[12px] font-cjk text-[15px]" data-lang="zh">中文</button>
+    </div>
+  </section>
+
+  <!-- ============ 11 · OBJECT DETAIL ============ -->
+  <section class="screen" data-screen="detail">
+    <header class="h-[144px] bg-deepcream border-b border-brown/[.18] pl-[72px] pr-[33px] pt-[70px]">
+      <p class="js-detail-en font-serif font-semibold text-[15px] leading-5"></p>
+      <p class="js-detail-zh font-cjk text-[12px] text-brown/80 mt-1"></p>
+      <p class="js-detail-meta font-sans text-[9px] tracking-[.09em] text-brown/55 mt-1"></p>
+      <button class="js-button js-back absolute left-[39px] top-[94px]" aria-label="Back">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#4A3728" stroke-width="1.8"><path d="M15 4L7 12l8 8"/></svg>
+      </button>
+    </header>
+
+    <!-- section: OBJECT -->
+    <div data-section="object">
+      <img class="js-detail-hero block mx-auto mt-[39px] w-[300px] h-[300px] object-cover rounded-[3px]">
+      <div class="mx-[33px]">
+        <h1 class="js-detail-title mt-[15px] font-serif text-[22px] leading-[27px]"></h1>
+        <p class="js-detail-title-zh mt-[9px] font-cjk text-[13px] text-brown/85"></p>
+        <p class="js-detail-title-meta mt-[3px] font-sans text-[9px] tracking-[.18em] text-brown/55"></p>
+        <button class="js-button js-view-3d mt-[14px] w-full h-[44px] rounded-full glass-dark font-sans font-semibold text-[13px] text-cream" data-goto="model" data-i18n="detail.view3d">View object</button>
+        <p class="js-detail-desc mt-[16px] font-serif text-[13px] leading-[19px]"></p>
+        <div class="mt-6 rounded-[14px] bg-card border border-labelstroke p-5" id="detailFacts"></div>
+        <p class="js-detail-source mt-4 font-sans text-[10px] leading-[16px] text-brown/60"></p>
+        <button class="js-button js-next-section mt-8 w-full h-[50px] rounded-full bg-black/10 flex items-center justify-between px-5 font-serif text-[13px]" data-next="evidence">
+          <span class="js-next-label">Next · Evidence</span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- section: EVIDENCE -->
+    <div data-section="evidence" class="hidden">
+      <div class="mx-[33px] mt-[40px]">
+        <p class="js-tag font-sans text-[9px] tracking-[.2em] text-brown/60" data-i18n="detail.evTag">EVIDENCE TIMELINE</p>
+        <h2 class="font-serif italic text-[20px] mt-4" data-i18n="detail.evTitle">The recorded chain</h2>
+        <div class="mt-4 flex gap-2" id="evidenceFilters">
+          <button class="js-button flex-1 h-[38px] rounded-full font-sans text-[11px]" data-filter="All" aria-pressed="true" data-i18n="filter.all">All</button>
+          <button class="js-button flex-1 h-[38px] rounded-full font-sans text-[11px]" data-filter="Recorded" aria-pressed="false" data-i18n="filter.recorded">Recorded</button>
+          <button class="js-button flex-1 h-[38px] rounded-full font-sans text-[11px]" data-filter="Unknown" aria-pressed="false" data-i18n="filter.unknown">Unknown</button>
+        </div>
+        <p class="js-text font-sans text-[10px] leading-[16px] text-brown/60 mt-3" data-i18n="detail.evNote">Recorded entries are stated in the official collection record or authoritative scholarship. Unknown and Mixed entries mark open questions and hypotheses.</p>
+        <div id="detailTimeline" class="mt-5 space-y-3"></div>
+        <div class="mt-8 rounded-[12px] bg-black/[.06] border-l-2 border-rust p-5" id="detailDoubts"></div>
+        <button class="js-button js-next-section mt-8 w-full h-[50px] rounded-full bg-black/10 flex items-center justify-between px-5 font-serif text-[13px]" data-next="perspectives">
+          <span class="js-next-label">Next · Perspectives</span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- section: PERSPECTIVES -->
+    <div data-section="perspectives" class="hidden">
+      <div class="mx-[33px] mt-[40px]">
+        <p class="js-tag font-sans text-[9px] tracking-[.2em] text-brown/60" data-i18n="detail.perspTag">PERSPECTIVES</p>
+        <h2 class="font-serif italic text-[20px] mt-4" data-i18n="detail.perspTitle">What should happen next?</h2>
+        <p class="js-text font-sans text-[10px] leading-[16px] text-brown/60 mt-3" data-i18n="detail.perspNote">Four illustrative positions written for this prototype. Each raises a question for the hearing.</p>
+        <div id="perspList" class="mt-5 space-y-4"></div>
+        <button class="js-button js-next-section mt-8 w-full h-[50px] rounded-full bg-black/10 flex items-center justify-between px-5 font-serif text-[13px]" data-next="hearing">
+          <span class="js-next-label">Next · Hearing</span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- section: HEARING -->
+    <div data-section="hearing" class="hidden">
+      <div class="mx-[33px] mt-[40px]">
+        <p class="js-tag font-sans text-[9px] tracking-[.2em] text-brown/60" data-i18n="detail.hearTag">PUBLIC HEARING</p>
+        <h2 class="font-serif italic text-[20px] mt-4" data-i18n="detail.hearTitle">Who should decide?</h2>
+        <div class="mt-4 rounded-[12px] bg-black/[.06] border-l-2 border-rust p-5">
+          <p class="js-text font-serif text-[12.5px] leading-[19px]" data-i18n="detail.hearCallout">Question an argument, cite a source, or write a reply. This is a simulated hearing with example positions.</p>
+        </div>
+        <div id="commentList" class="mt-7 space-y-7"></div>
+        <button class="js-button js-comment-open mt-8 w-full h-[50px] rounded-[10px] bg-black/[.06] border border-brown/20 text-left px-4 font-serif italic text-[13px] text-brown/60" data-i18n="detail.hearAdd">Add a comment</button>
+        <button class="js-button js-next-section mt-4 w-full h-[50px] rounded-full bg-black/10 flex items-center justify-between px-5 font-serif text-[13px]" data-next="label">
+          <span class="js-next-label">Next · Label</span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- section: LABEL -->
+    <div data-section="label" class="hidden">
+      <div class="mx-[33px] mt-[40px]">
+        <p class="js-tag font-sans text-[9px] tracking-[.2em] text-brown/60" data-i18n="detail.labelTag">COLLECTIVE CURATION</p>
+        <h2 class="font-serif italic text-[20px] mt-4" data-i18n="detail.labelTitle">Write the next label</h2>
+        <div class="mt-5 space-y-4" id="labelList"></div>
+        <textarea class="js-label-input mt-4 w-full rounded-xl border border-brown/30 bg-card p-3 font-sans text-[12px] leading-[18px]" rows="3" data-i18n-ph="label.placeholder" placeholder="Write your label draft…"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LEFT FLOATING EXPANDABLE MENU (object flow) ============ -->
+  <aside id="sideMenu" class="fixed z-30 hidden">
+    <button id="sideMenuToggle" class="js-button w-11 h-11 rounded-full glass grid place-items-center" aria-label="Open menu">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>
+    </button>
+    <div id="sideMenuPanel" class="hidden absolute left-[52px] top-0 w-[172px] rounded-[18px] glass p-2 shadow-xl">
+      <button class="js-button js-side-item flex items-center gap-3 w-full h-[44px] rounded-[12px] px-3 font-sans text-[13px]" data-section="object" data-i18n="side.object">Object</button>
+      <button class="js-button js-side-item flex items-center gap-3 w-full h-[44px] rounded-[12px] px-3 font-sans text-[13px]" data-section="evidence" data-i18n="side.evidence">Evidence</button>
+      <button class="js-button js-side-item flex items-center gap-3 w-full h-[44px] rounded-[12px] px-3 font-sans text-[13px]" data-section="perspectives" data-i18n="side.perspectives">Perspectives</button>
+      <button class="js-button js-side-item flex items-center gap-3 w-full h-[44px] rounded-[12px] px-3 font-sans text-[13px]" data-section="hearing" data-i18n="side.hearing">Hearing</button>
+      <button class="js-button js-side-item flex items-center gap-3 w-full h-[44px] rounded-[12px] px-3 font-sans text-[13px]" data-section="label" data-i18n="side.label">Label</button>
+    </div>
+  </aside>
+
+  <!-- ============ BOTTOM NAV (reused component) ============ -->
+  <nav class="js-nav fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[370px] h-[64px] rounded-[32px] glass flex items-center justify-around" id="bottomNav">
+    <button class="js-button js-nav-item nav-item relative flex flex-col items-center justify-center w-[92px] h-full" data-goto="home" data-tab="home">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#1A1512" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span class="font-sans text-[12px] mt-1" data-i18n="nav.home">Home</span><span class="indicator absolute bottom-[9px] w-5 h-[3px] rounded-full bg-brown"></span>
+    </button>
+    <button class="js-button js-nav-item nav-item relative flex flex-col items-center justify-center w-[92px] h-full" data-goto="browse" data-tab="browse">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#1A1512" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v5.632c0 .424-.272.795-.653.982A6 6 0 0 0 6 14c.006 4 3 7 5 8"/><path d="M10 5H8a2 2 0 0 0 0 4h.68"/><path d="M14 2v5.632c0 .424.272.795.652.982A6 6 0 0 1 18 14c0 4-3 7-5 8"/><path d="M14 5h2a2 2 0 0 1 0 4h-.68"/><path d="M18 22H6"/><path d="M9 2h6"/></svg>
+      <span class="font-sans text-[12px] mt-1" data-i18n="nav.browse">Browse</span><span class="indicator absolute bottom-[9px] w-5 h-[3px] rounded-full bg-brown"></span>
+    </button>
+    <button class="js-button js-nav-item nav-item relative flex flex-col items-center justify-center w-[92px] h-full" data-goto="account" data-tab="account">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#1A1512" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+      <span class="font-sans text-[12px] mt-1" data-i18n="nav.account">Account</span><span class="indicator absolute bottom-[9px] w-5 h-[3px] rounded-full bg-brown"></span>
+    </button>
+  </nav>
+
+  <!-- ============ COMMENT SHEET (modal hook) ============ -->
+  <div class="js-modal fixed inset-0 z-40 hidden" id="commentSheet">
+    <div class="js-modal-backdrop absolute inset-0 bg-dark/50" data-close="commentSheet"></div>
+    <div class="js-sheet sheet absolute bottom-0 inset-x-0 max-w-[402px] mx-auto rounded-t-[20px] bg-cream px-5 pt-6 pb-8">
+      <button class="js-button js-modal-close float-right text-[22px] leading-none" data-close="commentSheet" aria-label="Close">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <p class="js-tag font-sans text-[9px] tracking-[.18em] text-brown/60" data-i18n="sheet.tag">YOUR COMMENT</p>
+      <h3 class="font-serif text-[20px] mt-2" data-i18n="detail.hearAdd">Add a comment</h3>
+      <label class="block font-sans text-[12px] font-semibold mt-5 mb-2" data-i18n="sheet.label">Comment</label>
+      <textarea class="js-input w-full rounded-xl border border-brown/30 bg-card p-3 font-sans text-[14px]" rows="4" data-i18n-ph="sheet.placeholder" placeholder="Share what you noticed…"></textarea>
+      <button class="js-button js-modal-submit mt-4 w-full h-11 rounded-xl bg-rust text-cream font-sans text-[12px]" data-i18n="sheet.submit">Submit contribution</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ============================================================
+   I18N – UI strings and language state
+   ============================================================ */
+let lang = 'en';
+try{ lang = localStorage.getItem('btl-lang') || 'en'; }catch(err){}
+const STR = {
+  'home.scan':{en:'Scan an object',zh:'扫描文物'},
+  'home.gallery':{en:'Explore the virtual gallery',zh:'浏览虚拟画廊'},
+  'browse.viewMore':{en:'View more →',zh:'查看更多 →'},
+  'scan.title':{en:'Scan an object',zh:'扫码查看文物'},
+  'scan.sub':{en:'Tap the screen to open the example object · Silk Banner',zh:'点击屏幕打开示例文物 · 菩萨绢幡'},
+  'model.sub':{en:'Silk Banner · Dunhuang',zh:'菩萨绢幡 · 敦煌'},
+  'model.details':{en:'View details',zh:'查看详情'},
+  'model.scene':{en:'View scene',zh:'查看场景'},
+  'gallery.title':{en:'Gallery',zh:'画廊'},
+  'scene.title':{en:'Procession at Dunhuang',zh:'敦煌行进队列'},
+  'scene.sub':{en:'Speculative reconstruction',zh:'推测性复原'},
+  'scene.hint':{en:'Swipe to pan',zh:'左右滑动查看'},
+  'account.appearance':{en:'APPEARANCE',zh:'外观'},
+  'account.colour':{en:'Colour mode',zh:'颜色模式'},
+  'account.light':{en:'Light',zh:'浅色'},
+  'account.dark':{en:'Dark',zh:'深色'},
+  'account.language':{en:'Language',zh:'语言'},
+  'account.name':{en:'John Smith',zh:'约翰·史密斯'},
+  'account.email':{en:'john.smith@example.com',zh:'john.smith@example.com'},
+  'language.title':{en:'Language',zh:'语言'},
+  'nav.home':{en:'Home',zh:'首页'},
+  'nav.browse':{en:'Browse',zh:'浏览'},
+  'nav.account':{en:'Account',zh:'账户'},
+  'side.object':{en:'Object',zh:'文物'},
+  'side.evidence':{en:'Evidence',zh:'流转考证'},
+  'side.perspectives':{en:'Perspectives',zh:'各方立场'},
+  'side.hearing':{en:'Hearing',zh:'公开听证'},
+  'side.label':{en:'Label',zh:'展签'},
+  'detail.view3d':{en:'View object',zh:'查看文物'},
+  'detail.evTag':{en:'EVIDENCE TIMELINE',zh:'流转时间线'},
+  'detail.evTitle':{en:'The recorded chain',zh:'有记载的链条'},
+  'filter.all':{en:'All',zh:'全部'},
+  'filter.recorded':{en:'Recorded',zh:'有记载'},
+  'filter.unknown':{en:'Unknown',zh:'存疑'},
+  'detail.evNote':{en:'Recorded entries are stated in the official collection record or authoritative scholarship. Unknown and Mixed entries mark open questions and hypotheses.',zh:'“有记载”条目出自官方藏品记录或权威学术文献；“存疑/混合”条目标注开放问题与假设推断。'},
+  'detail.perspTag':{en:'PERSPECTIVES',zh:'各方立场'},
+  'detail.perspTitle':{en:'What should happen next?',zh:'接下来应当如何处置？'},
+  'detail.perspNote':{en:'Four illustrative positions written for this prototype. Each raises a question for the hearing.',zh:'为本原型撰写的四个示例立场，各向听证提出一个问题。'},
+  'detail.hearTag':{en:'PUBLIC HEARING',zh:'公开听证'},
+  'detail.hearTitle':{en:'Who should decide?',zh:'应由谁来决定？'},
+  'detail.hearCallout':{en:'Question an argument, cite a source, or write a reply. This is a simulated hearing with example positions.',zh:'质疑观点、补充出处或写下回复。这是带有示例立场的模拟听证。'},
+  'detail.hearAdd':{en:'Add a comment',zh:'发表评论'},
+  'detail.labelTag':{en:'COLLECTIVE CURATION',zh:'共同策展'},
+  'detail.labelTitle':{en:'Write the next label',zh:'撰写下一条展签'},
+  'detail.doubtsTag':{en:'KEY OPEN QUESTIONS',zh:'关键存疑点'},
+  'label.inst':{en:'Institutional label',zh:'馆藏展签'},
+  'label.coll':{en:'Collective label',zh:'集体拟稿展签'},
+  'ev.empty':{en:'No entries match this filter.',zh:'当前筛选下暂无条目。'},
+  'sheet.tag':{en:'YOUR COMMENT',zh:'你的评论'},
+  'sheet.label':{en:'Comment',zh:'评论内容'},
+  'sheet.placeholder':{en:'Share what you noticed…',zh:'分享你注意到的细节…'},
+  'sheet.submit':{en:'Submit contribution',zh:'提交'},
+  'facts.era':{en:'ERA',zh:'年代'},
+  'facts.material':{en:'MATERIAL',zh:'材质'},
+  'facts.dims':{en:'DIMENSIONS',zh:'尺寸'},
+  'facts.reg':{en:'REGISTRATION',zh:'登记号'},
+  'facts.display':{en:'DISPLAY',zh:'陈列现状'},
+  'badge.pos':{en:'Illustrative position',zh:'示例立场'},
+  'badge.inst':{en:'Acquisition record summary',zh:'馆藏记录摘要'},
+  'badge.draft':{en:'Illustrative label draft',zh:'示例展签拟稿'},
+  'persp.placeholder':{en:'Write your position…',zh:'写下你的立场…'},
+  'comment.example':{en:'(example)',zh:'（示例）'},
+  'label.placeholder':{en:'Write your label draft…',zh:'写下你的展签拟稿…'},
+  'next.prefix':{en:'Next',zh:'下一板块'},
+  'next.evidence':{en:'Evidence',zh:'流转考证'},
+  'next.perspectives':{en:'Perspectives',zh:'各方立场'},
+  'next.hearing':{en:'Hearing',zh:'公开听证'},
+  'next.label':{en:'Label',zh:'展签'}
+};
+const STATUS_ZH = {Recorded:'有记载', Unknown:'存疑', Mixed:'混合判定', Hypothesis:'假设推断'};
+const TAG_ZH = {Findspot:'出土地', Transfer:'转出', Transit:'转运', Accession:'入藏'};
+const tr = k => (STR[k] ? (lang==='zh'?STR[k].zh:STR[k].en) : k);
+const pick = (en, zh) => lang==='zh' ? (zh||en) : en;
+
+/* ============================================================
+   DATA – edit these arrays to change repeated content
+   ============================================================ */
+const ARTIFACTS = [
+  {
+    en:'Silk Banner with a Bodhisattva', zh:'唐 · 菩萨绢幡（敦煌莫高窟第 17 窟藏经洞）', meta:'Tang dynasty · c. 9th century', img:'assets/card-banner.jpg', model:true,
+    era:'Tang dynasty · c. 9th century', material:'Silk, ink and colour; attached silk streamers and a wooden finial', dims:'H 172.5 cm × W 26.6 cm', reg:'1919,0101,0.120 (old Ch.0025)', display:'Asian collections; shown in Dunhuang-themed exhibitions',
+    intro:'A standing bodhisattva on a lotus, painted on both faces of very thin silk, so the banner could be read in procession or hung from a stupa. Its three-part canopy, two streamers and finial/pressure board survive complete. It came from Cave 17, the Library Cave at Mogao, sealed around the 11th century and reopened by Wang Yuanlu in 1900.',
+    source:'Source basis · British Museum collection record 1919,0101,0.120; International Dunhuang Programme (IDP) manuscript and image record.',
+    stages:[
+      {tag:'Findspot', status:'Recorded', title:'Made at Dunhuang · Cave 17', body:'Production placed in a Dunhuang or Hexi workshop and weaving system, a shared scholarly inference; the discovery location is clear: Mogao Cave 17 (Library Cave), Dunhuang. The cave’s sealing, reopening and catalogue system are supported by expedition records.'},
+      {tag:'Transfer', status:'Recorded', title:'Wang Yuanlu and Aurel Stein, 1907', body:'After Wang reopened the cave around 1900, Aurel Stein arrived in 1907 and acquired the banner among the first bundles of manuscripts and paintings. The account of a donation-in-kind remains a discussed point; the banner’s individual price is undocumented.'},
+      {tag:'Transit', status:'Mixed', title:'Cross-division and shipment to London', body:'Stein’s finds were divided between India and Britain under the expedition agreement; the British portion reached London for sorting between 1907 and 1919. Allocation batches, packing lists and route details remain open to cross-check against the IDP catalogue.'},
+      {tag:'Accession', status:'Recorded', title:'Registered at the British Museum, 1919', body:'Registered in January 1919 under the 1919,0101 series, old number Ch.0025 (Chien-fo-tung survey number). It has since been a core Stein-group object for research, publication and international exhibition.'}
+    ],
+    doubts:['The price and voluntary nature of the handover rest largely on Stein’s own account and remain open to discussion.','1907–1919 allocation and transit batches still need to be reconciled entry by entry with the IDP catalogue.','The banner’s original hanging position in the cave — offerings inside or outside the sanctuary — has no direct record.','The 9th-century date follows the online record; dating by pictorial style remains discussible.'],
+    structure:[['Triangular canopy','Pieced silk stiffened so the banner hangs true.',''],['Painted panel','Mineral pigments on very fine silk; the image reads through from the reverse.'],['Side streamers and finial','Moss-green strips that frame the figure, with the pressure board completing the hanging structure.']],
+    perspQ:['Where might evidence of the cave’s original devotion survive?','How should research questions be set when the donor’s voice is absent?','Who should help shape how the banner is interpreted and shared digitally?','What would a fair discussion of digital access versus physical return include?'],
+    instLabel:'A painted silk banner of a bodhisattva standing on a lotus, from Mogao Cave 17 at Dunhuang. Acquired by Aurel Stein in 1907 and registered at the British Museum in 1919 (1919,0101,0.120).',
+    collLabel:'The banner’s documented history runs from a sealed cave to a London gallery. Its handover terms and original hanging context remain unresolved. Whose evidence and participation should shape how that story is told?'
+  },
+  {
+    en:'Kang Hou Gui', zh:'西周 · 康侯簋', meta:'Western Zhou · 11th c. BCE', img:'assets/card-kanghou.jpg', model:false,
+    era:'Early Western Zhou, c. 1050–1000 BCE', material:'Bronze', dims:'H c. 21.6 cm; diameter c. 42 cm', reg:'1977,0404.1 (Asia OA series)', display:'Gallery 33 · China and South Asia, permanent display',
+    intro:'A ritual food vessel (gui) for offering grain and millet to ancestors. The two ears carry beast-head and bird forms; the belly has clear beast-mask and spiral relief, four ring feet and animal knobs. An inscription on the base records the enfeoffment of Kang Hou by King Wu of Zhou and the campaign against the San Jian rebellion, corroborated by the Shiji and a key to early Western Zhou chronology.',
+    source:'Source basis · British Museum collection record 1977,0404.1; inscription and provenance summary on the Wikipedia entry for Kang Hou gui.',
+    stages:[
+      {tag:'Findspot', status:'Mixed', title:'Royal workshop · a hearsay findspot', body:'The casting place is inferred from the inscription and vessel form as an early Western Zhou royal workshop; the excavation location survives only as hearsay — “said to have been taken from Huixian, Henan”. Scholars place the original fief at Wei (modern Hui County), an inference from the inscription rather than an excavation record.'},
+      {tag:'Transfer', status:'Unknown', title:'From vessel to 20th-century market', body:'The step from excavation or outflow to the art market — intermediaries, timing and any earlier domestic collection — has no public record. The earliest confirmed owner is the British diplomat Dugald Malcolm; after this the vessel entered the London art market.'},
+      {tag:'Transit', status:'Unknown', title:'London market passage', body:'The dealers, transaction date and price through which the vessel entered a British collection are unrecorded. The market network for Chinese bronzes in early 20th-century Britain is the frame for this open gap.'},
+      {tag:'Accession', status:'Recorded', title:'Acquired, 1977', body:'In 1977 the Museum purchased the vessel with funds from the Brooke Sewell bequest, registered 1977,0404.1, and it has since been on permanent display in the Asia collection. The year, fund and registration are all in the official record.'}
+    ],
+    doubts:['“Huixian, Henan” is hearsay only; there is no archive or excavation proof.','The chain from excavation or outflow to the 20th-century market is missing entirely (Unknown).','The London dealers and transaction details are unrecorded.','The reading of individual inscription glyphs and their correspondence to early Zhou history are still discussed in scholarship.'],
+    structure:[['Beast-head bird-form ears','Twin ears rising from beast and bird masks.'],['Belly relief','Spiral and four-lobed-eye ornament around the body.'],['Ring feet and base inscription','Four beast feet; the base inscription carries the dedicatory record, with modern gloss and open readings.']],
+    perspQ:['Where might an archive trail for the Huixian hearsay be checked?','How do you reconstruct context for an object that was not scientifically excavated?','Whose reading of the inscription should carry weight in interpretation?','What does digital sharing of rubbings and 3D scans make possible for research?'],
+    instLabel:'Bronze ritual food vessel (gui), early Western Zhou, cast with an inscription recording the enfeoffment of Kang Hou and the campaign against the San Jian. Acquired in 1977 with the Brooke Sewell bequest (1977,0404.1).',
+    collLabel:'The vessel speaks in its own inscription, yet its findspot is only hearsay. What can a non-excavated object tell us, and whose scholarship should fill the gap around its original context?'
+  },
+  {
+    en:'The Admonitions Scroll', zh:'传顾恺之 · 女史箴图卷（唐摹本）', meta:'5th–7th c. · ink and colour on silk', img:'assets/card-admonitions.jpg', model:false,
+    era:'Traditionally Gu Kaizhi (345–406); Museum dates c. 400–700 (5–7th c.)', material:'Ink and colour on silk, handscroll; remounted on boards from 1914', dims:'Nine scenes 25.0 × 348.5 cm; side 25.0 × 329.0 cm; detached colophon 24.8 × 74.0 cm', reg:'1903,0408,0.1 (old Ch.Ptg.1)', display:'Gallery 91a, shown ~6 weeks a year for conservation; Gallery 33 digital screen year-round',
+    intro:'The scroll illustrates Zhang Hua’s Admonitions to the Instructress to the Court Ladies, nine scenes surviving from the original twelve — court beauty, childbearing, family ethics and hunting. The line drawing is prized as an early “spring silkworm” thread manner; text and painting alternate in the Han tradition of picturing instruction. Its surface carries nearly a miniature history of Chinese collecting: Song record, Jin and Ming seals, Qianlong “Four Beauties” mounting, some fifty collector seals.',
+    source:'Source basis · British Museum collection record 1903,0408,0.1; exhibition page on the Admonitions; Wikipedia entry for the scroll.',
+    stages:[
+      {tag:'Findspot', status:'Mixed', title:'Made and copied · three dating views', body:'The “source” is the place of making and copying. The painting has traditionally been ascribed to Gu Kaizhi and carries no artist signature; the Museum dates it to c. 400–700. Scholars divide between a late Southern Dynasties copy and a Sui–Tang copy (Wen Fong vs Yang Xin); the copying place and original appearance remain open.'},
+      {tag:'Transfer', status:'Recorded', title:'Song to Qing imperial collection', body:'The recorded chain runs from the Northern Song: Mi Fu noted it in 1103; the Xuanhe Huapu of 1120 lists nine Gu Kaizhi works; Jin dynasty seals and Ming collector seals follow. Qianlong counted it among the “Four Beauties”, added title calligraphy and painting, thirty-seven seals, and a 1746 remount. Post-1799 survival in the Qing collection and an 1870 Cixi order to move the scroll are marked as hypotheses.'},
+      {tag:'Transit', status:'Unknown', title:'The missing 1900 transfer', body:'During the 1900 Allied occupation of Beijing, Captain Clarence A. K. Johnson of the 1st Bengal Lancers is associated with the scroll. Sources say he “somehow managed to acquire” it; the family story of escorting a high-ranking lady and her family to safety is unverified. The timing, transferor, terms and authority of the handover are all undocumented — the key gap in the chain.'},
+      {tag:'Accession', status:'Recorded', title:'Purchased from Johnson, 1903', body:'In 1903 the British Museum bought the scroll from Captain Johnson; registration 1903,0408,0.1. Between 1914 and 1915 the sectioned painting was mounted on boards; it has since been digitised to high resolution and shown for limited periods, with year-round digital display in Gallery 33.'}
+    ],
+    doubts:['The 1900 transfer — who handed it over, on what terms, and with whose authority — has no archive record (Unknown).','The Johnson family “escort gift” story is unverified and survives only as oral history.','The “1870 move” and “post-1799 survival in the palace” are hypotheses without direct documents.','Copy-date debates persist among Southern Dynasties, Sui and Tang schools; pre-1127 transfer rests largely on inference.'],
+    structure:[['Nine scene passages','Court beauty, children, family ethics and hunting, read against the text of the Admonitions.'],['Collector seals and colophons','Jin seals, Xiang Yuanbian seals, Qianlong title calligraphy and painting layered onto the scroll.'],['Silk wrapping and 1914 remount','The silk cord wrapping and the later board mounting that hold the painting flat.']],
+    perspQ:['Where might an archive for the 1900 gap still survive?','How should display limits balance with year-round digital access?','How can curatorial interpretation bring Chinese researchers’ voices into the record?','What relationship should digital sharing have to discussions of physical return?'],
+    instLabel:'The Admonitions Scroll, ink and colour on silk, traditionally attributed to Gu Kaizhi. The Museum purchased it from Captain C. Johnson in 1903; the notes place Johnson’s acquisition in occupied Beijing in 1900 and leave the circumstances unclear.',
+    collLabel:'The scroll’s documented history runs through the Qing imperial collection; its transfer to Johnson remains unresolved. Whose evidence and participation should shape how that history is told?'
+  },
+  {
+    en:'One of the David Vases', zh:'元 · 青花云龙纹象耳大瓶一对（大维德花瓶）', meta:'Yuan dynasty · dated 1351', img:'assets/card-david.jpg', model:false,
+    era:'Dated inscription 1351 · Jingdezhen kiln', material:'Porcelain, underglaze blue, transparent glaze', dims:'H 63.5 cm; diameter 20.7 cm', reg:'PDF,B.613 / PDF,B.614 (one of a pair)', display:'Gallery 95 · Sir Percival David Collection, permanent display',
+    intro:'Among the best-known Yuan blue-and-white porcelain: dated inscriptions anchor the mature blue-and-white style to 1351, overturning the older view that blue-and-white was made for export. The neck carries elephant ears; layered bands of chrysanthemum, plantain, phoenix and peony, cloud-and-dragon and peony scrolls wrap the body in deep cobalt. The inscription records the benefactor Zhang Wenjin of Yushan, Xinzhou, donating a pair for a temple altar; the matching incense burner is lost.',
+    source:'Source basis · British Museum collection records PDF,B.613 and PDF,B.614; Wikipedia entries for the David Vases and the Percival David Foundation.',
+    stages:[
+      {tag:'Findspot', status:'Recorded', title:'Commissioned and donated, 1351', body:'The 1351 inscription is the direct evidence: the vases were commissioned and donated by the benefactor Zhang Wenjin. The kiln is said to be Jingdezhen; the temple location — Yushan, or the “Xingyuan” temple — carries two scholarly readings that remain discussible.'},
+      {tag:'Transfer', status:'Unknown', title:'Six hundred years off the altar', body:'When and how the vases left the temple is undocumented — the longest gap in the chain. Before the 20th century the pair were split: one entered Mountstuart Elphinstone’s collection in the 1920s, the other Charles E. Russell’s. Russell said he bought it from the Chinese collector Wu Rangxi, who claimed it came from a monk at a Beijing eastern temple; Wikipedia marks this account unverifiable.'},
+      {tag:'Transit', status:'Recorded', title:'Market reassembly, 1935', body:'In 1935 Russell’s vase went to auction; Sir Percival David bought it and matched it with the Elphinstone example. The auction record closes this step: the two were reassembled through the market and collector network.'},
+      {tag:'Accession', status:'Recorded', title:'David Foundation and the Museum, 1950–2025', body:'The Percival David Foundation of Chinese Art was founded in 1950 on the lifelong collection and held the vases on long display. The Foundation collection entered the British Museum on 23 April 2009; on 2 April 2025 the pieces were formally transferred to the Museum. The online records catalogue the two vases separately.'}
+    ],
+    doubts:['The six-hundred-year gap from 1351 to the 1920s is entirely unrecorded (Unknown).','The “Beijing eastern temple monk” provenance claim rests on an unverifiable retelling.','The “Xingyuan temple” location carries two competing scholarly readings.','The original incense burner is lost; the altar pairing is reconstructed from the inscription and comparable objects.'],
+    structure:[['Scroll bands','Chrysanthemum, plantain, phoenix/peony, cloud-and-dragon and peony bands, each legible at close range.'],['Neck inscription','A reading layer: original text, gloss, and the awkward/pitiful characters showing a lay donor’s hand.'],['Elephant ears','The pair of neck handles, copied after ancient bronze ritual forms.']],
+    perspQ:['What archive might survive for the six-hundred-year gap?','What does “market reassembly” mean for ownership and interpretation?','How should the folk-belief inscription be read in a famous ceramic name?','What can a foundation’s transfer model teach about digital co-ownership?'],
+    instLabel:'Pair of blue-and-white altar vases with dated 1351 inscriptions from Jingdezhen, one of the Percival David Collection. Held by the David Foundation from 1950, the collection entered the British Museum in 2009; the vases were formally transferred in 2025 (PDF,B.613 / B.614).',
+    collLabel:'These vases travelled by market and foundation rather than war or plunder — a different kind of provenance gap. How should decisions about their ownership, reading and digital sharing be made?'
+  },
+  {
+    en:'Seated Luohan Figure', zh:'辽三彩罗汉像 · 河北易县罗汉', meta:'Liao dynasty · 10th–12th century', img:'assets/card-luohan.jpg', model:false,
+    era:'Liao 907–1125; some scholars place it 12th century or later (Gillman c.1210; Hsu 1519)', material:'Earthenware, sancai glaze; segmented moulding with an iron armature', dims:'Life-size seated figure (per online record)', reg:'1913,1221.1', display:'Asian collections; companion figures dispersed to institutions worldwide',
+    intro:'One of the Yixian sancai luohan group, usually counted at sixteen or eighteen figures, set in rows along a cave-temple hall on mountain-shaped openwork bases. Scholarship calls it one of the most important ceramic sculpture groups in the world. The figure is built in segmented moulds around an internal iron armature, twice fired with multi-lead glazes; the long ears and green robe follow an early Buddhist image程式, while face, hand and robe approach a real monk’s portrait.',
+    source:'Source basis · British Museum collection record 1913,1221.1; Wikipedia entry for the Yixian glazed pottery luohans.',
+    stages:[
+      {tag:'Findspot', status:'Mixed', title:'Cave group near Yixian, Hebei', body:'The findspot is said to be the cave group at Yixian (Yizhou), south-west of Beijing, discovered in the early 20th century. The group was made for a luohan hall in row display; the 1912 so-called discovery location was not the original hall, and the exact cave and original position remain Unknown.'},
+      {tag:'Transfer', status:'Mixed', title:'Removed to Europe, 1912–13', body:'In 1912 the Chinese-descent sinologist Friedrich Perzynski acquired several luohan for Europe; two were in Paris by 1913. His account of visiting “ruins” is treated with caution by scholars; damage during removal (some heads only) records the perilous export. Perzynski’s intermediary is documented, but destination, order and price are Unknown.'},
+      {tag:'Transit', status:'Recorded', title:'Through S. M. Franck & Co., London', body:'The Museum’s figure was purchased through the London dealer S. M. Franck & Co., as stated in the official record. Parallel Paris, Berlin and New York routes are recorded in other institution entries.'},
+      {tag:'Accession', status:'Recorded', title:'Registered December 1913', body:'Registered in December 1913, 1913,1221.1; purchase funds came from the National Art Collections Fund (Art Fund) and a Government Grant-in-aid. In May 1914 director R. L. Hobson introduced it as “A New Chinese Masterpiece” in the Burlington Magazine.'}
+    ],
+    doubts:['The exact cave and original location are unknown; the record itself notes original position unknown.','The removal’s lead, order and price are unrecorded; the reliability of Perzynski’s own account is disputed.','Dating schools coexist: Liao, early 12th-century (Gillman) or 1519 (Hsu).','The surviving count and damage record across all luohans still await a reconciled catalogue; the kiln site is a chemical inference.'],
+    structure:[['Face and hands','The portrait-like detail of features, hands and fingertips.'],['Robe pattern and glaze zones','Sancai segmentation in copper green, iron brown and cream.'],['Openwork mountain base and armature','The rocky “mountain” seat and the hidden iron support structure.']],
+    perspQ:['How should a global catalogue of the original group be compiled?','What would a virtual reunion show, and how does it relate to physical return?','Can the prototype portrait be identified as a specific historical monk?','How should damage and restoration appear transparently in a loan record?'],
+    instLabel:'Life-size sancai-glazed seated luohan, associated with the cave group near Yixian, Hebei. Purchased through S. M. Franck & Co., London; registered December 1913 (1913,1221.1) with Art Fund and Grant-in-aid support.',
+    collLabel:'The luohan were removed as a dispersed group across a dozen institutions. A digital reunion can show what stood together honestly — what questions should that reconstruction raise about return and shared custody?'
+  },
+  {
+    en:'Sancai Bactrian Camel', zh:'唐三彩载丝骆驼俑 · 河南洛阳刘廷荀墓出土', meta:'Tang dynasty · early 8th century', img:'assets/card-camel.jpg', model:false,
+    era:'Tang, early 8th century; tomb of Liu Tingxun dated 728', material:'Earthenware sancai (copper green, iron brown, cream glaze)', dims:'H c. 86.3 cm (per record citation)', reg:'1936,1012.228', display:'Gallery 33, core of the Tang tomb figure group on permanent display',
+    intro:'A double-humped camel standing alert, its saddle loaded with rolls of silk and folded textiles and packs on its sides. Sancai oxides fire copper green and iron brown against a cream glaze at around 750–800°C; the large body was moulded in sections and slurry-joined. It belongs to a set of thirteen tomb figures — five pairs plus three — said to come from the tomb of Liu Tingxun, a Tang general and privy councillor who died in 728.',
+    source:'Source basis · British Museum collection record 1936,1012.228; Wikipedia entry for the Tang dynasty tomb figures of Liu Tingxun.',
+    stages:[
+      {tag:'Findspot', status:'Mixed', title:'Luoyang kilns · a hearsay tomb', body:'Production is placed in the Luoyang sancai kiln zone (said, a hypothesis); the online record notes Luoyang as findspot and “said to be from the tomb of General Liu Tingxun”. The “said to be” marks tomb attribution as hearsay; the link rests on an unclear rubbing. Luoyang city is Recorded, the Liu tomb attribution a hypothesis.'},
+      {tag:'Transfer', status:'Unknown', title:'Tomb to market, early 20th century', body:'The figure appears as an “early 20th-century recovered” outflow. The step from tomb excavation or robbery to the antique market — timing, intermediary and route — has no archive record, a general gap for Tang mingqi and the starting point for reconstructing the tomb’s original context.'},
+      {tag:'Transit', status:'Recorded', title:'Eumorfopoulos collection', body:'The figure entered the collection of George Eumorfopoulos (1863–1939) before reaching an institution. The Times of 28 January 1938 reported he ceded the large collection to the British Museum and the Victoria and Albert Museum jointly, below market terms.'},
+      {tag:'Accession', status:'Recorded', title:'Registered October 1936', body:'Purchased 1935–36 from Eumorfopoulos and registered in October 1936 as 1936,1012.228; the thirteen figures were registered with close numbers. The set has remained on permanent display in the China galleries and is listed as BBC A History of the World in 100 Objects no. 55.'}
+    ],
+    doubts:['Tomb attribution relies on a missing rubbing; the record notes the rubbing’s whereabouts are unknown.','The tomb-to-market transfer chain has no archive record (Unknown).','The “thirteen figures from one tomb” completeness rests on Hobson’s 1921 retelling, not independent excavation.','Liu Tingxun’s biographical details derive from the rubbing text, which cannot be independently verified.'],
+    structure:[['Loaded silk and textiles','Rolls of silk and folded fabric across the saddle.'],['Beast-mask packs','The side packs and harness trappings.'],['Moulding seams and glaze zones','Section joins and slurry bonds; the three sancai glaze areas.']],
+    perspQ:['Where might the tomb rubbing and early trade archives be traced?','How should the silk-road narrative be interpreted from a contemporary source perspective?','What is the boundary between source-culture reconstruction and funerary display?','How should the tomb master’s own voice be heard beside the camel’s image?'],
+    instLabel:'Sancai-glazed pottery Bactrian camel carrying silk, from a Tang tomb figure group associated with Liu Tingxun (d. 728). Purchased 1935–36 from George Eumorfopoulos; registered 1936,1012.228.',
+    collLabel:'The camel carries the visible evidence of the Silk Road, but its tomb and owner rest on a missing rubbing. What should future visitors learn about that uncertainty before they read the figure as a straightforward tomb record?'
+  }
+];
+const GRID_TILES = [
+  {img:'assets/card-banner.jpg', index:0}, {img:null}, {img:'assets/card-david.jpg', index:3},
+  {img:null}, {img:null}, {img:'assets/card-kanghou.jpg', index:1}, {img:null},
+  {img:'assets/card-admonitions.jpg', index:2}, {img:null}, {img:null}, {img:null},
+  {img:'assets/card-luohan.jpg', index:4}, {img:null}, {img:null}, {img:'assets/card-camel.jpg', index:5}
+];
+const PERSPECTIVES = [
+  ['Care and access','Keep the current arrangement for now, with a public commitment to research and clear disclosure of the gap.'],
+  ['Provenance research','Publish a research plan and invite researchers to help trace the transfer before making a long-term decision.'],
+  ['Shared authority','Invite relevant partners in China to shape interpretation and decisions about digital access.'],
+  ['Return dialogue','Open discussions about possible return while research continues.']
+];
+const BADGE_CLS = {
+  Recorded:'bg-rust text-cream',
+  Unknown:'bg-sand text-rust',
+  Mixed:'bg-labelcream border border-labelstroke text-brown',
+  Hypothesis:'bg-card border border-date text-date'
+};
+const NAME_POOL = ['Evelin Wood','Sato Haruma','Mei Lin','James Chen','Hana Mori','David Okafor','Yuki Tan','Aisha Bello'];
+const NAME_POOL_ZH = ['伍伊芙琳','佐藤春马','林美','陈詹姆斯','森花','大卫·奥卡福','谷雪','阿伊莎·贝洛'];
+const COMMENT_BODIES = [
+  'I walked past this expecting a fragment and stayed for twenty minutes. The silk is almost transparent, so the bodhisattva is painted on both faces and seems to float inside the case. The moss-green streamers still hold their colour after eleven centuries.',
+  'Seeing a banner made to be carried outdoors, now sealed behind glass in London, is a strange kind of distance. The label gives 1919 as the year it entered the collection, but that is a registration date, not an arrival — and the route it took is still partly guesswork.'
+];
+const COMMENT_BODIES_ZH = [
+  '我本以为只是一件残片，却在展柜前驻足了二十分钟。绢薄得近乎透明，菩萨两面都绘有形象，仿佛悬浮在柜中；隔了十一个世纪，飘带的绿色依旧鲜活。',
+  '一件原本在户外仪仗中举持的幡，如今封存在伦敦的玻璃柜里，这种距离感很奇特。展签写 1919 年入藏，但那只是登记年份，并非抵达年份——它走过的路线，仍有一部分只能推测。'
+];
+const PERSPECTIVES_ZH = [
+  ['养护与开放','维持现有陈列，同时公开承诺开展研究，并清晰披露存疑之处。'],
+  ['来历研究','公布研究计划，邀请研究者在作出长期决策之前共同梳理流转经过。'],
+  ['共享话语权','邀请中国相关参与方共同解读文物，并参与数字访问方式的决定。'],
+  ['返还对话','在研究继续推进的同时，开启关于可能返还的讨论。']
+];
+/* Chinese parallel content, keyed to ARTIFACTS order */
+const ART_ZH = [
+  {
+    meta:'唐代 · 约 9 世纪',
+    era:'唐代 · 约 9 世纪', material:'绢本，墨与设色；附丝织飘带与木质幡足构件', dims:'高 172.5 厘米 × 宽 26.6 厘米', reg:'1919,0101,0.120（旧号 Ch.0025）', display:'亚洲部收藏，多次参与敦煌主题国际展览',
+    intro:'画面为立于莲花之上的菩萨，薄绢正反两面皆绘形象，可在仪仗中举持，也可悬挂于佛塔。三角幡头、两条飘带与幡足压板保存完整。它出自莫高窟第 17 窟藏经洞，该窟约 11 世纪初被封闭，1900 年由王圆箓重新发现。',
+    source:'资料依据 · 大英博物馆藏品记录 1919,0101,0.120；国际敦煌项目（IDP）写本与图像记录。',
+    stages:[
+      {title:'敦煌制作 · 第 17 窟', body:'制作地归入敦煌本地或河西画坊与织坊系统，属学界共识性推断；发现地明确：莫高窟第 17 窟（藏经洞），敦煌。窟址封闭、发现经过与编目体系均有考察记录支撑。'},
+      {title:'王圆箓与斯坦因，1907', body:'王圆箓约 1900 年发现藏经洞后，英籍考古学家奥雷尔·斯坦因于 1907 年抵达敦煌，在首批写本与绘画 bundle 中取得此幡。以捐助庙宇名义进行交易的说法仍是学界持续讨论的材料；此幡单独价格无记载。'},
+      {title:'跨洲转运与分配', body:'斯坦因采集品按与印度官方的协定在英印之间分配，英国部分于 1907–1919 年间陆续运抵伦敦整理编目。分配批次、装箱清单与转运细节仍需对照 IDP 编目逐项核对。'},
+      {title:'1919 年入藏登记', body:'1919 年 1 月以 1919,0101 系列登记入藏大英博物馆，旧号 Ch.0025（千佛洞考察编号）。此后长期作为斯坦因集团核心品类参与研究、出版与国际展览。'}
+    ],
+    doubts:['王道士交出藏品的对价与自愿程度，长期主要依赖斯坦因单方叙述，史实层面讨论仍在进行。','1907–1919 年间分配与转运批次细节，需以 IDP 编目逐项核对。','此幡在敦煌的具体悬挂位置（窟内供养或室外仪式）无直接记载。','9 世纪具体断代以官网编目为准，画风断代存在讨论空间。'],
+    perspQ:['洞窟原初供养语境的证据可能留存于何处？','研究问题应由谁来设定？','谁应参与决定文物的解读与数字开放方式？','数字访问与实物返还之间，公平的讨论应包含哪些内容？'],
+    instLabel:'菩萨立莲彩绘绢幡，出自敦煌莫高窟第 17 窟。1907 年由斯坦因获取，1919 年登记入藏大英博物馆（1919,0101,0.120）。',
+    collLabel:'此幡有记载的历史从封闭洞窟延伸至伦敦展厅。其交接条件与原初悬挂语境仍未厘清。这段历史应由谁的证据与参与来讲述？'
+  },
+  {
+    meta:'西周早期 · 公元前 11 世纪',
+    era:'西周早期，约公元前 1050–前 1000 年', material:'青铜', dims:'高约 21.6 厘米；径约 42 厘米', reg:'1977,0404.1（亚洲部 OA 系列）', display:'33 号展厅 · 中国与南亚厅，常设展出',
+    intro:'一件盛放黍稷、献祭祖先的青铜食器（簋）。双耳饰兽首与鸟形，腹饰清晰兽面纹与涡纹，四足带兽首，纹饰繁密有序。器底铭文记载周王封康侯于卫、征讨商遗民及周公平定三监之乱，与《史记》等传世文献互证，是推定西周初年年代序列的关键材料之一。',
+    source:'资料依据 · 大英博物馆藏品记录 1977,0404.1；铭文与流传汇总见维基百科“Kang Hou gui”条目。',
+    stages:[
+      {title:'王畿作坊 · 传闻出土地', body:'铸造地由铭文与器形综合推定为西周初年王畿作坊；出土地仅存传闻——“传出自河南辉县”。学者据铭文推测其原属卫国封地（今辉县一带），属文献推断而非发掘记录。'},
+      {title:'器物流入 20 世纪市场', body:'从出土（或流出）到进入市场之间的环节——经手人、时点、是否曾在国内藏家手中递藏——均无公开资料记载。最早可确认的收藏者为英国外交官 Dugald Malcolm；此后器物进入伦敦艺术品市场。'},
+      {title:'伦敦市场流转', body:'器物经何种机构、何时、以何价进入英国收藏，未见记载。20 世纪上半叶英国收藏中国青铜器的通行渠道即此类市场网络，此环节标注为存疑缺口。'},
+      {title:'1977 年入藏', body:'1977 年，博物馆以 Brooke Sewell 遗赠基金购入此器，登记号 1977,0404.1，此后列亚洲部常设展出。入藏年份、基金与登记信息均见官方记录，判定为有记载。'}
+    ],
+    doubts:['“河南辉县”仅为传闻记载，无档案或发掘记录佐证。','出土（或流出）至 20 世纪市场之间的递藏环节整体缺失（存疑）。','伦敦市场经手商行与交易细节未见记载。','个别铭文释读及其与西周初年史事的对应关系，学界仍在讨论。'],
+    perspQ:['辉县传闻的档案线索可以从何处核查？','非科学发掘的器物应如何重建原境？','铭文的哪一种释读应在解读中占优先位置？','拓片与三维扫描的数字共享能为研究提供什么？'],
+    instLabel:'西周青铜礼器（簋），器铸铭文记载封康侯于卫及平定三监之乱。1977 年由 Brooke Sewell 遗赠基金购入（1977,0404.1）。',
+    collLabel:'器物以铭文自述身世，出土地却只是传闻。一件未经发掘的器物能告诉我们什么？填补原境缺口的，又应是谁的学术声音？'
+  },
+  {
+    meta:'5–7 世纪 · 绢本墨笔设色',
+    era:'传统传顾恺之（345–406）；馆方断代约 400–700 年（5–7 世纪）', material:'绢本，墨与设色，手卷；1914 年起分段装裱于板面', dims:'九段 25.0 × 348.5 厘米；侧段 25.0 × 329.0 厘米；佚失题跋 24.8 × 74.0 厘米', reg:'1903,0408,0.1（旧号 Ch.Ptg.1）', display:'91a 展厅因保护每年仅展约六周；33 号厅数字屏常年展示',
+    intro:'画卷取材西晋张华《女史箴》，现存九段（原十二段）：修容、婕妤挡熊、家庭伦理与山水弓箭等场景。线描被誉为“春蚕吐丝”典范，图文交替是汉代“图佐文传”传统的实物样本。卷面叠压着一部微缩的中国收藏史：宋著录、金明藏印、明代递藏、乾隆“四美”藏、约五十方藏印。',
+    source:'资料依据 · 大英博物馆藏品记录 1903,0408,0.1；女史箴图专题展览页；维基百科条目。',
+    stages:[
+      {title:'制作与摹写 · 三种断代观点', body:'“来源”即制作与摹写之地。画卷传统归名顾恺之，卷上无画家署款；馆方断代为约 400–700 年。学界在南朝晚期摹本与隋唐摹本之间分歧（Wen Fong 说 vs 杨新说）；摹写地点与原本面貌均属开放问题。'},
+      {title:'宋至清宫递藏', body:'有记载的链条始于北宋：米芾 1103 年记其在宦官刘有方处；《宣和画谱》1120 年著录顾恺之作品九件；金章宗题签与南宋权相贾似道藏印为实物证据；明代项元汴递藏，卷上留约五十方藏印。乾隆将其列为“四美”之一，加题引首“彤管芳”，钤印三十七方，1746 年重装。“1799 年后仍存清内府”“1870 年慈禧命移殿”标注为假设推断。'},
+      {title:'1900 年缺失的转移环节', body:'1900 年八国联军占领北京期间，第 1 孟加拉枪骑队军官 Clarence A. K. Johnson 上尉与此卷相关。资料称他“设法获得”此卷；家族后人称其因护送一位出身高贵的夫人及家人脱险而获赠此卷——该说法迄今未获证实。转移的确切时间、转交人、条件与授权均无档案记载，是链条上最关键的缺口。'},
+      {title:'1903 年自 Johnson 处购入', body:'1903 年大英博物馆自 Johnson 上尉处购入此卷，登记号 1903,0408,0.1。1914–1915 年间分段揭裱、固定于板面；此后完成高精度数字化，限时展出，并在 33 号厅以数字屏常年展示。'}
+    ],
+    doubts:['1900 年转移环节——转交方、条件、授权——均无档案记载（存疑）。','Johnson 家族“护送获赠”说法未获证实，仅存家族口述。','“1870 年移殿”“1799 年后仍存内府”均为假设推断，缺少直接文献。','摹本年代在南朝晚期、隋、唐三说间仍有分歧；1127 年以前流转大体依据推测。'],
+    perspQ:['1900 年缺口的档案可能留存于何处？','展期限制与数字访问之间应如何平衡？','解读中如何引入中国研究者的声音？','数字共享与实物返还讨论之间应是什么关系？'],
+    instLabel:'女史箴图卷，绢本墨笔设色，传统传顾恺之。1903 年博物馆自 C. Johnson 上尉处购入；资料将 Johnson 的获取置于 1900 年被占的北京，具体经过不明。',
+    collLabel:'画卷有记载的历史贯穿清代内府；向 Johnson 的转移仍未厘清。这段历史应由谁的证据与参与来讲述？'
+  },
+  {
+    meta:'元代 · 1351 年纪年',
+    era:'铭文纪年 1351 年 · 景德镇窑', material:'瓷，钴蓝釉下彩，透明釉罩面', dims:'高 63.5 厘米；径 20.7 厘米', reg:'PDF,B.613 / PDF,B.614（一对各一号）', display:'95 号展厅 · 大维德中国陶瓷馆，常设展出',
+    intro:'最负盛名的元青花之一：颈部纪年铭文将成熟青花工艺锚定在 1351 年，推翻了青花始于明代的旧说。颈部饰象耳；器身自口沿至足部分层排布菊花、蕉叶、凤穿莲、云龙赶珠与牡丹缠枝纹，钴蓝色浓。铭文记述信州路玉山县奉圣弟子张文进，为“星源祖殿”打供一对花瓶及香炉；原配香炉今未传世。',
+    source:'资料依据 · 大英博物馆藏品记录 PDF,B.613、PDF,B.614；大维德花瓶与大维德基金会维基条目。',
+    stages:[
+      {title:'1351 年定购与捐赠', body:'1351 年铭文是直接证据：花瓶由奉圣弟子张文进定购并捐赠。窑口说为景德镇；所涉祠庙方位——玉山本地或“星源”婺源一带——存在两种学术释读，均属可讨论之处。'},
+      {title:'离庙后的早期流转', body:'两瓶何时、以何种方式离开祠庙，无记载——这是链条上最长的缺口。20 世纪前对分两处：其一 1920 年代归英国藏家 Mountstuart Elphinstone，另一归 Charles E. Russell；Russell 称购自中国藏家吴赖熙，吴氏称得自北京东部一座寺院的僧人，维基百科明确指出此说未能核实，判定为存疑记载。'},
+      {title:'市场重聚，1935', body:'1935 年 Russell 一件出拍卖；珀西瓦尔·大维德爵士（1892–1964）竞得，与 Elphinstone 旧藏一件重聚成对。拍卖记录闭合了这一环节：两瓶经拍卖行与藏家体系完成“市场重聚”，判定为有记载。'},
+      {title:'基金会成立与移交，1950–2025', body:'大维德基金会 1950 年以毕生收藏为基础成立，藏品长期公开展陈。2009 年 4 月 23 日基金会藏品整体进入大英博物馆，列 95 号展厅；2025 年 4 月 2 日器物正式移交博物馆。官网以“One of the David Vases”分别著录两瓶。'}
+    ],
+    doubts:['1351 年至 1920 年代间六百年流转整体缺环（存疑）。','“北京东部寺院僧人”来源陈述未能核实，仅存转述。','“星源祖殿”方位存在两种学术释读。','原配香炉今未传世，供器组合原貌依铭文与同期器物推演。'],
+    perspQ:['六百年缺环可能存在哪些档案可能？','“市场重聚”对器物所有权与解读意味着什么？','民间信仰铭文应如何进入青花名品的历史叙述？','基金会移藏模式对数字共享制度有何设计启示？'],
+    instLabel:'元青花云龙纹象耳大瓶一对，带 1351 年纪年铭文，景德镇窑产。1950 年起归大维德基金会，藏品 2009 年进入大英博物馆；两瓶于 2025 年正式移交（PDF,B.613 / B.614）。',
+    collLabel:'这对花瓶经市场与基金会接力而来，而非战火劫掠——另一种来历缺口。所有权、解读与数字共享的决策，应在哪些制度主体之间展开？'
+  },
+  {
+    meta:'辽代 · 10–12 世纪',
+    era:'辽 907–1125；近年有 12 世纪后期乃至更晚说（Gillman 中心约 1210；Hsu 1519 说）', material:'陶胎，釉彩多色（三彩）；分块模制并内设铁条支撑', dims:'与真人等身坐像（依官网藏品数据）', reg:'1913,1221.1', display:'亚洲部收藏；同组造像散落全球十余家机构',
+    intro:'易县三彩罗汉组像中的一尊，原组通常认为有十六或十八尊，沿石窟罗汉堂壁面列置，下配镂空须弥山式底座。学界称其为“世界最重要的陶瓷雕塑组像之一”。造像分块模制、内插铁条支掌，两次烧成、多色铅釉；长耳与绿袍遵循早期佛教造像程式，面相、手姿与衣纹却接近真实僧人像。',
+    source:'资料依据 · 大英博物馆藏品记录 1913,1221.1；易县三彩罗汉维基条目。',
+    stages:[
+      {title:'河北易县洞窟背景', body:'出土地通说为河北易县（易州）山洞群，20 世纪初发现于北京以南河北易县一带洞窟。组像原为罗汉堂列像；1912 年所谓发现地并非原堂，确切洞窟与原始位置为存疑。'},
+      {title:'移出洞窟进入市场，1912–13', body:'1912 年，中国古董商、德裔汉学家 Friedrich Perzynski 购得数尊罗汉运往欧洲；1913 年已有两尊在巴黎。其“造访只剩残件洞窟”的叙述近年受到学者质疑，真实描述有所保留地采信。移出过程中的破损（部分仅存头部）记录了危险的运输。Perzynski 经手有记载，目的地、次序与对价为存疑细节。'},
+      {title:'经手转运，有记载', body:'博物馆所藏一尊经伦敦商行 S. M. Franck & Co. 购入，官方藏品记录明确记载“Purchased from S M Franck & Co”。其余巴黎、柏林、纽约流转路径另见各馆记录。'},
+      {title:'1913 年 12 月入藏', body:'1913 年 12 月登记入藏，号 1913,1221.1；购藏资金来自国家艺术藏品基金（Art Fund）与政府补助金（Grant-in-aid）。1914 年 5 月馆长 R. L. Hobson 在《伯灵顿杂志》撰文“A New Chinese Masterpiece in the British Museum”予以介绍，一时评轰动。'}
+    ],
+    doubts:['确切洞窟与“发现地是否原始位置”不明（维基明示 original location unknown）。','移出洞窟的主导者、次序与对价无档案，Perzynski 自述真实性存疑。','断代诸说并存：辽代、12 世纪后期说（Gillman）、1519 年说（Hsu）。','现存约九至十尊的完整清单与各尊损修记录仍待系统核对；窑口（通说龙泉务窑）依料化学比对推定，属假设推断。'],
+    perspQ:['原组的全球完整清单应如何建档？','虚拟团聚与实物返还讨论是什么关系？','原型罗汉是否可考为某一具体僧人？','破损与修复史如何在借展记录中透明呈现？'],
+    instLabel:'等身三彩釉坐罗汉，传出于河北易县洞窟组像。经伦敦商行 S. M. Franck & Co. 购入，1913 年 12 月登记入藏（1913,1221.1），由 Art Fund 与政府补助金支持。',
+    collLabel:'罗汉们作为一组被拆散、散落十余家机构。数字团聚可以如实呈现当年并坐的整体——这样的复原，应在多大程度上替代对返还与共同保管的讨论？'
+  },
+  {
+    meta:'唐代 · 8 世纪前期',
+    era:'唐代，8 世纪前期；以刘廷荀墓纪年 728 年为制作年代记录', material:'陶胎三彩（铜绿、铁棕与奶白釉）', dims:'高约 86.3 厘米（据馆藏尺寸转录，以官网为准）', reg:'1936,1012.228', display:'33 号厅常设展出，为该厅唐代明器组合核心展品之一',
+    intro:'一尊昂首直立的双峰骆驼，鞍上满载成卷丝绸与折叠织物，旁有兽面驮囊。三彩以铜氧化物成绿、铁氧化物成棕，配合奶白釉面，烧成约 750–800°C；大件器身分段模塑后以泥浆黏接。它属于十三件一组的墓俑（五对加三件），墓主通说为唐代将军与枢密重臣刘廷荀，卒于 728 年。',
+    source:'资料依据 · 大英博物馆藏品记录 1936,1012.228；刘廷荀墓唐三彩俑维基条目。',
+    stages:[
+      {title:'洛阳窑口 · 传闻墓葬', body:'制作地记为洛阳一带三彩窑口（通说，属推断）；出土地官网记为洛阳，并标注“传出自刘廷荀将军墓”。“传为”二字说明墓葬归属是传闻性记载；俑群与墓俑的关联依赖一份下落不明的拓片。洛阳城为有记载，刘廷荀墓归属为存疑推断。'},
+      {title:'墓内到市场', body:'俑群在 20 世纪早期以“早期二十世纪流出”的品类出现。从墓葬出土（或被盗）到进入古董市场之间的时点、经手人与途径，无公开档案记载，属存疑缺口，也是重建墓葬原境需要追问的起点。'},
+      {title:'进入收藏体系', body:'俑群先入英国藏家 George Eumorfopoulos（1863–1939）收藏，后转入机构视野。《泰晤士报》1935 年 1 月 28 日报道：Eumorfopoulos 以低于市价条件将其庞大藏品让予大英博物馆与维多利亚和艾尔伯特博物馆联合收藏。'},
+      {title:'1936 年入藏登记', body:'此俑 1935–36 年购自 Eumorfopoulos，1936 年 10 月以 1936,1012 系列登记，号 1936,1012.228；同组十三件以相近编号并列登记。俑群自此成为中国厅常设组合，并被 BBC《百件文物中的世界史》列为第 55 件。'}
+    ],
+    doubts:['墓葬归属依赖一份下落不明的墓志拓片（维基明示 whereabouts unknown）。','墓内到市场的流转环节无档案记载（存疑）。','“十三件同出一墓”的完整性依 Hobson 1921 年转述，无独立发掘记录。','刘廷荀生平细节以拓片译文为源，拓片本身不可核实。'],
+    perspQ:['墓志拓片与早期贸易档案可以从何处核查？','丝路叙事应如何做当代解读？','源文化语境复原与丧葬展示之间的边界在哪里？','墓主本人的声音应如何与骆驼形象并列呈现？'],
+    instLabel:'三彩釉陶载丝双峰骆驼俑，属刘廷荀（卒于 728 年）墓俑组。1935–36 年购自 George Eumorfopoulos，1936 年登记入藏（1936,1012.228）。',
+    collLabel:'骆驼驮着可见的丝路丝绸，墓葬与墓主却依托一份下落不明的拓片。在把它读作直接的墓葬记录之前，未来访客应当了解哪些不确定性？'
+  }
+];
+
+/* JS MOUNT: render repeated components (cards, grid) */
+function renderReusable(){
+  const list = document.getElementById('browseList');
+  list.innerHTML = ARTIFACTS.map((a,i)=>{
+    const z = ART_ZH[i] || {};
+    const primary = pick(a.en, a.zh);
+    const secondary = pick(a.zh, a.en);
+    const meta = pick(a.meta, z.meta);
+    return `
+    <button class="js-button js-card flex items-center gap-4 w-full text-left" data-goto="detail" data-index="${i}">
+      <img src="${a.img}" alt="${a.en}" class="js-card-image w-[125px] h-[125px] object-cover rounded-[2px]">
+      <span class="flex-1">
+        <span class="block font-serif font-semibold text-[13px] leading-[19px]">${primary}</span>
+        <span class="block font-cjk text-[10px] text-brown mt-[7px]">${secondary}</span>
+        <span class="block font-sans text-[8.5px] text-brown/60 mt-1">${meta}</span>
+      </span>
+    </button>`;
+  }).join('');
+
+  const cols=[[],[],[],[],[]];
+  GRID_TILES.forEach((t,i)=>cols[i%5].push(t));
+  const tile=t=>`
+    <button class="js-button js-grid-tile w-[125px] h-[125px] rounded-[2px] overflow-hidden ${t.img?'':'bg-sand'}" ${t.index!=null?`data-goto="detail" data-index="${t.index}"`:''}>
+      ${t.img?`<img src="${t.img}" alt="" class="w-full h-full object-cover">`:''}
+    </button>`;
+  document.getElementById('browseGrid').innerHTML = cols.map((col,ci)=>`
+    <div class="flex flex-col gap-y-[21px] ${ci%2?'mt-[63px]':''}">${col.map(tile).join('')}</div>`).join('');
+}
+
+/* ===== Detail page: BTL-style object / evidence / perspectives / hearing / label ===== */
+let selected = 0;
+let detailSection = 'object';
+let evidenceFilter = 'All';
+let galleryCurrent = 0;
+
+function factRow(label, value){
+  return `<div class="grid grid-cols-[92px_1fr] gap-y-3 gap-x-4 items-baseline">
+    <span class="font-sans text-[9px] tracking-[.14em] text-brown/60">${label}</span>
+    <span class="js-text font-serif text-[12.5px] leading-[18px]">${value}</span>
+  </div>`;
+}
+
+function renderEvidence(){
+  const a = ARTIFACTS[selected];
+  const zStages = (ART_ZH[selected]||{}).stages || [];
+  const rows = a.stages.map((s,i)=>({...s, zt:zStages[i]||{}})).filter(s=>{
+    if(evidenceFilter==='All') return true;
+    if(evidenceFilter==='Recorded') return s.status==='Recorded';
+    return s.status!=='Recorded';
+  });
+  document.getElementById('detailTimeline').innerHTML = rows.map(s=>`
+    <details class="rounded-[12px] bg-card border border-labelstroke" ${s.status!=='Recorded'?'open':''}>
+      <summary class="flex items-center gap-3 p-4 cursor-pointer list-none">
+        <span class="flex-1">
+          <span class="block font-sans text-[9px] tracking-[.14em] text-date">${pick(s.tag.toUpperCase(), TAG_ZH[s.tag]||s.tag)}</span>
+          <span class="block font-serif text-[15px] leading-[20px] mt-1">${pick(s.title, s.zt.title)}</span>
+        </span>
+        <span class="px-2 py-1 rounded-full font-sans text-[9px] shrink-0 ${BADGE_CLS[s.status]}">${pick(s.status, STATUS_ZH[s.status])}</span>
+      </summary>
+      <p class="px-4 pb-4 font-serif text-[12.5px] leading-[19px] text-brown">${pick(s.body, s.zt.body)}</p>
+    </details>`).join('') || `<p class="js-text font-serif italic text-[12px] text-brown/60">${tr('ev.empty')}</p>`;
+  document.querySelectorAll('#evidenceFilters [data-filter]').forEach(b=>{
+    const on=b.dataset.filter===evidenceFilter;
+    b.classList.toggle('bg-rust',on); b.classList.toggle('text-cream',on);
+    b.classList.toggle('bg-labelcream',!on); b.classList.toggle('border-labelstroke',!on); b.classList.toggle('text-ink',!on);
+    b.setAttribute('aria-pressed', on);
+  });
+}
+
+function renderDetail(){
+  const a = ARTIFACTS[selected];
+  const z = ART_ZH[selected] || {};
+  document.querySelector('.js-detail-en').textContent = pick(a.en, a.zh);
+  document.querySelector('.js-detail-zh').textContent = pick(a.zh, a.en);
+  document.querySelector('.js-detail-meta').textContent = pick(a.meta, z.meta);
+  const hero = document.querySelector('.js-detail-hero');
+  hero.src = a.img; hero.alt = a.en;
+  document.querySelector('.js-detail-title').textContent = pick(a.en, a.zh);
+  document.querySelector('.js-detail-title-zh').textContent = pick(a.zh, a.en);
+  document.querySelector('.js-detail-title-meta').textContent = pick(a.meta, z.meta);
+  document.querySelector('.js-detail-desc').textContent = pick(a.intro, z.intro);
+  document.querySelector('.js-detail-source').textContent = pick(a.source, z.source);
+  document.getElementById('detailFacts').innerHTML =
+    factRow(tr('facts.era'), pick(a.era, z.era)) + factRow(tr('facts.material'), pick(a.material, z.material)) +
+    factRow(tr('facts.dims'), pick(a.dims, z.dims)) + factRow(tr('facts.reg'), pick(a.reg, z.reg)) +
+    factRow(tr('facts.display'), pick(a.display, z.display));
+  const doubts = pick(a.doubts, z.doubts);
+  document.getElementById('detailDoubts').innerHTML =
+    `<p class="font-sans text-[9px] tracking-[.18em] text-brown/60">${tr('detail.doubtsTag')}</p>` +
+    doubts.map(d=>`<p class="js-text font-serif text-[12px] leading-[18px] mt-3">· ${d}</p>`).join('');
+  document.getElementById('perspList').innerHTML = PERSPECTIVES.map(([t,p],i)=>{
+    const zp = PERSPECTIVES_ZH[i] || [];
+    return `
+    <article class="rounded-[14px] bg-card border border-labelstroke p-5">
+      <span class="inline-block px-2 py-1 rounded-full bg-black/[.06] font-sans text-[9px] tracking-[.1em] text-brown/70">${tr('badge.pos')}</span>
+      <h3 class="font-serif text-[16px] mt-3">${pick(t, zp[0])}</h3>
+      <p class="js-text font-serif text-[12.5px] leading-[19px] mt-2">${pick(p, zp[1])}</p>
+      <p class="js-text font-serif italic text-[12px] leading-[18px] text-brown/70 mt-2">${pick(a.perspQ[i], (z.perspQ||[])[i])}</p>
+      <textarea class="js-persp-input mt-4 w-full rounded-xl border border-brown/30 bg-card p-3 font-sans text-[12px] leading-[18px]" rows="2" placeholder="${tr('persp.placeholder')}"></textarea>
+    </article>`;
+  }).join('');
+  document.getElementById('commentList').innerHTML = COMMENT_BODIES.map((b,i)=>`
+    <article class="js-comment flex gap-[10px]">
+      <span class="w-[45px] h-[45px] rounded-full bg-sand shrink-0"></span>
+      <div class="flex-1">
+        <p class="font-serif text-[13px]">${pick(NAME_POOL[i], NAME_POOL_ZH[i])} <span class="font-sans text-[10px] text-brown/55">${tr('comment.example')}</span></p>
+        <p class="js-text font-serif text-[12.5px] leading-[19px] mt-1">${pick(b, COMMENT_BODIES_ZH[i])}</p>
+      </div>
+    </article>`).join('');
+  document.getElementById('labelList').innerHTML = `
+    <article class="rounded-[14px] bg-card border border-labelstroke p-5">
+      <span class="inline-block px-2 py-1 rounded-full bg-black/[.06] font-sans text-[9px] tracking-[.1em] text-brown/70">${tr('badge.inst')}</span>
+      <h3 class="font-serif text-[16px] mt-3">${tr('label.inst')}</h3>
+      <p class="js-text font-serif text-[12.5px] leading-[19px] mt-2">${pick(a.instLabel, z.instLabel)}</p>
+      <p class="js-text font-sans text-[10px] leading-[16px] text-brown/60 mt-3">${pick(a.source, z.source)}</p>
+    </article>
+    <article class="rounded-[14px] bg-black/[.06] border border-labelstroke p-5">
+      <span class="inline-block px-2 py-1 rounded-full bg-rust/15 font-sans text-[9px] tracking-[.1em] text-rust">${tr('badge.draft')}</span>
+      <h3 class="font-serif text-[16px] mt-3">${tr('label.coll')}</h3>
+      <p class="js-text font-serif text-[12.5px] leading-[19px] mt-2">${pick(a.collLabel, z.collLabel)}</p>
+    </article>`;
+  document.querySelector('.js-view-3d').classList.toggle('hidden', !a.model);
+  evidenceFilter = 'All';
+  renderEvidence();
+  showDetailSection('object');
+}
+
+function showDetailSection(name){
+  detailSection = name;
+  document.querySelectorAll('section[data-screen="detail"] > [data-section]').forEach(s=>s.classList.toggle('hidden', s.dataset.section!==name));
+  document.querySelectorAll('.js-side-item').forEach(b=>{
+    const on=b.dataset.section===name;
+    b.classList.toggle('bg-black/10',on);
+    b.classList.toggle('text-rust',on);
+  });
+  window.scrollTo(0,0);
+}
+
+/* JS MOUNT: screen router with history stack */
+const NAV_SCREENS = new Set(['home','browse','grid','scan','gallery','account','detail']);
+const TAB_FOR = {home:'home', browse:'browse', grid:'browse', detail:'browse', scan:'home', gallery:'home', account:'account'};
+let history = ['home'];
+function showScreen(name, {push=true}={}){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('is-active', s.dataset.screen===name));
+  if(name==='detail') renderDetail();
+  if(push){ if(history[history.length-1]!==name) history.push(name); }
+  else { history[history.length-1]=name; }
+  const nav = document.getElementById('bottomNav');
+  nav.style.display = NAV_SCREENS.has(name) ? 'flex' : 'none';
+  const side = document.getElementById('sideMenu');
+  if(side) side.classList.toggle('hidden', name!=='detail');
+  const tab = TAB_FOR[name];
+  document.querySelectorAll('.js-nav-item').forEach(b=>b.classList.toggle('is-active', b.dataset.tab===tab));
+  window.scrollTo(0,0);
+}
+function goBack(){
+  if(history.length>1){ history.pop(); showScreen(history[history.length-1], {push:false}); }
+  else showScreen('home', {push:false});
+}
+function bindRouter(){
+  document.addEventListener('click', e=>{
+    if(e.target.closest('.js-back')){ goBack(); return; }
+    const el = e.target.closest('[data-goto]');
+    if(!el) return;
+    if(el.dataset.goto==='detail' && el.dataset.index!=null) selected = +el.dataset.index;
+    if(el.classList.contains('js-nav-item')){ history = [el.dataset.goto]; }
+    showScreen(el.dataset.goto, {push:!el.hasAttribute('data-replace')});
+  });
+  document.querySelectorAll('.js-back-lang').forEach(b=>b.addEventListener('click', goBack));
+}
+
+/* JS MOUNT: gallery cover flow – neighbours fade behind, swipe to centre */
+function bindGallery(){
+  const flow = document.getElementById('galleryFlow');
+  const caption = document.getElementById('galleryCaption');
+  let i = 0;
+  flow.innerHTML = ARTIFACTS.map((a,k)=>`
+    <button class="js-button js-gallery-card absolute left-1/2 top-0 w-[240px] h-[300px] rounded-[3px] overflow-hidden shadow-lg" data-index="${k}" aria-label="${a.en}">
+      <img src="${a.img}" alt="${a.en}" class="w-full h-full object-cover">
+    </button>`).join('');
+  const cards=[...flow.querySelectorAll('.js-gallery-card')];
+  const render=()=>{
+    galleryCurrent=i;
+    cards.forEach((c,k)=>{
+      const d=k-i, ad=Math.abs(d);
+      c.style.transform=`translateX(calc(-50% + ${d*260}px)) scale(${ad===0?1:ad===1?.92:.85})`;
+      c.style.opacity = ad===0?1:ad===1?.4:0;
+      c.style.zIndex = 10-ad;
+      c.style.pointerEvents = ad<=1?'auto':'none';
+    });
+    caption.textContent = pick(ARTIFACTS[i].en, ARTIFACTS[i].zh);
+  };
+  const go=n=>{ i=Math.max(0,Math.min(ARTIFACTS.length-1,n)); render(); };
+  cards.forEach(c=>c.addEventListener('click',()=>{
+    const k=+c.dataset.index;
+    if(k===i){ selected=k; showScreen('detail'); } else go(k);
+  }));
+  let sx=null;
+  flow.addEventListener('pointerdown',e=>{ sx=e.clientX; });
+  flow.addEventListener('pointerup',e=>{
+    if(sx==null) return;
+    const dx=e.clientX-sx;
+    if(dx<-40) go(i+1); else if(dx>40) go(i-1);
+    sx=null;
+  });
+  render();
+}
+
+/* JS MOUNT: detail sub-sections, evidence filter, side floating menu */
+function bindDetailUI(){
+  document.querySelectorAll('#evidenceFilters [data-filter]').forEach(b=>{
+    b.addEventListener('click',()=>{ evidenceFilter=b.dataset.filter; renderEvidence(); });
+  });
+  const panel=document.getElementById('sideMenuPanel');
+  document.getElementById('sideMenuToggle').addEventListener('click',()=>panel.classList.toggle('hidden'));
+  document.querySelectorAll('.js-side-item').forEach(b=>{
+    b.addEventListener('click',()=>{
+      showDetailSection(b.dataset.section);
+      panel.classList.add('hidden');
+    });
+  });
+  document.querySelectorAll('.js-next-section').forEach(b=>{
+    b.addEventListener('click',()=>showDetailSection(b.dataset.next));
+  });
+}
+
+/* JS MOUNT: comment modal / bottom sheet */
+function bindModals(){
+  const sheet=document.getElementById('commentSheet');
+  document.querySelectorAll('.js-comment-open').forEach(b=>b.addEventListener('click',()=>{
+    sheet.classList.remove('hidden');
+    requestAnimationFrame(()=>sheet.querySelector('.js-sheet').classList.add('is-open'));
+  }));
+  sheet.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{
+    sheet.querySelector('.js-sheet').classList.remove('is-open');
+    setTimeout(()=>sheet.classList.add('hidden'),250);
+  }));
+  sheet.querySelector('.js-modal-submit').addEventListener('click',()=>{
+    sheet.querySelector('.js-sheet').classList.remove('is-open');
+    setTimeout(()=>sheet.classList.add('hidden'),250);
+  });
+}
+
+/* Theme: light / dark */
+function applyTheme(mode){
+  const app=document.getElementById('app');
+  app.dataset.theme=mode;
+  document.body.classList.toggle('theme-dark', mode==='dark');
+  try{localStorage.setItem('btl-theme',mode)}catch(err){}
+  document.querySelectorAll('#themeToggle [data-theme-mode]').forEach(b=>{
+    const on=b.dataset.themeMode===mode;
+    b.classList.toggle('bg-rust',on); b.classList.toggle('text-cream',on);
+    b.classList.toggle('bg-labelcream',!on); b.classList.toggle('border-labelstroke',!on); b.classList.toggle('text-ink',!on);
+  });
+}
+function bindTheme(){
+  document.querySelectorAll('#themeToggle [data-theme-mode]').forEach(b=>{
+    b.addEventListener('click',()=>applyTheme(b.dataset.themeMode));
+  });
+  let saved='light';
+  try{saved=localStorage.getItem('btl-theme')||'light'}catch(err){}
+  applyTheme(saved);
+}
+
+/* I18N: apply current language to static strings, placeholders and re-render dynamic lists */
+function applyLang(){
+  document.documentElement.lang = lang==='zh' ? 'zh-CN' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = tr(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ el.placeholder = tr(el.dataset.i18nPh); });
+  document.querySelectorAll('.js-next-section').forEach(b=>{
+    const label=b.querySelector('.js-next-label');
+    if(label) label.textContent = tr('next.prefix')+' · '+tr('next.'+b.dataset.next);
+  });
+  document.querySelectorAll('.js-lang-btn').forEach(b=>{
+    const on=b.dataset.lang===lang;
+    b.classList.toggle('bg-rust',on); b.classList.toggle('text-cream',on);
+    b.classList.toggle('bg-labelcream',!on); b.classList.toggle('border-labelstroke',!on); b.classList.toggle('text-ink',!on);
+  });
+  renderReusable();
+  const cap=document.getElementById('galleryCaption');
+  if(cap && ARTIFACTS[galleryCurrent]) cap.textContent = pick(ARTIFACTS[galleryCurrent].en, ARTIFACTS[galleryCurrent].zh);
+  const active=document.querySelector('.screen.is-active');
+  if(active && active.dataset.screen==='detail') renderDetail();
+}
+function bindLang(){
+  document.querySelectorAll('.js-lang-btn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      lang=b.dataset.lang;
+      try{localStorage.setItem('btl-lang',lang)}catch(err){}
+      applyLang();
+      goBack();
+    });
+  });
+}
+
+renderReusable();
+bindRouter();
+bindGallery();
+bindDetailUI();
+bindModals();
+bindTheme();
+bindLang();
+applyLang();
+showScreen('home');
+</script>
+</body>
+</html>
