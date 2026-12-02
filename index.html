@@ -11,7 +11,7 @@
   tailwind.config = {
     theme: { extend: {
       colors: {
-        cream: '#F1E7D6', sand: '#E7D9C1', card: '#FAF3E6', ink: '#1A1512',
+        cream: '#F9E8D0', sand: '#E7D9C1', card: '#FAF3E6', ink: '#1A1512',
         brown: '#4A3728', midbrown: '#8A6A46', lightbrown: '#624A39',
         rust: '#88402C', labelcream: '#FCF6EB', labelstroke: '#BCA68B',
         date: '#916044', dark: '#0E0C0A', deepcream: '#E7D9C1'
@@ -26,7 +26,7 @@
 </script>
 <style>
   html,body{margin:0;padding:0}
-  body{background:#e7d9c1;-webkit-font-smoothing:antialiased}
+  body{background:#F9E8D0;-webkit-font-smoothing:antialiased}
   .screen{display:none;min-height:100vh;padding-bottom:100px}
   .screen.is-active{display:block}
   .no-scrollbar::-webkit-scrollbar{display:none}
@@ -74,6 +74,148 @@
   #app[data-theme="dark"] .text-date{color:#C98A6A}
   body.theme-dark{background:#1E1613}
   #app[data-theme="dark"] #sideMenuPanel{background:rgba(42,32,27,.94)}
+
+  /* ============================================================
+     SPECIAL EXHIBITIONS — independent palette, material texture
+     ============================================================ */
+  .ex{
+    --ex-bg:#12100E; --ex-panel:#1C1815; --ex-panel2:#241E19;
+    --ex-ink:#EFE5D3; --ex-mute:#A5937B; --ex-faint:#6E6153;
+    --ex-gold:#C6A15B; --ex-cin:#A5432F; --ex-jade:#5E7A66; --ex-paper:#E7DCC4;
+    background:var(--ex-bg); color:var(--ex-ink); position:relative;
+    font-family:'Baskervville','Noto Serif SC',Georgia,serif;
+  }
+  .ex::before{
+    content:''; position:absolute; inset:0; pointer-events:none; z-index:1; opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
+  .ex>*{position:relative; z-index:2}
+  .ex-kicker{font-family:'Inter',sans-serif;font-size:8.5px;letter-spacing:.26em;color:var(--ex-gold);text-transform:uppercase}
+  .ex-h1{font-size:30px;line-height:1.12;letter-spacing:.01em}
+  .ex-h1 em{font-style:italic;color:var(--ex-gold)}
+  .ex-h2{font-size:21px;line-height:1.25;font-style:italic}
+  .ex-h3{font-size:15px;line-height:1.35}
+  .ex-zh{font-family:'Noto Serif SC',serif}
+  .ex-p{font-size:12.5px;line-height:21px;color:#CDBFA9}
+  .ex-p strong{color:var(--ex-ink);font-weight:400}
+  .ex-cap{font-family:'Inter',sans-serif;font-size:9px;line-height:15px;letter-spacing:.04em;color:var(--ex-faint)}
+  .ex-rule{height:1px;background:linear-gradient(90deg,var(--ex-gold),rgba(198,161,91,0));opacity:.45}
+  .ex-quote{font-size:15px;line-height:24px;color:var(--ex-ink)}
+  html[lang="zh-CN"] .ex-h1 em,html[lang="zh-CN"] .ex-h2{font-style:normal}
+  .ex-quote-cn{font-family:'Noto Serif SC',serif;font-size:13px;line-height:22px;color:#CDBFA9}
+  .ex-card{background:linear-gradient(160deg,var(--ex-panel2),var(--ex-panel));border:1px solid rgba(198,161,91,.22);border-radius:4px}
+  .ex-num{font-family:'Inter',sans-serif;font-size:9px;letter-spacing:.2em;color:var(--ex-gold)}
+  .ex-chip{display:inline-block;padding:2px 8px;border-radius:99px;font-family:'Inter',sans-serif;font-size:8px;letter-spacing:.1em;border:1px solid rgba(198,161,91,.4);color:var(--ex-gold)}
+  .ex-chip.unk{border-color:rgba(165,67,47,.6);color:#D98A72}
+  .ex-chip.mix{border-color:rgba(198,161,91,.55);color:#D8BE8C}
+  /* reveal on scroll */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1)}
+  .rv.in{opacity:1;transform:none}
+  /* hero */
+  .ex-hero{position:relative;height:430px;overflow:hidden}
+  .ex-hero img{width:100%;height:100%;object-fit:cover;filter:grayscale(.25) contrast(1.05) brightness(.62)}
+  .ex-hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,16,14,.15) 0%,rgba(18,16,14,.35) 45%,var(--ex-bg) 96%)}
+  .ex-hero .vign{position:absolute;inset:0;box-shadow:inset 0 0 90px 30px rgba(0,0,0,.6)}
+  /* home entry cards */
+  .ex-entry{position:relative;display:block;width:100%;height:132px;border-radius:10px;overflow:hidden;text-align:left}
+  .ex-entry img{width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(.9)}
+  .ex-entry .ev{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,16,14,.05),rgba(18,16,14,.88))}
+  .ex-entry .eb{position:absolute;left:16px;right:16px;bottom:14px;color:#EFE5D3}
+  .ex-entry .ek{font-family:'Inter',sans-serif;font-size:8px;letter-spacing:.22em;color:#C6A15B}
+  .ex-entry .et{display:block;font-family:'Baskervville',serif;font-size:18px;line-height:22px;margin-top:4px}
+  .ex-entry .es{display:block;font-family:'Noto Serif SC',serif;font-size:10.5px;color:#CDBFA9;margin-top:3px}
+  /* timeline */
+  .tl-wrap{position:relative}
+  .tl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tl-track{display:flex;align-items:flex-start;gap:0;padding:26px 24px 10px;min-width:max-content;position:relative}
+  .tl-line{position:absolute;left:24px;right:24px;top:30px;height:1px;background:rgba(239,229,211,.18)}
+  .tl-fill{position:absolute;left:24px;top:30px;height:1px;background:linear-gradient(90deg,var(--ex-gold),var(--ex-cin));width:0;transition:width .6s cubic-bezier(.22,.61,.36,1)}
+  .tl-node{position:relative;width:96px;flex:0 0 auto;text-align:left;padding-top:0}
+  .tl-node .dot{display:block;width:9px;height:9px;border-radius:99px;border:1px solid rgba(239,229,211,.5);background:var(--ex-bg);margin-left:0;transition:all .3s}
+  .tl-node .yr{display:block;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.08em;margin-top:12px;color:#B7A68C;transition:color .3s}
+  .tl-node .lb{display:block;font-family:'Noto Serif SC',serif;font-size:9px;line-height:14px;color:#7E7161;margin-top:2px;max-width:88px}
+  .tl-node.on .dot{background:var(--ex-gold);border-color:var(--ex-gold);box-shadow:0 0 0 4px rgba(198,161,91,.18)}
+  .tl-node.on .yr{color:var(--ex-ink)}
+  .tl-node.on .lb{color:#C0AF95}
+  /* map */
+  .mp{position:relative}
+  .mp svg{display:block;width:100%;height:auto}
+  .mp .land{fill:#EFE5D3;opacity:.07;filter:blur(.6px)}
+  .mp .grat{stroke:#EFE5D3;stroke-width:.4;opacity:.09}
+  .mp .arc{fill:none;stroke:var(--ex-gold);stroke-width:.7;opacity:.45;stroke-dasharray:2 3}
+  .mp .dot{fill:var(--ex-gold);cursor:pointer;transition:all .25s}
+  .mp .dot.off{fill:#6E6153}
+  .mp .ring{fill:none;stroke:var(--ex-gold);stroke-width:.6;opacity:.5}
+  .mp .lab{font-family:'Inter',sans-serif;font-size:7px;letter-spacing:.1em;fill:#A5937B}
+  .mp .site{fill:var(--ex-cin)}
+  /* niche wall */
+  .wall{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+  .niche{position:relative;aspect-ratio:.5;border-radius:52% 52% 5% 5%/36% 36% 3% 3%;background:radial-gradient(ellipse at 50% 92%,#2E261F,#151210 78%);border:1px solid rgba(198,161,91,.18);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;cursor:pointer;transition:all .4s}
+  .niche svg{width:78%;height:auto;margin-bottom:2px;opacity:.95;transition:all .5s}
+  .niche.gone{background:transparent;border-style:dashed;border-color:rgba(239,229,211,.14)}
+  .niche.gone svg{opacity:0;transform:translateY(10px) scale(.94)}
+  .niche.on{border-color:var(--ex-gold);box-shadow:0 0 0 2px rgba(198,161,91,.14)}
+  .wall-legend{display:flex;gap:14px;font-family:'Inter',sans-serif;font-size:8px;letter-spacing:.08em;color:var(--ex-faint)}
+  .wall-legend i{display:inline-block;width:7px;height:7px;border-radius:99px;margin-right:5px;vertical-align:middle}
+  /* hotspots */
+  .hs{position:absolute;width:16px;height:16px;border-radius:99px;border:1px solid var(--ex-gold);background:rgba(198,161,91,.15);cursor:pointer;transition:all .3s}
+  .hs::after{content:'';position:absolute;inset:-6px;border-radius:99px;border:1px solid rgba(198,161,91,.25);animation:pulse 2.6s infinite}
+  @keyframes pulse{0%{transform:scale(.8);opacity:.8}70%{transform:scale(1.5);opacity:0}100%{opacity:0}}
+  .hs.on{background:var(--ex-gold)}
+  /* progress bar for exhibition reading */
+  .ex-prog{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:402px;height:2px;background:rgba(198,161,91,.14);z-index:40}
+  .ex-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ex-gold),var(--ex-cin))}
+  /* small ghost button */
+  .ex-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid rgba(198,161,91,.4);border-radius:99px;font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.12em;color:var(--ex-gold)}
+  /* two static moments, joined by a single arrow */
+  .ex-time{position:relative;white-space:nowrap;font-family:'Inter',sans-serif;font-size:9px;letter-spacing:.14em;padding-bottom:7px;color:#6E6153;transition:color .35s}
+  .ex-time.on{color:var(--ex-gold)}
+  .ex-time.on::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ex-gold)}
+  .ex-time-arrow{flex:1;height:22px;display:flex;align-items:center;justify-content:center;color:#706252;transition:color .3s,transform .3s}
+  .ex-time-arrow:hover{color:var(--ex-gold)}
+  .ex-time-arrow:active{transform:scaleX(.96)}
+
+  /* ============================================================
+     REFINEMENT — shared micro-interactions and typographic detail
+     ============================================================ */
+  button{transition:opacity .2s ease,background-color .28s ease,border-color .28s ease,color .28s ease,transform .22s cubic-bezier(.22,.61,.36,1)}
+  button:active{transform:scale(.987)}
+  button:focus-visible{outline:1px solid rgba(198,161,91,.85);outline-offset:2px}
+  .accent-on{background:#563131!important;color:#F9E8D0!important;border-color:#563131!important}
+  .screen.is-active{animation:screenIn .34s cubic-bezier(.22,.61,.36,1) both}
+  @keyframes screenIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  #app [data-goto]:hover{opacity:.88}
+  /* home */
+  .js-entry-scan,.js-entry-gallery{border:1px solid rgba(74,55,40,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 18px rgba(74,55,40,.06)}
+  .js-entry-scan{border-color:rgba(86,49,49,.42);box-shadow:inset 0 1px 0 rgba(255,235,225,.16),0 6px 18px rgba(86,49,49,.22)}
+  .ex-entry{border:1px solid rgba(198,161,91,.22);box-shadow:0 8px 22px rgba(18,16,14,.12)}
+  .ex-entry img,.js-card-image,.js-gallery-card img{transition:transform .6s cubic-bezier(.22,.61,.36,1),filter .5s ease}
+  .ex-entry:hover img,.js-gallery-card:hover img{transform:scale(1.045)}
+  .js-card:hover .js-card-image{transform:scale(1.03)}
+  .ex-entry .ek{text-shadow:0 1px 6px rgba(0,0,0,.7)}
+  /* browse + detail */
+  .js-card{border-radius:6px}
+  .js-card-image{border:1px solid rgba(74,55,40,.12)}
+  .ex-h1,.ex-h2{text-wrap:balance}
+  .ex-p{text-wrap:pretty}
+  #detailFacts .grid{padding-bottom:10px;border-bottom:1px solid rgba(74,55,40,.1)}
+  #detailFacts .grid:last-child{border-bottom:0;padding-bottom:0}
+  #detailTimeline details,#perspList article,#labelList article{transition:border-color .3s ease,box-shadow .3s ease}
+  #detailTimeline details:hover,#perspList article:hover,#labelList article:hover{border-color:rgba(136,64,44,.45);box-shadow:0 6px 18px rgba(74,55,40,.07)}
+  /* exhibition cards, map and wall */
+  .ex-card{position:relative}
+  .ex-card::before{content:'';position:absolute;left:0;top:12px;bottom:12px;width:1px;background:rgba(198,161,91,.55)}
+  .ex-card.p-4::before{top:9px;bottom:9px}
+  .mp .arc{transition:opacity .5s ease}
+  .mp .dot{filter:drop-shadow(0 0 3px rgba(198,161,91,.7))}
+  .mp .ring{transition:r .3s ease,opacity .3s ease}
+  .niche:hover{border-color:rgba(198,161,91,.6);background:radial-gradient(ellipse at 50% 92%,#3A3027,#171310 78%)}
+  @media (prefers-reduced-motion:reduce){
+    .screen.is-active{animation:none}
+    .rv{opacity:1!important;transform:none!important;transition:none!important}
+    button:active{transform:none}
+  }
 </style>
 </head>
 <body class="font-sans text-ink">
@@ -87,16 +229,275 @@
       </svg>
     </button>
     <div class="pt-[150px] flex flex-col items-center">
-      <h1 class="font-serif text-[34px] leading-none tracking-[.05em] text-center">Provenance</h1>
+      <h1 class="font-serif italic text-[34px] leading-none tracking-[.05em] text-center">Provenance</h1>
       <p class="mt-6 font-cjk text-[16px] tracking-[.2em] text-brown/85 text-center">来历</p>
     </div>
     <div class="px-[33px] mt-[56px] space-y-4">
-      <button class="js-button js-entry-scan w-full h-[75px] rounded-[10px] bg-black/[.62] text-cream text-left px-5 font-serif text-[17px]" data-goto="scan" data-i18n="home.scan">Scan in the British Museum</button>
-      <button class="js-button js-entry-gallery w-full h-[75px] rounded-[10px] bg-black/10 text-ink text-left px-5 font-serif text-[17px]" data-goto="gallery" data-i18n="home.gallery">Explore the virtual gallery</button>
+      <button class="js-button js-entry-scan w-full h-[75px] rounded-[10px] bg-[#563131] text-cream text-left px-5 font-serif text-[17px] flex items-center justify-between" data-goto="scan"><span data-i18n="home.scan">Scan in the British Museum</span><svg class="w-4 h-4 shrink-0 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="js-button js-entry-gallery w-full h-[75px] rounded-[10px] bg-black/10 text-ink text-left px-5 font-serif text-[17px] flex items-center justify-between" data-goto="gallery"><span data-i18n="home.gallery">Explore the virtual gallery</span><svg class="w-4 h-4 shrink-0 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+
+    <!-- ============ SPECIAL EXHIBITIONS ============ -->
+    <div class="px-[33px] mt-[38px]">
+      <div class="flex items-baseline justify-between">
+        <p class="ex-kicker" style="color:#8A6A46" data-ex="home.exKicker">Special exhibitions</p>
+        <span class="font-sans text-[8px] tracking-[.14em] text-brown/45" data-ex="home.exCount">02</span>
+      </div>
+      <div class="mt-3 space-y-3">
+        <button class="js-button ex-entry" data-goto="ex1" aria-label="The Missing Pages">
+          <img src="assets/scene.jpg" alt="" style="object-position:50% 34%">
+          <span class="ev"></span>
+          <span class="eb">
+            <span class="ek" data-ex="home.ex1k">Special exhibition 01 · nine objects</span>
+            <span class="et" data-ex="home.ex1t">The Missing Pages</span>
+            <span class="es" data-ex="home.ex1s">流转的缺页 · 九件文物，九处空白</span>
+          </span>
+        </button>
+        <button class="js-button ex-entry" data-goto="ex2" aria-label="One Cave, Many Rooms">
+          <img src="assets/card-luohan.jpg" alt="" style="object-position:50% 6%">
+          <span class="ev"></span>
+          <span class="eb">
+            <span class="ek" data-ex="home.ex2k">Special exhibition 02 · one cave</span>
+            <span class="et" data-ex="home.ex2t">One Cave, Many Rooms</span>
+            <span class="es" data-ex="home.ex2s">一窟分身 · 十尊造像，七个城市</span>
+          </span>
+        </button>
+      </div>
     </div>
   </section>
 
-  <!-- ============ 02 · BROWSE (list) ============ -->
+  <!-- ============ EX1 · THE MISSING PAGES ============ -->
+  <section class="screen ex" data-screen="ex1">
+    <div class="ex-prog"><i class="js-exprog"></i></div>
+    <div class="ex-hero">
+      <img src="assets/scene.jpg" alt="Reconstruction of a painted banner procession at Dunhuang">
+      <div class="veil"></div><div class="vign"></div>
+      <button class="js-button js-back absolute left-[22px] top-[46px] z-10 text-cream" aria-label="Back">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 4L7 12l8 8"/></svg>
+      </button>
+      <div class="absolute left-[24px] right-[30px] bottom-[24px] z-10">
+        <p class="ex-kicker" data-ex="e1.k"></p>
+        <h1 class="ex-h1 mt-2"><span data-ex="e1.t1"></span> <em data-ex="e1.t2"></em></h1>
+        <p class="ex-zh mt-2 text-[13px] tracking-[.16em] text-[#CDBFA9]" data-ex="e1.zh"></p>
+        <p class="ex-cap mt-3" data-ex="e1.cap"></p>
+      </div>
+    </div>
+
+    <div class="px-[24px] pb-[60px]">
+      <!-- thesis -->
+      <div class="rv pt-[30px]">
+        <p class="ex-kicker" data-ex="e1.s0k"></p>
+        <h2 class="ex-h2 mt-3" data-ex="e1.s0h"></h2>
+        <p class="ex-p mt-4" data-ex="e1.s0p1"></p>
+        <p class="ex-p mt-3" data-ex="e1.s0p2"></p>
+        <div class="ex-rule mt-6"></div>
+      </div>
+
+      <!-- I · self-account -->
+      <div class="rv mt-[34px]">
+        <p class="ex-kicker" data-ex="e1.s1k"></p>
+        <h2 class="ex-h2 mt-3" data-ex="e1.s1h"></h2>
+        <p class="ex-p mt-4" data-ex="e1.s1p"></p>
+        <div class="mt-6 space-y-3">
+          <article class="ex-card p-5 rv">
+            <p class="ex-num" data-ex="e1.q1t"></p>
+            <p class="ex-quote mt-3">“<span data-ex="e1.q1b"></span>”</p>
+            <p class="ex-quote-cn mt-2" data-ex="e1.q1c"></p>
+            <p class="ex-cap mt-3" data-ex="e1.q1n"></p>
+          </article>
+          <article class="ex-card p-5 rv">
+            <p class="ex-num" data-ex="e1.q2t"></p>
+            <p class="ex-quote mt-3">“<span data-ex="e1.q2b"></span>”</p>
+            <p class="ex-quote-cn mt-2" data-ex="e1.q2c"></p>
+            <p class="ex-cap mt-3" data-ex="e1.q2n"></p>
+          </article>
+          <article class="ex-card p-5 rv">
+            <p class="ex-num" data-ex="e1.q3t"></p>
+            <p class="ex-quote mt-3">“<span data-ex="e1.q3b"></span>”</p>
+            <p class="ex-quote-cn mt-2" data-ex="e1.q3c"></p>
+            <p class="ex-cap mt-3" data-ex="e1.q3n"></p>
+          </article>
+        </div>
+      </div>
+
+      <!-- II · timeline -->
+      <div class="rv mt-[40px]">
+        <p class="ex-kicker" data-ex="e1.s2k"></p>
+        <h2 class="ex-h2 mt-3" data-ex="e1.s2h"></h2>
+        <p class="ex-p mt-4" data-ex="e1.s2p"></p>
+      </div>
+      <div class="rv mt-4 -mx-[24px]">
+        <div class="tl-wrap">
+          <div class="tl-scroll no-scrollbar">
+            <div class="tl-track" id="ex1Track">
+              <div class="tl-line"></div><div class="tl-fill" id="ex1Fill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="px-[24px]">
+          <p class="ex-cap mb-3" data-ex="e1.s2hint"></p>
+          <div id="ex1Panel" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- III · register -->
+      <div class="rv mt-[40px]">
+        <p class="ex-kicker" data-ex="e1.s3k"></p>
+        <h2 class="ex-h2 mt-3" data-ex="e1.s3h"></h2>
+        <p class="ex-p mt-4" data-ex="e1.s3p"></p>
+        <p class="ex-cap mt-2" data-ex="e1.s3hint"></p>
+        <div id="ex1Gaps" class="mt-5 space-y-[10px]"></div>
+      </div>
+
+      <!-- IV · how the record speaks -->
+      <div class="rv mt-[40px]">
+        <p class="ex-kicker" data-ex="e1.s4k"></p>
+        <h2 class="ex-h2 mt-3" data-ex="e1.s4h"></h2>
+        <p class="ex-p mt-4" data-ex="e1.s4p"></p>
+        <div class="mt-5 grid grid-cols-2 gap-[10px]">
+          <div class="ex-card p-4">
+            <p class="ex-num" data-ex="e1.s4L"></p>
+            <p class="mt-3 text-[11.5px] leading-[19px] text-[#CDBFA9]" data-ex="e1.s4La"></p>
+          </div>
+          <div class="ex-card p-4" style="border-color:rgba(165,67,47,.4)">
+            <p class="ex-num" style="color:#D98A72" data-ex="e1.s4R"></p>
+            <p class="mt-3 text-[11.5px] leading-[19px] text-[#CDBFA9]" data-ex="e1.s4Ra"></p>
+          </div>
+        </div>
+        <p class="ex-p mt-5" data-ex="e1.s4p2"></p>
+      </div>
+
+      <!-- V · participation -->
+      <div class="rv mt-[44px]">
+        <div class="ex-rule mb-6"></div>
+        <p class="ex-kicker" data-ex="e1.s5k"></p>
+        <h2 class="ex-h2 mt-3" data-ex="e1.s5h"></h2>
+        <p class="ex-p mt-4" data-ex="e1.s5p"></p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <button class="js-button ex-btn" data-goto="detail" data-index="2"><span data-ex="e1.s5b1"></span> →</button>
+          <button class="js-button ex-btn" data-goto="browse"><span data-ex="e1.s5b2"></span> →</button>
+        </div>
+        <p class="ex-cap mt-6" data-ex="e1.s5b3"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EX2 · ONE CAVE, MANY ROOMS ============ -->
+  <section class="screen ex" data-screen="ex2">
+    <div class="ex-prog"><i class="js-exprog"></i></div>
+    <div class="ex-hero" style="height:470px">
+      <img src="assets/card-luohan.jpg" alt="Seated sancai luohan, Liao dynasty">
+      <div class="veil"></div><div class="vign"></div>
+      <button class="js-button js-back absolute left-[22px] top-[46px] z-10 text-cream" aria-label="Back">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 4L7 12l8 8"/></svg>
+      </button>
+      <div class="absolute left-[24px] right-[30px] bottom-[24px] z-10">
+        <p class="ex-kicker" data-ex="e2.k"></p>
+        <h1 class="ex-h1 mt-2"><span data-ex="e2.t1"></span> <em data-ex="e2.t2"></em></h1>
+        <p class="ex-zh mt-2 text-[13px] tracking-[.16em] text-[#CDBFA9]" data-ex="e2.zh"></p>
+        <p class="ex-cap mt-3" data-ex="e2.cap"></p>
+      </div>
+    </div>
+
+    <div class="px-[24px] pb-[60px]">
+      <div class="rv pt-[30px]">
+        <p class="ex-kicker" data-ex="e2.s0k"></p>
+        <h2 class="ex-h2 mt-3" data-ex="e2.s0h"></h2>
+        <p class="ex-p mt-4" data-ex="e2.s0p1"></p>
+        <p class="ex-p mt-3" data-ex="e2.s0p2"></p>
+        <div class="ex-rule mt-6"></div>
+      </div>
+
+      <!-- I · looking -->
+      <div class="rv mt-[34px]">
+        <p class="ex-kicker" data-ex="e2.s1k"></p>
+        <h2 class="ex-h2 mt-3" data-ex="e2.s1h"></h2>
+        <p class="ex-p mt-4" data-ex="e2.s1p"></p>
+        <div class="relative mt-5 rounded-[4px] overflow-hidden" id="ex2Gaze">
+          <img src="assets/card-luohan.jpg" alt="Detail of the seated luohan" class="w-full block" style="filter:contrast(1.04)">
+          <div class="hs" data-hs="0" style="left:50%;top:14%"></div>
+          <div class="hs" data-hs="1" style="left:50%;top:46%"></div>
+          <div class="hs" data-hs="2" style="left:50%;top:67%"></div>
+        </div>
+        <div class="mt-3 min-h-[76px]">
+          <p class="ex-h3" id="ex2HsTitle"></p>
+          <p class="ex-p mt-2" id="ex2HsBody"></p>
+        </div>
+        <p class="ex-cap mt-2" data-ex="e2.s1cap"></p>
+      </div>
+
+      <!-- II · the wall -->
+      <div class="rv mt-[40px]">
+        <p class="ex-kicker" data-ex="e2.s2k"></p>
+        <h2 class="ex-h2 mt-3" data-ex="e2.s2h"></h2>
+        <p class="ex-p mt-4" data-ex="e2.s2p"></p>
+      </div>
+      <div class="rv mt-5">
+        <div class="flex items-center gap-3" >
+          <span class="ex-time" data-time="then" data-ex="e2.s2t1"></span>
+          <button class="js-button ex-time-arrow" id="ex2WallToggle" aria-label="Toggle the wall's moment">
+            <svg viewBox="0 0 120 12" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+              <path d="M1 6 H117"/><path d="M110 2 L117 6 L110 10"/>
+              <circle cx="59" cy="6" r="3" fill="#12100E"/>
+            </svg>
+          </button>
+          <span class="ex-time" data-time="now" data-ex="e2.s2t2"></span>
+        </div>
+        <div class="mt-5 wall" id="ex2Wall"></div>
+        <div class="mt-3 flex items-center justify-between">
+          <div class="wall-legend">
+            <span><i style="background:#5E7A66"></i><span data-ex="e2.s2lg1"></span></span>
+            <span><i style="border:1px dashed #6E6153"></i><span data-ex="e2.s2lg2"></span></span>
+          </div>
+          <span class="font-sans text-[8px] tracking-[.1em] text-[#6E6153]" id="ex2WallCount"></span>
+        </div>
+        <p class="ex-cap mt-3" data-ex="e2.s2hint"></p>
+        <p class="ex-h3 mt-3 min-h-[18px]" id="ex2WallLabel"></p>
+      </div>
+
+      <!-- III · map -->
+      <div class="rv mt-[40px]">
+        <p class="ex-kicker" data-ex="e2.s3k"></p>
+        <h2 class="ex-h2 mt-3" data-ex="e2.s3h"></h2>
+        <p class="ex-p mt-4" data-ex="e2.s3p"></p>
+      </div>
+      <div class="rv mt-4">
+        <div class="mp rounded-[4px] overflow-hidden" style="background:radial-gradient(ellipse at 60% 40%,#1B1713,#12100E 70%)">
+          <svg id="ex2Map" viewBox="0 0 680 280" role="img" aria-label="Distribution of the Yixian luohans"></svg>
+        </div>
+        <div class="mt-3 flex gap-[6px] overflow-x-auto no-scrollbar pb-1" id="ex2Chips"></div>
+        <div class="mt-4 ex-card p-4" id="ex2MapCard">
+          <p class="ex-num" id="ex2MapCity"></p>
+          <p class="ex-h3 mt-2" id="ex2MapName"></p>
+          <p class="ex-p mt-2" id="ex2MapBody"></p>
+          <button class="js-button mt-3 text-[10px] tracking-[.1em]" id="ex2MapLink" style="color:var(--ex-gold)"></button>
+        </div>
+        <p class="ex-cap mt-3" data-ex="e2.s3hint"></p>
+      </div>
+
+      <!-- IV · the question -->
+      <div class="rv mt-[44px]">
+        <div class="ex-rule mb-6"></div>
+        <p class="ex-kicker" data-ex="e2.s4k"></p>
+        <h2 class="ex-h2 mt-3" data-ex="e2.s4h"></h2>
+        <p class="ex-p mt-4" data-ex="e2.s4p"></p>
+        <div class="mt-5 space-y-3">
+          <button class="js-button ex-card p-4 w-full text-left" data-goto="detail" data-index="5">
+            <p class="ex-num" data-ex="e2.s4b1t"></p>
+            <p class="ex-p mt-2" data-ex="e2.s4b1"></p>
+          </button>
+          <button class="js-button ex-card p-4 w-full text-left" data-goto="detail" data-index="1">
+            <p class="ex-num" data-ex="e2.s4b2t"></p>
+            <p class="ex-p mt-2" data-ex="e2.s4b2"></p>
+          </button>
+        </div>
+        <button class="js-button ex-btn mt-6" data-goto="detail" data-index="4"><span data-ex="e2.s4b3"></span> →</button>
+        <p class="ex-cap mt-6" data-ex="e2.s4cap"></p>
+      </div>
+    </div>
+  </section>
+
+
   <section class="screen" data-screen="browse">
     <div class="px-[33px] pt-[48px] flex items-center gap-2 js-view-toggle">
       <button class="js-button js-toggle-list w-[46px] h-[33px] rounded-full bg-black/[.18] grid place-items-center" data-goto="browse" data-replace="true" aria-label="List view">
@@ -316,16 +717,16 @@
   <!-- ============ BOTTOM NAV (reused component) ============ -->
   <nav class="js-nav fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[370px] h-[64px] rounded-[32px] glass flex items-center justify-around" id="bottomNav">
     <button class="js-button js-nav-item nav-item relative flex flex-col items-center justify-center w-[92px] h-full" data-goto="home" data-tab="home">
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-      <span class="font-sans text-[12px] mt-1" data-i18n="nav.home">Home</span><span class="indicator absolute bottom-[9px] w-5 h-[3px] rounded-full bg-brown"></span>
+      <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span class="font-sans text-[12px] mt-[2px]" data-i18n="nav.home">Home</span><span class="indicator absolute bottom-[5px] w-5 h-[3px] rounded-full bg-brown"></span>
     </button>
     <button class="js-button js-nav-item nav-item relative flex flex-col items-center justify-center w-[92px] h-full" data-goto="browse" data-tab="browse">
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v5.632c0 .424-.272.795-.653.982A6 6 0 0 0 6 14c.006 4 3 7 5 8"/><path d="M10 5H8a2 2 0 0 0 0 4h.68"/><path d="M14 2v5.632c0 .424.272.795.652.982A6 6 0 0 1 18 14c0 4-3 7-5 8"/><path d="M14 5h2a2 2 0 0 1 0 4h-.68"/><path d="M18 22H6"/><path d="M9 2h6"/></svg>
-      <span class="font-sans text-[12px] mt-1" data-i18n="nav.browse">Browse</span><span class="indicator absolute bottom-[9px] w-5 h-[3px] rounded-full bg-brown"></span>
+      <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v5.632c0 .424-.272.795-.653.982A6 6 0 0 0 6 14c.006 4 3 7 5 8"/><path d="M10 5H8a2 2 0 0 0 0 4h.68"/><path d="M14 2v5.632c0 .424.272.795.652.982A6 6 0 0 1 18 14c0 4-3 7-5 8"/><path d="M14 5h2a2 2 0 0 1 0 4h-.68"/><path d="M18 22H6"/><path d="M9 2h6"/></svg>
+      <span class="font-sans text-[12px] mt-[2px]" data-i18n="nav.browse">Browse</span><span class="indicator absolute bottom-[5px] w-5 h-[3px] rounded-full bg-brown"></span>
     </button>
     <button class="js-button js-nav-item nav-item relative flex flex-col items-center justify-center w-[92px] h-full" data-goto="account" data-tab="account">
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
-      <span class="font-sans text-[12px] mt-1" data-i18n="nav.account">Account</span><span class="indicator absolute bottom-[9px] w-5 h-[3px] rounded-full bg-brown"></span>
+      <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+      <span class="font-sans text-[12px] mt-[2px]" data-i18n="nav.account">Account</span><span class="indicator absolute bottom-[5px] w-5 h-[3px] rounded-full bg-brown"></span>
     </button>
   </nav>
 
@@ -832,6 +1233,416 @@ const ART_ZH = [
   }
 ];
 
+/* ============================================================
+   SPECIAL EXHIBITIONS – copy, data and interaction
+   ============================================================ */
+const EX = {
+  'home.exKicker':{en:'Special exhibitions',zh:'特展'},
+  'home.exCount':{en:'02',zh:'02'},
+  'home.ex1k':{en:'Special exhibition 01 · nine objects',zh:'特展 01 · 九件文物'},
+  'home.ex1t':{en:'The Missing Pages',zh:'流转的缺页'},
+  'home.ex1s':{en:'Nine objects, nine silences',zh:'九件文物，九处空白'},
+  'home.ex2k':{en:'Special exhibition 02 · one cave',zh:'特展 02 · 一座洞窟'},
+  'home.ex2t':{en:'One Cave, Many Rooms',zh:'一窟分身'},
+  'home.ex2s':{en:'Ten figures, nine rooms',zh:'十尊造像，九间展室'},
+
+  'e1.k':{en:'Special exhibition 01 · 1860–2024',zh:'特展 01 · 1860–2024'},
+  'e1.t1':{en:'The Missing',zh:'流转的'},
+  'e1.t2':{en:'Pages',zh:'缺页'},
+  'e1.zh':{en:'流转的缺页',zh:'The Missing Pages'},
+  'e1.cap':{en:'Every object here has a documented life and a hole in it. This exhibition is about the holes.',zh:'这里每一件器物都有一条有据可查的生命线，也都有一个洞。本展讲的是那些洞。'},
+  'e1.s0k':{en:'The argument',zh:'论点'},
+  'e1.s0h':{en:'A provenance is not a story. It is a story with parts missing.',zh:'来历不是一个故事，而是一个缺了几段的故事。'},
+  'e1.s0p1':{en:'A museum label usually tells you what is documented. This exhibition puts the undocumented part first. A gap is not a scandal to be hidden; it is an object we can point at, as long as we resist the urge to fill it.',zh:'展签通常只写“有记载”的部分。本展把“没有记载”的部分放到前面。空白不是需要遮掩的丑闻——只要我们不急着把它填满，它就是我们可以指认的对象。'},
+  'e1.s0p2':{en:'Nine objects, nine gaps. They left China by three quite different routes: the guns of 1860, the colonial art market, and the “knowledge gathering” of embassies and expeditions. Setting them side by side shows how differently the word provenance behaves.',zh:'九件文物，九处空白。它们经由三条完全不同的路径离开：1860 年的枪炮、殖民时代的古董市场、以及使团与考察队的“知识采集”。把它们并置，才看得清“来历”这个词在不同器物身上承担的不同重量。'},
+  'e1.s1k':{en:'I · The object speaks',zh:'一 · 器物自述'},
+  'e1.s1h':{en:'Before anyone described them, they described themselves.',zh:'在任何人描述它们之前，它们已经描述过自己。'},
+  'e1.s1p':{en:'Inscriptions, dedications, colophons — these are not later annotations. They were cast, written or carved at the moment of making, and they are the only voices in this exhibition that belong to the objects themselves.',zh:'铭文、发愿文、题跋——这些不是后人的注解，而是器物被造出来时就带上的自我介绍。它们是本展中唯一属于器物自己的声音。'},
+  'e1.q1t':{en:'The Admonitions Scroll · c. 292 CE / 5th–7th c.',zh:'女史箴图 · 约 292 年文 / 5–7 世纪摹'},
+  'e1.q1b':{en:'People all know how to adorn their faces; few know how to adorn their nature.',zh:'人咸知修其容，莫知饰其性。'},
+  'e1.q1c':{en:'— Zhang Hua, Admonitions to the Court Ladies, as written on the scroll',zh:'——张华《女史箴》'},
+  'e1.q1n':{en:'The scroll copies this text, and then its own fate copied the warning: it was admired for its surface for a thousand years, and its journey was left undescribed.',zh:'画卷抄写这段文字，随后它自己的命运也应了这句警告：一千年里人们赞叹它的表面，却很少描述它怎么走到这里。'},
+  'e1.q2t':{en:'The David Vases · dated 1351',zh:'大维德花瓶 · 纪年 1351'},
+  'e1.q2b':{en:'…is pleased to offer a set comprising one incense burner and a pair of flower vases … as a prayer for the protection and blessing of the whole family.',zh:'……喜舍香炉花瓶一付，祈保合家清吉，子女平安。'},
+  'e1.q2c':{en:'— Zhang Wenjin’s dedication, inscription on the neck',zh:'——张文进发愿文，瓶颈铭文'},
+  'e1.q2n':{en:'The only sentence the object ever wrote about itself is why it was made. It says nothing about how it left the temple, and for six hundred years nothing else does either.',zh:'器物关于自己写下的唯一一句话，是它为什么被造出来。它没有写自己怎么离开那座道观——此后六百年，也没有别人写。'},
+  'e1.q3t':{en:'Seal of the Garden of Pure Ripples · 1764',zh:'万寿山清漪园玺 · 1764'},
+  'e1.q3b':{en:'…since I have built another garden here, have I not therefore contradicted myself?',zh:'……今之清漪园非重建乎？非食言乎？'},
+  'e1.q3c':{en:'— Qianlong, Record of the Garden of Pure Ripples, on four sides of the seal',zh:'——乾隆《万寿山清漪园记》，印台四壁'},
+  'e1.q3n':{en:'An emperor admitting on jade that he had broken his word. Ninety-six years later the seal left the garden it describes, and no document says how.',zh:'皇帝在玉上承认自己食言。九十六年后，这方玺离开了它记载的那座园子，没有一份文件说明是怎么离开的。'},
+  'e1.s2k':{en:'II · One year, different roads',zh:'二 · 同一年，不同的来路'},
+  'e1.s2h':{en:'Put them on one axis and the pattern is uncomfortable.',zh:'把它们放回同一根年代轴，规律令人不适。'},
+  'e1.s2p':{en:'Their departures cluster into the same few years — 1860, 1900, 1907, 1912 — and each one had a different reason, a different paperwork, a different silence. Touch a year to see where each object stood at that moment.',zh:'它们的离境集中在同样几个年份——1860、1900、1907、1912——而每一次的理由、留下的文件、留下的沉默都不一样。轻触年份，看每件器物此刻在何处。'},
+  'e1.s2hint':{en:'Tap a year. Status follows the collection records: recorded, mixed, unknown.',zh:'轻触年份。状态依馆藏记录：有记载 / 混合 / 存疑。'},
+  'e1.s3k':{en:'III · The register of gaps',zh:'三 · 缺页档案'},
+  'e1.s3h':{en:'Nine blanks, listed one by one.',zh:'九处空白，逐条列出。'},
+  'e1.s3p':{en:'Each entry states what is missing, why it is missing, and what material could close it. Nothing here is filled in by guesswork.',zh:'每一条写明：缺的是什么、为什么缺、什么材料有可能补上它。此处不作任何猜测性补全。'},
+  'e1.s3hint':{en:'Tap an entry to open it.',zh:'轻触条目展开。'},
+  'e1.s4k':{en:'IV · How the record speaks',zh:'四 · 记录如何讲述'},
+  'e1.s4h':{en:'One object, two descriptions.',zh:'同一件器物，两份描述。'},
+  'e1.s4p':{en:'A 2026 study took the online record of the seal (As.3572) as its case: the entry spends its words on dynasty, material and imperial association, and keeps the acquisition in the background. Left is what the record says. Right is what it leaves out.',zh:'2026 年的一项研究以这方玺的在线记录（As.3572）为案例：条目把笔墨用在朝代、材质与帝王关联上，而把获取环节留在背景里。左栏是记录写了什么，右栏是它没有写。'},
+  'e1.s4L':{en:'THE RECORD SAYS',zh:'记录写了'},
+  'e1.s4La':{en:'Square imperial seal; dragon finial; pale green jade with silk tassel. Four sides inscribed with Qianlong’s record of the garden, dated 1764. Seal face: 萬壽山清漪園. Findspot: Summer Palace (Beijing). Bequeathed by Henry Christy.',zh:'方形御玺；龙钮；淡青玉附丝穗。四壁刻乾隆《万寿山清漪园记》，纪年 1764。印面“萬壽山清漪園”。出土地：Summer Palace (Beijing)。Henry Christy 遗赠。'},
+  'e1.s4R':{en:'THE RECORD OMITS',zh:'记录没写'},
+  'e1.s4Ra':{en:'How it left the garden in 1860. Who carried it. By what route it reached London. When or from whom Christy obtained it. Whether “Summer Palace” means the Garden of Pure Ripples or the Yuanming Yuan.',zh:'1860 年它如何离园。谁带走了它。经什么路线到伦敦。Christy 何时、从谁手上取得。“夏宫”指清漪园还是圆明园。'},
+  'e1.s4p2':{en:'This is not a dishonest record. It is a record with a centre of gravity — beauty and emperors at the centre, acquisition at the edge. Naming that centre is more useful than denouncing it, because a centre of gravity can be moved.',zh:'这不是一份撒谎的记录，而是一份有重心的记录：美与帝王在中心，获取在边缘。指认这个重心，比指责它更有用——因为重心是可以被移动的。'},
+  'e1.s5k':{en:'V · Your turn',zh:'五 · 轮到你'},
+  'e1.s5h':{en:'Who should fill the blanks?',zh:'空白该由谁来补？'},
+  'e1.s5p':{en:'This exhibition offers no verdict. Some of these nine gaps may never close. Others may be sitting in a family’s letters, or in a county archive nobody has opened.',zh:'本展不提供结论。九处空白里，有些也许永远补不上；有些可能就躺在某个家族的信箱里，或某座没人打开过的县城档案柜里。'},
+  'e1.s5b1':{en:'Open the Admonitions Scroll',zh:'打开女史箴图'},
+  'e1.s5b2':{en:'All nine objects',zh:'浏览全部九件'},
+  'e1.s5b3':{en:'Illustrative exhibition text written for this prototype. Positions, labels and reconstructions in this app are examples, not institutional statements.',zh:'本展文本为本原型撰写的示例内容。应用中的立场、展签与复原均为示例，不代表任何机构表述。'},
+
+  'e2.k':{en:'Special exhibition 02 · one cave, ten figures',zh:'特展 02 · 一窟 · 十尊'},
+  'e2.t1':{en:'One Cave,',zh:'一窟'},
+  'e2.t2':{en:'Many Rooms',zh:'分身'},
+  'e2.zh':{en:'一窟分身',zh:'One Cave, Many Rooms'},
+  'e2.cap':{en:'Sixteen life-size figures once sat in a cave in Yi County, Hebei. Ten survive, in nine museums, on three continents.',zh:'河北易县一座山洞里，曾并列十六尊等身罗汉。今天存世十尊，分处三大洲的九家博物馆。'},
+  'e2.s0k':{en:'The argument',zh:'论点'},
+  'e2.s0h':{en:'Take one figure away and the cave loses a seat.',zh:'搬走一尊像，洞窟就少了一个位置。'},
+  'e2.s0p1':{en:'The Liao glazed luohans from Yixian began to scatter in 1912. Ten can now be traced, across three continents, six countries and nine institutions. Digital juxtaposition cannot put the stone back. It can give the absent whole a visible shape for the first time.',zh:'易县辽代三彩罗汉自 1912 年起流散。今天可以确认的十尊，分布在三大洲、六个国家、九家机构。数字并置不能把石头搬回去，但它能让“缺席的整体”第一次有一个看得见的形状。'},
+  'e2.s0p2':{en:'This exhibition does not reproduce other museums’ photography. Every figure outside London is shown as a named, empty seat that links to its holder’s own record — because a reunion bought with copies repeats the logic of the removal.',zh:'本展不复制他馆藏品的高清图。伦敦之外的每一尊，都以“具名空位”呈现，并链接到收藏方自己的记录——因为以复制为代价的团聚，只是重复了当年搬走它的那套逻辑。'},
+  'e2.s1k':{en:'I · Looking',zh:'一 · 凝视'},
+  'e2.s1h':{en:'Start with a face.',zh:'先看一张脸。'},
+  'e2.s1p':{en:'The figure is 103 cm tall, the size of a person. Three glaze colours, one moulded body — but the face is not a type. The brow, the set of the mouth, the tendon in the neck all point to someone specific. Scholars have suggested the set were portraits of living monks.',zh:'这尊像高 103 厘米，与真人等身。釉色只有三种，身躯分段模制——面孔却不是“类型”。眉骨的转折、嘴角的收紧、颈侧的筋，都指向一个具体的人。学者因此推测，这组像可能是当时名僧的肖像。'},
+  'e2.s1cap':{en:'British Museum 1913,1221.1 · Liao dynasty, 907–1125 · lead-glazed earthenware · H 103 cm',zh:'大英博物馆 1913,1221.1 · 辽 907–1125 · 铅釉陶 · 高 103 厘米'},
+  'e2.s2k':{en:'II · The wall',zh:'二 · 一堵墙'},
+  'e2.s2h':{en:'Sixteen seats, two moments.',zh:'十六个位置，两个时刻。'},
+  'e2.s2p':{en:'The set is usually counted at sixteen or eighteen. Below is a reconstruction of one wall of a luohan hall at sixteen — as it may have stood, and as it stands now. The arrangement is inferred; the emptiness is not.',zh:'组像原数通说为十六或十八尊。下面是按十六尊复原的一座罗汉堂壁面——初建时可能的样子，与今天的样子。列置次序是推演的；空位不是。'},
+  'e2.s2t1':{en:'c. 1100 · as built',zh:'约 1100 · 初建'},
+  'e2.s2t2':{en:'2026 · today',zh:'2026 · 今天'},
+  'e2.s2lg1':{en:'Surviving',zh:'存世'},
+  'e2.s2lg2':{en:'Location unknown',zh:'位置不明'},
+  'e2.s2hint':{en:'Speculative reconstruction · tap a seat for its holder. The order along the wall is not documented.',zh:'数字推演 · 轻触座位查看收藏方。壁面次序无档案依据。'},
+  'e2.s3k':{en:'III · Dispersal',zh:'三 · 分散'},
+  'e2.s3h':{en:'Ten figures, three continents.',zh:'十尊，三大洲。'},
+  'e2.s3p':{en:'Tap a point to see who holds that figure and how it arrived. Arcs run from the cave at Yixian, not from a museum.',zh:'轻触地图上的点，看这一尊现在何处、以什么方式入藏。弧线自易县洞窟出发，而不是从某家博物馆出发。'},
+  'e2.s3hint':{en:'Schematic projection · positions are approximate; links go to each holder’s own catalogue record.',zh:'示意投影 · 位置为近似值；链接指向各收藏方的官方记录。'},
+  'e2.s4k':{en:'IV · The question',zh:'四 · 追问'},
+  'e2.s4h':{en:'Where should the whole go?',zh:'整体归何处？'},
+  'e2.s4p':{en:'A digital reunion does not settle ownership. It makes the question sharper: if a figure is only complete beside fifteen others, then what exactly is being held in each of those nine rooms?',zh:'数字团聚不解决归属，反而让问题更锋利：如果一尊像只有与另外十五尊并列时才算完整，那么这九间展室里各自保管的，究竟是什么？'},
+  'e2.s4b1t':{en:'A parallel ending · the camel',zh:'另一种结局 · 骆驼'},
+  'e2.s4b1':{en:'Thirteen tomb figures from one tomb were reassembled in a single museum in the 1930s. Reunion sometimes happens — as a result of the market, not of ethics.',zh:'同一座墓的十三件俑，1930 年代在同一家博物馆里重聚。团聚有时确实发生了——那是市场的结果，不是伦理的结果。'},
+  'e2.s4b2t':{en:'A mirror · the Kang Hou Gui',zh:'一面镜子 · 康侯簋'},
+  'e2.s4b2':{en:'The luohan speaks through a face; the bronze speaks through an inscription. Both write “who I am” on the body itself — and both are read today by people who were not there.',zh:'罗汉以面容自述，青铜以文字自述。两者都把“我是谁”写在自己身上——而今天读它们的，都是不在场的人。'},
+  'e2.s4b3':{en:'Open the luohan record',zh:'查看罗汉详情页'},
+  'e2.s4cap':{en:'Illustrative exhibition text written for this prototype. The reconstruction is schematic and labelled as such; no claim is made about the original arrangement.',zh:'本展文本为本原型撰写的示例内容。复原为示意图并已标注；不对原始列置作出任何断言。'}
+};
+const trEx = k => (EX[k] ? (lang==='zh'?EX[k].zh:EX[k].en) : k);
+const exPick = o => (o ? (lang==='zh'?(o.zh||o.en):o.en) : '');
+
+/* --- EX1 timeline: the same years, different roads --- */
+const EX1_YEARS = [
+  {y:'1860', lb:{en:'Beijing · the gardens burn',zh:'北京 · 西郊诸园被焚'}, items:[
+    {i:6, s:'Unknown', at:{en:'In the garden, or already out of it — the record stops here.',zh:'仍在园中，或已被劫出——记录在此中断。'}},
+    {i:2, s:'Recorded', at:{en:'Still in the Qing collection; it leaves forty years later.',zh:'仍在清宫收藏；四十年后才离开。'}}]},
+  {y:'1899', lb:{en:'Anyang · bones read as writing',zh:'安阳 · 甲骨被认出是文字'}, items:[
+    {i:7, s:'Recorded', at:{en:'Ground as “dragon bone” before this year; priced as script after it.',zh:'此前被当作“龙骨”磨粉，此后按文字论价。'}}]},
+  {y:'1900', lb:{en:'Beijing · occupation',zh:'北京 · 联军占领'}, items:[
+    {i:2, s:'Unknown', at:{en:'Captain Johnson “somehow acquired” it. Terms and authority unrecorded.',zh:'Johnson 上尉“设法获得”。条件与授权均无记载。'}}]},
+  {y:'1907', lb:{en:'Dunhuang · Stein arrives',zh:'敦煌 · 斯坦因抵达'}, items:[
+    {i:0, s:'Recorded', at:{en:'Taken among the first bundles; the banner’s own price is unrecorded.',zh:'在首批捆包中取得；此幡单独价格无记载。'}}]},
+  {y:'1912–13', lb:{en:'Yixian · the cave empties',zh:'易县 · 洞窟被搬空'}, items:[
+    {i:4, s:'Mixed', at:{en:'Perzynski deals; the Museum buys through a London dealer in 1913.',zh:'Perzynski 经手；1913 年博物馆经伦敦商行购入。'}}]},
+  {y:'1919', lb:{en:'London · the banner registered',zh:'伦敦 · 绢幡登记'}, items:[
+    {i:0, s:'Recorded', at:{en:'Registered in the 1919,0101 series, old number Ch.0025.',zh:'以 1919,0101 系列登记，旧号 Ch.0025。'}}]},
+  {y:'1935–36', lb:{en:'London · auction and bequest',zh:'伦敦 · 拍卖与售捐'}, items:[
+    {i:3, s:'Recorded', at:{en:'Bought at Sotheby’s for £360 and matched with its pair.',zh:'苏富比以 360 英镑竞得，与另一只重聚。'}},
+    {i:5, s:'Recorded', at:{en:'Eumorfopoulos sells to the two museums; registered October 1936.',zh:'Eumorfopoulos 售予两馆；1936 年 10 月登记。'}}]},
+  {y:'1977', lb:{en:'London · a bronze bought',zh:'伦敦 · 青铜入藏'}, items:[
+    {i:1, s:'Recorded', at:{en:'Purchased from Bluett & Sons with the Brooke Sewell bequest.',zh:'经 Bluett & Sons 购得，资金出自 Brooke Sewell 遗赠。'}}]},
+  {y:'2024', lb:{en:'London · a foundation gives',zh:'伦敦 · 基金会赠予'}, items:[
+    {i:3, s:'Recorded', at:{en:'The David Foundation’s trustees gift the collection to the Museum.',zh:'大维德基金会理事会将藏品赠予博物馆。'}}]}
+];
+
+/* --- EX1 register of gaps --- */
+const EX1_GAPS = [
+  {i:6, s:'Unknown', t:{en:'The seal · how it left the garden',zh:'玉玺 · 它如何离园'},
+   w:{en:'October 1860. The burning of the summer palaces is documented; the seal’s own departure — date, carrier, method — is not.',zh:'1860 年 10 月。诸园被焚有据；此玺自身的离园——时间、经手人、方式——无记载。'},
+   e:{en:'Christy family papers; 1860 looting inventories; the Christy slip only says “from the Summer Palace at Pekin”.',zh:'Christy 家族档案；1860 年劫掠清单；旧签只写“from the Summer Palace at Pekin”。'}},
+  {i:7, s:'Unknown', t:{en:'The oracle bone · a findspot that says “China”',zh:'甲骨 · 出土地只写作 China'},
+   w:{en:'No site, no layer. Anyang is inferred from the wider corpus, not from this bone.',zh:'无遗址、无层位。安阳是由整个甲骨群推定的，不是此骨自身的证据。'},
+   e:{en:'Rejoining with fragments in other collections; early rubbings; dealer correspondence 1900–1911.',zh:'与其他馆藏残片的缀合；早期拓本；1900–1911 年间古董商往来。'}},
+  {i:5, s:'Unknown', t:{en:'The camel · a missing rubbing',zh:'骆驼 · 下落不明的拓片'},
+   w:{en:'The link between the figures and Liu Tingxun’s tomb rests on a rubbing of the epitaph whose whereabouts are unknown.',zh:'俑群与刘廷荀墓的关联，依赖一份下落不明的墓志拓片。'},
+   e:{en:'The rubbing itself; pre-1949 Luoyang trade records; the 1921 Burlington Magazine account behind the attribution.',zh:'拓片原件；1949 年前洛阳交易档案；1921 年《伯灵顿杂志》中提出该归属的文章。'}},
+  {i:1, s:'Unknown', t:{en:'The gui · “said to be from Huixian”',zh:'康侯簋 · “相传辉县”'},
+   w:{en:'Beyond a hearsay findspot there is nothing: no excavation, no layer, no record of the vessel before the 20th-century market.',zh:'除传闻的出土地外一无所有：无发掘、无层位、无 20 世纪市场之前的任何记录。'},
+   e:{en:'Republican-era antiquarian catalogues; local gazetteers for Hui County; the Malcolm family papers.',zh:'民国时期金石著录；辉县地方志；Malcolm 家族档案。'}},
+  {i:4, s:'Mixed', t:{en:'The luohan · a cave that was not the cave',zh:'罗汉 · 不是原址的“发现地”'},
+   w:{en:'The 1912 “discovery” site was not the original hall. The cave, the arrangement and the removal’s lead are all unrecorded.',zh:'1912 年的“发现地”并非原堂。洞窟位置、列置次序、移出的主导者，均无记载。'},
+   e:{en:'Perzynski’s own account (to be read with caution); kiln analysis; the other nine figures’ acquisition files.',zh:'Perzynski 自述（须审慎对待）；窑口成分分析；其余九尊的入藏档案。'}},
+  {i:2, s:'Unknown', t:{en:'The scroll · one night in 1900',zh:'女史箴图 · 1900 年的那一夜'},
+   w:{en:'Who handed it over, on what terms, with whose authority. The family story of a rescued escort is unverified oral history.',zh:'谁交出的、以什么条件、凭谁的授权。家族“护送获赠”之说，是未经证实的口述。'},
+   e:{en:'Johnson family papers; 1st Bengal Lancers records; Peking legation correspondence, autumn 1900.',zh:'Johnson 家族档案；第 1 孟加拉枪骑队记录；1900 年秋北京使馆往来信件。'}},
+  {i:0, s:'Mixed', t:{en:'The banner · one side of a negotiation',zh:'绢幡 · 只有一方的交涉'},
+   w:{en:'The 1907 exchange survives mainly in Stein’s own account. The price and the degree of consent are still argued.',zh:'1907 年的交涉主要留存于斯坦因单方叙述。对价与自愿程度至今仍有争论。'},
+   e:{en:'Wang Yuanlu’s side of the correspondence; Dunhuang local records; the 1919 division lists.',zh:'王圆箓一方的材料；敦煌地方档案；1919 年分配清单。'}},
+  {i:8, s:'Unknown', t:{en:'The album · the years between',zh:'画稿 · 中间那些年'},
+   w:{en:'Documented at both ends — Alexander’s hand, the 1865 purchase — and blank between 1796 and 1865.',zh:'两端都有记载——亚历山大之手、1865 年购入——1796 至 1865 年之间一片空白。'},
+   e:{en:'Burney family papers; Alexander’s sale lists; the 1865 auction or private-treaty terms.',zh:'Burney 家族档案；亚历山大的出售清单；1865 年的拍卖或私售条件。'}},
+  {i:3, s:'Unknown', t:{en:'The vases · six hundred years',zh:'花瓶 · 六百年'},
+   w:{en:'From a Daoist altar in 1351 to a London saleroom in 1935, nothing. The monk story behind one vase is an unverifiable retelling.',zh:'从 1351 年的道观供案，到 1935 年的伦敦拍卖场，中间什么都没有。其中一只“得自僧人”的说法，是无法核实的转述。'},
+   e:{en:'Wuyuan county gazetteers; temple accounts; the Russell and Elphinstone papers.',zh:'婺源地方志；道观账簿；Russell 与 Elphinstone 两家档案。'}}
+];
+
+/* --- EX2 sites --- */
+const EX2_SITES = [
+  {id:'london', city:{en:'London',zh:'伦敦'}, name:{en:'British Museum',zh:'大英博物馆'}, n:1, lon:-0.13, lat:51.52, inner:4,
+   b:{en:'Purchased through S. M. Franck & Co. in 1913, with the Art Fund and a government grant. The figure in this app’s object record.',zh:'1913 年经 S. M. Franck & Co. 购入，由国家艺术藏品基金与政府补助金支持。即本应用详情页中的这一尊。'},
+   u:'https://www.britishmuseum.org/collection/object/A_1913-1221-1'},
+  {id:'newyork', city:{en:'New York',zh:'纽约'}, name:{en:'Metropolitan Museum of Art',zh:'大都会艺术博物馆'}, n:2, lon:-73.96, lat:40.78,
+   b:{en:'Two figures — the largest single holding outside London.',zh:'两尊——伦敦之外收藏最多的一处。'},
+   u:'https://www.metmuseum.org/art/collection/search?q=luohan'},
+  {id:'toronto', city:{en:'Toronto',zh:'多伦多'}, name:{en:'Royal Ontario Museum',zh:'皇家安大略博物馆'}, n:1, lon:-79.39, lat:43.65,
+   b:{en:'The head is a later replacement, as at Boston; this one is displayed.',zh:'头部为后世补配（与波士顿相同），但此尊仍公开展出。'},
+   u:'https://www.rom.on.ca/'},
+  {id:'boston', city:{en:'Boston',zh:'波士顿'}, name:{en:'Museum of Fine Arts',zh:'波士顿美术馆'}, n:1, lon:-71.09, lat:42.34,
+   b:{en:'Head replaced after arrival and long kept off display — a reminder that damage travelled with the figures.',zh:'入藏时头部已损，补配后长期未展出——损伤是跟着造像一起被搬走的。'},
+   u:'https://collections.mfa.org/search/objects?q=luohan'},
+  {id:'philadelphia', city:{en:'Philadelphia',zh:'费城'}, name:{en:'Penn Museum',zh:'宾夕法尼亚大学博物馆'}, n:1, lon:-75.19, lat:39.95,
+   b:{en:'One figure, acquired in the same 1910s dispersal.',zh:'一尊，同属 1910 年代的流散。'},
+   u:'https://www.penn.museum/collections/'},
+  {id:'kansascity', city:{en:'Kansas City',zh:'堪萨斯城'}, name:{en:'Nelson-Atkins Museum of Art',zh:'纳尔逊-阿特金斯艺术博物馆'}, n:1, lon:-94.58, lat:39.05,
+   b:{en:'One figure, a cornerstone of its Chinese sculpture gallery.',zh:'一尊，为其中国雕塑陈列的基石之一。'},
+   u:'https://art.nelson-atkins.org/'},
+  {id:'paris', city:{en:'Paris',zh:'巴黎'}, name:{en:'Musée Guimet',zh:'吉美博物馆'}, n:1, lon:2.35, lat:48.86,
+   b:{en:'Acquired as recently as the 1990s — dispersal is not only a Victorian story.',zh:'迟至 1990 年代才入藏——流散不只是维多利亚时代的故事。'},
+   u:'https://www.guimet.fr/'},
+  {id:'karuizawa', city:{en:'Karuizawa',zh:'轻井泽'}, name:{en:'Sezon Museum of Modern Art',zh:'セゾン现代美术馆'}, n:1, lon:138.6, lat:36.35,
+   b:{en:'One figure, the easternmost of the group.',zh:'一尊，是整组中最东的一处。'},
+   u:'https://www.sezon-museum.jp/'},
+  {id:'spetersburg', city:{en:'St Petersburg',zh:'圣彼得堡'}, name:{en:'State Hermitage Museum',zh:'艾尔米塔什博物馆'}, n:1, lon:30.31, lat:59.94,
+   b:{en:'A fragment, formerly in Berlin, long thought destroyed in 1945 and rediscovered in 2001.',zh:'一件残件。原藏柏林，长期被认为毁于 1945 年，2001 年重新发现。'},
+   u:'https://www.hermitagemuseum.org/'}
+];
+const EX2_HOTSPOTS = [
+  {t:{en:'The face',zh:'面部'}, b:{en:'Long ears follow the iconography; the face does not. The modelling is individual enough that scholars have read the set as portraits of named monks.',zh:'长耳遵循仪轨，脸不是。塑造的个体性足够强，学者因此把这组像读作具名僧人的肖像。'}},
+  {t:{en:'The hands',zh:'手'}, b:{en:'Fingers folded in the lap, knuckles distinct. Glaze pooled thick in the joints and fired dark — the making is visible in the surface.',zh:'十指交叠于膝上，指节清晰。釉在指缝间积厚，烧成后转为深色——制作过程留在表面上。'}},
+  {t:{en:'The seat',zh:'座基'}, b:{en:'The base is pierced at the front and modelled as rock. In a luohan hall these seats stood against painted walls, in rows, at eye level.',zh:'座基正面镂空，塑作山石。在罗汉堂里，这些座位沿绘满壁画的墙面排列，与视线齐平。'}}
+];
+
+/* ---------- renderers ---------- */
+let ex1Year = 3; // index into EX1_YEARS (1907)
+let ex2WallMode = 'now';
+
+function renderEx1Timeline(){
+  const track = document.getElementById('ex1Track');
+  if(!track) return;
+  track.querySelectorAll('.tl-node').forEach(n=>n.remove());
+  EX1_YEARS.forEach((d,idx)=>{
+    const b=document.createElement('button');
+    b.className='js-button tl-node'+(idx===ex1Year?' on':'');
+    b.dataset.idx=idx;
+    b.innerHTML=`<span class="dot"></span><span class="yr">${d.y}</span><span class="lb">${exPick(d.lb)}</span>`;
+    b.addEventListener('click',()=>{ ex1Year=idx; renderEx1Timeline(); });
+    track.appendChild(b);
+  });
+  const fill=document.getElementById('ex1Fill');
+  if(fill) fill.style.width = (ex1Year/(EX1_YEARS.length-1))*100+'%';
+  const panel=document.getElementById('ex1Panel');
+  const d=EX1_YEARS[ex1Year];
+  panel.innerHTML = d.items.map(it=>{
+    const a=ARTIFACTS[it.i]; const z=ART_ZH[it.i]||{};
+    const cls = it.s==='Unknown'?'unk':(it.s==='Mixed'?'mix':'');
+    return `<button class="js-button ex-card w-full text-left p-4" data-goto="detail" data-index="${it.i}">
+      <div class="flex items-start justify-between gap-3">
+        <span class="ex-h3">${exPick({en:a.en,zh:a.zh})}</span>
+        <span class="ex-chip ${cls} shrink-0">${it.s==='Unknown'?tr('filter.unknown'):(it.s==='Mixed'?(lang==='zh'?'混合':'Mixed'):tr('filter.recorded'))}</span>
+      </div>
+      <p class="ex-p mt-2">${exPick(it.at)}</p>
+    </button>`;
+  }).join('');
+}
+
+function renderEx1Gaps(){
+  const box=document.getElementById('ex1Gaps');
+  if(!box) return;
+  box.innerHTML = EX1_GAPS.map((g,k)=>{
+    const a=ARTIFACTS[g.i];
+    const cls = g.s==='Unknown'?'unk':'mix';
+    return `<details class="ex-card px-4 py-3">
+      <summary class="flex items-center gap-3 cursor-pointer">
+        <span class="ex-num shrink-0">${String(k+1).padStart(2,'0')}</span>
+        <span class="flex-1 ex-h3" style="font-size:13px">${exPick(g.t)}</span>
+        <span class="ex-chip ${cls} shrink-0">${g.s==='Unknown'?tr('filter.unknown'):(lang==='zh'?'混合':'Mixed')}</span>
+      </summary>
+      <p class="ex-p mt-3">${exPick(g.w)}</p>
+      <p class="ex-cap mt-3" style="color:#8E8071">${lang==='zh'?'可补材料':'WHAT COULD CLOSE IT'} · ${exPick(g.e)}</p>
+      <button class="js-button mt-3 text-[10px] tracking-[.1em]" style="color:var(--ex-gold)" data-goto="detail" data-index="${g.i}">${lang==='zh'?'查看该文物':'Open the object'} →</button>
+    </details>`;
+  }).join('');
+}
+
+function renderEx2Wall(){
+  const wall=document.getElementById('ex2Wall');
+  if(!wall) return;
+  const filled=[0,1,3,4,5,7,9,11,13,15];
+  const sites=EX2_SITES.slice(0,10);
+  let fi=0;
+  const fig=(color)=>`<svg viewBox="0 0 30 46" aria-hidden="true">
+      <ellipse cx="15" cy="7.6" rx="4.5" ry="5.1" fill="${color}"/>
+      <path d="M15 13c-5.6 0-8.6 5.4-8.6 13.6V39h17.2v-12.4C23.6 18.4 20.6 13 15 13z" fill="${color}"/>
+      <rect x="5" y="39" width="20" height="4.4" rx="1.4" fill="#3A3129"/>
+    </svg>`;
+  let html='';
+  for(let k=0;k<16;k++){
+    const has=filled.includes(k);
+    const site=has?sites[fi++]:null;
+    const gone=(ex2WallMode==='now'&&!has);
+    const col = site ? (fi%3===0?'#5E7A66':(fi%3===1?'#7C6A4A':'#8A7B5E')) : '#5E7A66';
+    html += `<div class="niche ${gone?'gone':''}" data-k="${k}" ${site?`data-site="${site.id}"`:''}>
+      ${site?fig(col):fig('#5E7A66')}
+    </div>`;
+  }
+  wall.innerHTML=html;
+  const cnt=document.getElementById('ex2WallCount');
+  if(cnt) cnt.textContent = ex2WallMode==='now' ? '10 / 16' : '16 / 16';
+  const lbl=document.getElementById('ex2WallLabel');
+  if(lbl) lbl.textContent='';
+  wall.querySelectorAll('.niche').forEach(n=>{
+    n.addEventListener('click',()=>{
+      wall.querySelectorAll('.niche').forEach(x=>x.classList.remove('on'));
+      n.classList.add('on');
+      const sid=n.dataset.site;
+      if(!lbl) return;
+      if(sid){
+        const s=EX2_SITES.find(x=>x.id===sid);
+        lbl.textContent = `${exPick(s.city)} · ${exPick(s.name)}` + (s.n>1?` (${s.n})`:'');
+      } else {
+        lbl.textContent = lang==='zh'?'位置不明 · 无公开记录':'Location unknown · no public record';
+      }
+    });
+  });
+  document.querySelectorAll('.ex-time').forEach(x=>{
+    x.classList.toggle('on', x.dataset.time===ex2WallMode);
+  });
+}
+
+function renderEx2Map(){
+  const svg=document.getElementById('ex2Map');
+  if(!svg) return;
+  const W=680,H=280;
+  const px=(lon)=>((lon+130)/280)*W;
+  const py=(lat)=>((68-lat)/115)*H;
+  const LAND_PATH="M173.4 321.8 165.1 323.3 163.6 325.0 164.9 326.7 156.2 331.0 165.6 337.7 168.0 345.0 159.4 348.8 144.3 352.2 128.1 352.3 136.8 355.3 126.5 356.4 126.2 358.4 132.7 361.0 170.7 366.1 174.3 368.2 194.9 364.6 211.8 365.4 216.7 363.7 246.4 361.2 243.6 358.5 229.2 359.0 229.9 355.8 273.2 348.5 277.6 347.0 278.3 346.0 275.7 345.4 278.2 343.7 290.7 339.1 297.7 340.1 299.0 338.3 315.2 340.0 334.5 335.7 342.0 338.0 348.3 335.9 381.5 337.1 393.4 335.2 398.0 332.4 409.6 335.5 448.2 325.8 464.9 331.0 471.3 329.7 483.0 331.0 484.9 334.1 480.4 336.7 483.4 337.6 480.7 340.5 485.4 341.5 495.1 335.7 504.3 334.7 516.7 329.2 526.4 329.1 529.4 326.8 533.5 329.1 548.3 329.6 557.9 329.3 565.5 325.2 573.6 328.5 591.6 326.0 606.7 329.3 615.0 327.4 643.0 326.8 643.7 324.6 649.5 328.6 669.0 328.5 677.2 332.1 690.4 332.5 708.1 337.4 731.5 340.1 726.8 344.9 719.1 346.7 713.0 351.2 712.8 353.2 715.8 355.9 721.3 357.3 708.6 358.3 703.8 362.6 727.1 369.7 752.9 371.8 752.9 384.7 -121.4 384.7 -121.4 371.8 -119.1 370.4 -107.8 371.4 -97.0 369.8 -68.2 373.4 -31.8 372.6 -31.3 371.5 -57.3 369.3 -55.5 365.3 -65.2 363.0 -50.1 363.6 -39.9 361.2 -47.4 358.8 -61.5 358.1 -68.1 355.5 -68.9 352.8 -51.8 354.0 -39.1 351.8 -39.3 349.1 -36.2 348.7 -12.7 346.5 25.0 346.9 39.0 345.0 43.0 347.5 71.3 348.9 72.6 347.9 66.7 346.0 63.9 342.4 81.8 344.8 96.9 344.1 99.0 342.2 117.9 345.4 120.7 343.6 133.8 345.4 152.1 342.0 149.2 335.3 152.4 328.4 162.7 323.0 175.3 319.6 176.7 320.2 175.8 321.0ZM151.2 296.7 157.7 298.7 147.6 300.7 134.4 294.2 143.0 297.2 147.3 293.4 150.0 294.9ZM173.5 290.0 174.7 291.9 168.3 292.9 167.1 291.8 172.1 291.0ZM486.4 286.6 482.7 286.8 483.1 284.0 487.1 285.5ZM668.8 264.9 675.8 265.1 674.9 270.8 670.4 271.6 667.2 264.7ZM721.6 219.5 716.0 217.1 715.1 214.6 720.3 218.4ZM437.3 198.6 438.1 203.8 436.3 203.8 430.1 226.3 426.0 227.9 422.0 225.1 420.8 219.3 423.5 214.4 422.5 208.0 423.7 205.0 431.6 201.1 435.2 194.9 436.7 197.0ZM664.4 199.1 668.8 202.1 671.2 211.7 677.2 215.2 679.2 220.0 681.8 220.1 682.2 222.7 686.9 227.1 688.7 234.0 687.0 242.6 680.8 252.4 680.0 256.7 671.1 260.6 667.6 259.1 667.9 257.8 664.5 260.1 657.3 258.1 654.7 253.6 651.2 252.3 651.4 249.3 648.0 251.4 650.4 245.7 646.0 250.5 641.8 245.0 634.6 242.3 622.1 244.0 617.4 245.8 616.0 248.1 606.9 248.3 602.3 250.9 598.9 250.8 595.1 248.8 596.9 244.0 591.0 229.2 592.0 230.2 591.2 227.9 593.1 229.6 591.1 224.9 592.9 218.5 593.1 220.4 599.2 216.0 609.2 213.5 614.5 205.5 616.5 207.1 615.7 206.0 621.0 200.2 624.3 199.2 630.5 202.0 632.9 196.1 637.7 195.1 635.9 193.0 644.3 195.4 647.2 194.4 648.3 195.6 644.8 202.1 656.2 208.7 659.8 202.2 660.9 192.5 661.8 191.5 664.5 198.2ZM608.9 190.5 604.6 188.8 609.0 189.8ZM706.4 189.6 703.4 189.0 706.0 189.0ZM617.9 190.3 615.5 190.5 616.8 188.2 625.0 186.0 619.5 188.4ZM602.0 185.3 605.0 186.8 599.2 187.6 601.4 186.1ZM614.2 185.3 610.2 187.3 607.0 186.1 612.0 186.2ZM704.0 185.9 699.9 183.6 703.4 185.1ZM579.5 182.1 584.7 181.3 596.7 185.9 593.9 186.9 574.2 183.5 571.6 182.2 573.3 179.9 579.2 181.2ZM642.9 180.7 641.7 182.4 641.4 180.5 642.9 179.5ZM694.3 182.2 691.0 178.1 694.6 181.5ZM684.8 178.9 679.3 180.9 676.1 178.8 682.0 178.8 683.7 175.7 685.6 177.4ZM624.7 174.0 622.2 174.3 621.7 173.3 624.1 173.2ZM632.6 173.1 633.5 175.0 626.3 173.8 629.9 172.4ZM687.6 176.5 681.6 172.2 687.3 175.3ZM641.5 168.4 642.2 172.3 644.7 173.8 646.7 171.2 651.7 169.7 666.8 175.0 670.2 178.9 674.3 180.4 673.2 183.6 676.9 187.7 681.9 190.6 674.9 190.2 670.4 185.2 667.2 184.1 662.1 188.3 653.6 185.3 649.9 186.0 652.5 183.4 650.7 178.7 640.3 174.2 638.7 175.6 636.3 172.4 640.4 171.0 636.9 171.0 632.7 167.8 637.2 166.5 641.1 167.5ZM619.9 162.1 616.1 165.0 607.6 165.0 609.4 169.0 615.3 167.1 610.8 170.2 614.8 178.6 612.6 178.4 613.7 176.4 610.8 176.7 609.5 172.0 607.9 172.7 608.2 179.0 605.6 178.7 605.9 174.1 604.2 172.4 607.2 164.2 609.3 162.4 617.0 163.3 619.4 161.6ZM628.2 162.8 626.8 167.8 625.1 163.1 626.4 160.3 628.0 161.8ZM572.7 179.8 570.0 179.9 564.8 175.8 547.1 152.2 552.5 152.8 560.1 160.5 564.6 162.2 567.9 165.3 566.9 167.3 573.4 173.0 572.8 176.0ZM602.0 161.1 604.7 163.4 601.8 163.7 597.8 175.3 594.7 175.6 590.8 173.2 583.4 172.7 580.6 162.3 590.1 158.0 599.2 148.7 605.2 152.4 600.6 157.7 602.4 160.0ZM622.6 145.1 623.0 148.1 622.2 150.3 621.3 147.8 620.2 149.0 620.2 152.0 617.4 150.6 615.9 146.5 611.8 148.1 615.6 144.4 616.5 145.5 620.4 143.7 620.3 141.8 622.5 144.2ZM513.0 150.5 510.8 151.0 509.7 149.1 510.4 141.6 514.3 147.2 514.0 149.8ZM167.7 140.9 165.3 141.0 167.8 139.1ZM616.8 140.5 614.4 143.6 612.9 141.9 614.3 139.1 615.6 138.9 615.2 140.6 617.0 138.2ZM603.5 142.9 600.3 145.2 601.5 143.5 606.0 137.9 604.8 141.2ZM611.7 136.6 614.7 137.4 612.0 140.1 612.1 137.8ZM620.5 136.0 621.2 138.7 619.3 138.0 618.8 140.9 617.5 135.0 619.8 135.0ZM610.9 133.7 610.2 135.8 607.9 132.8 610.0 132.9ZM610.4 120.5 612.6 120.6 613.3 123.9 611.2 126.8 611.3 130.7 616.7 132.0 617.0 135.0 614.3 132.6 608.7 131.8 609.6 130.2 607.3 129.1 606.9 125.7 607.8 126.5 608.9 120.5ZM156.4 121.2 152.6 121.9 152.8 120.5 156.0 120.7ZM129.0 122.1 125.5 121.2 126.8 120.5 130.7 122.0ZM139.4 117.2 145.8 117.7 149.8 120.2 144.1 120.7 142.3 122.7 134.9 120.9 140.0 120.1 138.0 117.1ZM583.7 120.1 579.6 120.5 579.5 118.4 584.8 116.7 584.2 118.7ZM122.2 110.1 135.6 116.2 133.7 117.1 126.9 117.2 128.5 115.9 124.5 113.0 117.1 110.4 109.3 112.3 113.5 109.6 119.9 109.3ZM127.4 107.7 125.3 105.7 126.6 104.3 127.4 106.3ZM610.0 110.1 609.0 112.1 607.4 108.2 610.8 104.0 611.5 106.2ZM126.7 100.8 123.9 100.3 126.7 100.2ZM128.7 100.8 128.3 102.6 126.8 99.7ZM642.7 82.4 638.8 85.9 637.2 84.1 640.9 81.9ZM399.7 78.7 395.8 81.4 394.1 80.1 397.5 79.4ZM373.3 78.6 379.3 80.3 372.8 79.7ZM353.4 72.5 352.4 76.4 345.9 74.0 346.2 72.7 351.6 72.7ZM338.1 65.2 339.2 70.2 336.2 70.2 335.5 65.9 336.9 66.0ZM658.1 75.1 656.3 80.0 649.0 81.3 645.5 84.1 643.8 81.3 633.8 83.1 636.3 84.9 633.1 90.0 630.0 84.5 637.8 79.3 645.2 79.1 647.8 74.7 649.4 75.9 654.3 72.5 656.5 65.3 659.0 64.8 660.4 68.2 658.0 72.6ZM338.9 62.9 338.1 64.8 336.5 62.7 338.5 60.8ZM665.2 58.0 668.6 57.5 669.2 60.2 665.6 60.9 663.4 63.3 659.6 61.7 658.3 64.3 655.6 64.4 655.3 61.9 659.1 59.9 660.5 54.7 663.3 57.2ZM161.1 52.2 165.1 52.5 163.0 53.6 159.9 52.6 160.2 51.0ZM165.6 46.0 159.0 44.1 165.5 45.6ZM15.8 47.5 4.7 43.8 4.0 41.9 10.3 43.1 14.8 46.1ZM179.4 42.2 177.8 44.3 185.8 45.7 185.1 47.4 186.8 47.0 187.9 49.8 186.8 52.0 184.1 51.6 184.0 49.3 181.2 51.4 179.1 49.6 171.8 49.7 176.4 42.1 180.7 40.6ZM-6.6 34.0 -4.2 33.8 -3.8 38.5 -7.7 33.7ZM664.6 42.0 667.0 46.3 663.4 45.5 661.9 49.0 664.2 53.2 662.4 51.8 660.8 53.6 659.8 35.8 662.2 33.2 663.6 39.5ZM299.2 38.3 291.5 39.4 293.5 36.9 292.2 34.4 299.4 31.2 302.0 32.7 301.1 36.1ZM346.5 30.2 345.1 32.1 342.5 30.8 345.8 28.9ZM308.4 22.8 305.8 25.4 311.0 25.1 308.1 29.3 310.7 29.4 316.9 36.7 319.8 37.2 318.3 39.4 319.2 40.7 303.0 43.9 301.7 43.4 307.4 40.4 302.9 39.0 305.5 38.2 304.6 35.3 308.2 35.5 308.6 34.1 303.9 32.2 303.5 29.7 302.1 30.9 300.8 27.3 303.5 22.8 305.5 23.0ZM123.2 14.2 121.2 15.3 122.6 13.7ZM116.8 12.9 111.7 13.5 116.9 12.4ZM108.9 5.7 121.2 10.4 113.9 9.5 108.0 12.0 107.2 10.6 103.9 10.9 106.0 9.7 107.1 5.5ZM280.5 3.8 279.9 5.3 282.7 7.0 270.4 11.0 260.4 9.8 262.8 8.8 257.5 7.6 261.7 6.4 256.6 5.8 258.3 4.2 265.7 5.5 276.4 3.6ZM131.5 2.1 128.7 2.2 129.2 -0.4 133.3 -0.0 133.0 1.4ZM83.4 -2.7 73.3 -3.4 77.2 -5.2 81.9 -3.6ZM95.8 -3.6 95.8 -1.2 99.0 -3.1 102.0 -1.5 101.2 0.3 103.6 2.0 107.9 -1.9 108.0 -4.6 115.1 -4.0 118.3 -2.8 116.7 -0.3 118.4 1.0 113.3 3.9 107.4 3.5 103.6 7.9 89.5 14.5 86.8 17.3 85.8 22.0 89.3 22.4 91.6 26.6 95.0 26.1 109.3 30.9 115.9 31.3 116.3 35.8 121.6 40.9 124.8 37.6 121.8 32.5 129.8 27.9 125.0 22.4 127.9 19.8 126.0 13.8 136.4 13.5 142.4 16.7 146.7 16.9 147.4 22.0 151.4 23.8 158.9 18.7 166.6 26.9 165.6 28.4 176.5 32.6 180.3 35.9 180.5 38.6 169.9 43.2 154.5 43.3 143.0 51.6 149.0 48.0 157.7 45.7 159.9 46.9 157.6 48.5 159.1 53.0 166.3 53.8 168.7 51.1 170.5 53.8 157.0 59.5 155.1 59.4 155.0 57.3 159.3 55.3 152.7 55.7 144.0 60.8 145.8 64.2 136.7 65.9 141.0 65.9 136.1 66.3 133.8 70.8 132.3 69.4 133.4 72.1 131.3 75.0 130.3 70.2 130.3 72.8 128.8 72.5 130.4 73.2 131.8 79.0 118.2 89.0 121.3 100.1 120.5 104.2 117.3 102.6 114.3 94.7 111.5 92.3 109.0 93.4 105.9 91.5 99.1 91.8 99.0 94.2 96.8 94.7 87.8 93.2 81.1 96.6 79.2 98.9 78.0 110.9 81.9 118.5 86.4 121.4 92.2 120.0 95.3 118.6 96.5 114.4 104.3 113.1 99.7 126.9 109.3 126.6 113.1 128.4 112.2 138.5 117.9 144.2 122.5 142.2 129.1 144.5 133.8 138.6 137.4 138.2 141.5 135.3 143.0 136.1 141.0 137.8 141.6 143.5 143.2 141.6 142.3 138.9 145.3 137.9 145.9 136.0 150.1 139.9 158.1 141.0 165.4 139.5 163.4 140.2 164.2 141.3 168.0 142.7 168.4 144.7 172.2 146.1 176.9 151.0 184.7 151.5 191.1 155.3 194.3 161.3 193.3 165.8 197.6 166.1 197.7 168.6 199.6 167.0 206.7 169.3 207.4 172.1 218.6 172.6 225.3 177.3 229.3 178.1 231.4 183.4 230.4 187.5 221.8 197.4 220.4 209.1 216.3 219.0 213.7 221.5 207.3 222.4 200.0 226.2 197.9 228.6 197.0 235.4 185.0 249.3 179.2 250.4 173.8 248.1 177.8 255.4 175.5 258.5 171.9 259.8 164.3 260.1 164.8 264.6 163.3 265.5 157.6 265.5 157.9 268.0 161.6 269.2 157.4 271.5 156.5 275.2 152.3 276.5 151.6 278.3 156.3 280.6 155.5 282.8 147.8 289.1 150.2 293.0 143.7 294.4 142.2 296.7 133.7 292.8 132.1 284.1 135.7 279.9 132.0 279.1 135.1 272.9 137.8 273.8 139.1 268.8 137.5 268.1 136.7 271.2 135.2 270.8 137.9 261.2 137.0 256.0 142.2 244.5 145.3 213.7 144.8 210.2 142.2 207.8 131.1 201.2 122.0 183.1 118.4 180.5 118.0 177.1 122.0 172.0 119.1 171.0 119.2 168.1 121.2 163.7 124.2 162.2 128.4 156.2 125.8 145.3 122.5 143.8 120.3 145.9 121.4 147.2 119.3 148.0 118.9 146.5 112.9 145.0 109.3 141.0 109.0 142.3 107.7 141.4 107.6 138.6 103.2 133.2 94.1 131.7 85.7 126.1 81.2 127.5 64.4 121.0 59.5 117.0 60.1 113.4 58.2 110.1 50.4 103.3 50.3 101.2 43.2 95.1 39.2 88.7 37.0 88.1 37.2 92.1 50.0 108.7 48.5 110.0 43.3 105.3 43.0 102.2 36.3 98.1 38.5 96.0 35.2 93.6 30.9 85.1 22.8 81.3 13.6 67.4 14.8 54.7 12.9 48.2 16.7 48.6 18.0 50.9 17.4 46.3 6.2 41.8 5.2 38.2 2.1 37.1 -9.9 24.0 -41.6 17.3 -44.3 17.8 -43.8 19.5 -52.7 21.5 -50.1 16.4 -58.3 21.1 -56.6 22.2 -58.9 24.0 -69.1 29.2 -84.5 33.1 -67.3 25.4 -65.7 22.1 -77.6 22.7 -77.4 20.4 -82.1 20.0 -87.7 15.8 -83.9 11.8 -74.7 10.3 -76.5 8.8 -74.7 7.8 -84.9 8.7 -92.6 5.7 -83.7 3.5 -76.9 4.6 -89.3 -0.9 -77.5 -5.7 -64.6 -8.2 -15.8 -2.2 0.5 -5.3 2.2 -4.3 4.5 -6.0 10.3 -3.6 13.5 -5.3 13.9 -3.4 20.7 -4.4 35.8 -2.2 39.1 -1.0 35.7 0.2 48.7 0.0 51.3 1.5 53.9 0.3 51.5 -0.8 53.0 -1.6 57.9 -1.9 69.3 0.9 76.6 0.5 76.4 -1.0 78.5 -1.4 82.3 -0.6 82.3 1.7 86.9 -2.6 81.4 -5.1 81.6 -7.8 84.5 -9.5 90.2 -8.1 93.5 -5.3 91.3 -4.1ZM38.5 -12.5 37.2 -11.3 46.0 -10.8 48.8 -12.1 53.0 -8.9 54.2 -9.9 52.5 -12.4 57.0 -12.4 59.7 -11.4 62.0 -7.3 70.5 -4.9 66.2 -3.7 67.0 -1.8 58.4 -2.9 40.5 -1.3 30.7 -4.8 42.7 -5.8 29.4 -6.2 28.1 -7.1 33.7 -8.1 25.7 -8.7 29.5 -11.5 36.0 -12.9ZM61.9 -13.2 59.8 -11.6 56.0 -13.3 60.1 -13.7ZM130.3 -12.4 122.0 -11.7 119.4 -13.9 126.1 -13.8ZM105.5 -12.6 107.4 -11.0 109.6 -13.0 115.8 -14.0 120.0 -11.5 119.6 -9.9 126.7 -11.6 150.8 -5.2 153.1 -2.9 148.6 -1.8 165.5 2.8 160.5 7.3 153.7 3.9 150.5 4.2 150.2 5.6 157.1 8.8 158.7 11.2 157.8 13.0 148.7 10.4 155.0 14.8 143.2 12.4 134.0 8.1 124.9 8.3 126.5 6.6 136.1 6.2 138.6 0.7 124.0 -5.3 118.3 -4.2 98.3 -6.7 100.9 -7.8 97.4 -7.8 96.6 -10.3 98.5 -12.5 107.3 -14.1ZM72.0 -14.2 79.2 -14.0 77.6 -12.2 81.3 -11.1 80.8 -8.9 74.5 -8.2 66.8 -11.0 71.8 -11.5 69.1 -13.1ZM664.5 -12.7 655.4 -13.1 664.2 -13.3ZM89.4 -11.6 84.0 -9.9 82.5 -13.2 86.2 -14.9 95.9 -14.3 92.3 -12.1ZM23.2 -8.3 16.8 -7.1 9.9 -9.4 14.7 -13.8 12.3 -15.3 20.6 -15.7 35.2 -13.3 23.2 -9.3ZM681.8 -17.2 675.1 -16.5 670.6 -17.5 675.7 -17.9ZM88.4 -17.0 80.6 -16.9 85.4 -18.6 87.5 -17.8ZM668.1 -18.4 666.2 -16.6 653.2 -16.1 648.4 -17.7 649.7 -19.4 659.3 -19.7ZM76.5 -21.2 78.4 -20.1 77.3 -17.0 70.7 -17.2 70.8 -18.6 66.8 -18.4 66.6 -20.3 76.3 -20.9ZM52.9 -20.0 58.6 -19.4 57.5 -17.1 39.5 -15.6 44.2 -17.4 29.8 -17.6 35.4 -20.6 50.8 -18.2 47.4 -20.5 52.1 -21.1ZM455.4 -6.6 441.0 -8.5 443.1 -11.6 447.9 -13.7 445.7 -14.0 451.5 -16.1 450.8 -17.2 481.2 -21.8 482.9 -20.8 481.3 -20.0 457.7 -15.4 450.3 -10.6 450.8 -8.6ZM85.8 -22.2 93.2 -21.4 99.1 -18.5 121.3 -17.9 121.8 -16.9 116.7 -15.7 101.6 -15.6 91.3 -16.6 90.1 -19.2 79.8 -21.3 80.8 -22.3ZM33.5 -23.5 31.3 -20.8 24.5 -19.6 17.4 -19.8 30.2 -23.1ZM575.5 -21.9 592.9 -19.1 581.4 -15.0 590.2 -14.6 591.4 -13.0 596.4 -14.0 614.9 -12.1 615.1 -14.0 624.1 -13.6 628.0 -12.3 629.1 -10.7 627.7 -9.7 634.6 -6.8 636.9 -9.3 655.4 -8.5 653.6 -10.8 656.9 -11.8 678.8 -10.2 687.2 -6.9 701.9 -7.0 703.9 -6.0 703.6 -4.2 706.6 -3.5 723.3 -3.9 727.5 -1.7 730.6 -2.5 728.6 -4.0 729.7 -5.1 749.5 -3.4 752.9 -2.3 752.9 7.4 746.6 8.3 751.6 13.2 737.5 15.5 729.4 19.8 725.9 18.1 712.9 19.8 709.2 23.8 712.0 25.3 711.7 28.8 709.5 28.9 708.4 31.0 709.4 32.0 705.2 33.2 704.3 36.0 700.7 36.6 700.0 39.1 696.5 41.4 693.2 30.7 694.4 27.3 696.5 24.8 700.3 24.2 713.2 16.7 715.2 13.3 704.6 18.2 702.6 15.2 696.3 16.0 690.2 20.1 692.2 21.6 683.1 22.4 683.2 20.7 679.5 20.3 661.1 21.8 643.9 32.3 651.3 34.7 655.5 33.6 659.0 36.3 659.1 38.4 655.9 47.6 651.4 52.8 643.3 59.9 640.0 61.3 637.0 60.2 625.4 68.8 630.1 76.0 629.2 80.1 622.9 81.8 622.0 76.1 623.8 75.7 618.6 72.8 620.1 69.3 617.5 68.3 609.7 70.9 612.4 67.1 611.1 65.9 602.4 70.1 601.2 71.2 604.5 74.4 612.9 74.4 613.3 75.6 609.8 76.3 605.1 80.6 607.7 81.9 611.8 88.4 610.2 90.9 612.2 92.9 611.2 96.8 603.9 105.8 597.2 110.1 584.8 113.5 583.9 116.0 582.6 116.2 582.5 113.5 579.3 112.7 572.9 117.5 572.3 119.2 580.1 128.4 581.2 132.9 580.9 137.2 571.1 144.6 570.9 141.4 567.1 139.7 564.8 135.9 560.6 134.8 560.9 132.9 558.8 132.9 556.7 143.1 565.8 152.1 568.8 162.4 561.9 158.8 558.8 149.8 554.9 145.2 554.5 146.6 555.6 137.7 551.7 124.3 547.3 127.3 544.5 126.5 544.8 121.2 537.7 110.1 535.5 110.0 534.9 112.4 526.9 113.2 525.8 116.5 515.3 125.3 510.8 126.9 509.7 140.3 504.0 146.2 494.3 126.6 492.1 113.6 486.9 114.7 483.7 111.8 484.1 109.9 476.9 103.7 465.1 104.5 455.1 102.9 452.9 99.5 448.6 101.1 440.8 97.7 437.4 92.2 432.2 92.6 439.1 105.3 439.6 102.2 441.0 102.7 441.5 107.1 446.9 106.8 452.6 101.3 453.8 106.5 458.3 108.2 461.0 111.2 456.2 116.3 455.8 119.4 450.0 123.6 442.9 125.7 442.4 127.6 433.9 131.5 421.3 134.8 419.3 124.7 410.8 113.7 409.2 107.9 399.8 97.2 400.5 93.7 398.1 98.2 394.5 92.9 402.4 107.3 402.0 109.3 405.2 112.0 406.7 120.2 411.1 126.8 420.9 135.4 419.5 137.0 424.1 140.1 439.8 136.3 439.7 139.7 431.7 155.3 413.5 171.8 410.9 177.0 409.9 181.3 411.5 182.2 410.9 186.2 414.0 191.8 414.7 201.3 411.5 206.3 400.2 213.7 401.8 224.3 394.8 228.2 393.9 235.6 384.2 245.4 378.3 248.2 370.5 248.0 363.4 250.3 360.0 248.0 360.0 242.7 352.7 231.5 350.3 219.4 344.4 209.6 344.3 204.0 349.0 191.7 344.7 177.8 337.1 168.3 339.5 158.1 338.6 156.5 336.4 153.9 330.0 155.2 326.2 150.3 320.2 150.6 310.9 154.1 304.4 153.0 297.5 155.0 293.8 153.8 285.5 147.9 279.7 139.1 275.4 135.9 272.9 129.7 275.7 126.3 276.5 121.5 274.5 112.3 280.6 101.6 292.5 92.7 293.1 86.3 298.9 82.5 301.3 78.5 310.4 79.9 319.3 76.4 338.8 74.6 342.7 75.7 340.8 83.3 362.1 91.9 364.4 90.1 364.6 87.1 368.0 85.6 385.9 90.4 390.9 88.7 397.7 90.2 403.1 81.2 403.5 76.3 394.7 77.7 382.8 76.3 379.3 69.5 386.7 65.2 391.4 65.5 397.1 63.3 408.8 65.9 413.8 65.7 417.0 63.4 404.8 55.4 410.7 50.5 400.6 52.9 404.0 55.7 398.0 57.6 394.5 55.2 396.6 53.4 390.4 52.1 385.7 56.2 382.9 61.9 385.7 65.6 379.7 67.8 376.2 65.9 373.3 66.5 375.0 67.9 373.8 68.3 370.7 67.5 374.1 73.9 371.9 73.2 371.9 76.9 370.3 76.9 362.8 67.6 363.2 64.0 347.6 54.2 345.7 55.1 346.3 58.2 360.6 67.8 356.7 67.1 355.7 68.7 357.1 70.8 354.8 73.1 353.1 68.1 337.3 57.5 331.6 60.6 323.2 60.7 323.1 63.6 317.7 65.7 315.0 69.9 316.0 71.2 310.5 76.3 305.1 76.3 302.7 78.0 299.9 75.6 294.1 75.8 294.2 72.4 292.6 71.2 294.4 66.3 292.9 60.8 296.3 59.0 311.1 59.8 312.4 58.4 312.8 53.5 304.8 48.8 304.6 47.0 311.8 47.1 311.0 44.4 313.3 45.4 319.0 43.5 319.7 41.5 325.0 39.9 327.1 36.3 335.4 35.2 337.1 34.0 335.4 30.4 336.5 26.5 341.4 25.0 340.6 27.1 342.2 28.1 339.2 30.5 342.3 34.1 346.1 32.9 350.0 34.7 358.5 32.0 363.5 33.0 367.4 31.2 368.1 25.8 370.4 24.9 374.3 26.7 375.0 23.4 372.4 21.5 386.4 19.4 383.9 18.3 371.3 19.9 367.5 17.7 368.0 11.7 377.4 7.0 373.8 4.9 369.6 5.5 367.2 7.2 367.6 8.7 359.1 12.8 357.3 16.2 361.3 19.3 356.6 22.6 354.3 29.0 347.1 30.8 340.9 20.8 336.1 23.6 329.5 22.9 327.8 14.7 341.3 8.6 351.6 0.5 362.3 -4.4 371.6 -5.4 375.3 -7.4 384.1 -7.8 391.7 -6.0 388.6 -5.3 391.2 -3.8 393.8 -4.6 413.6 0.2 415.6 2.9 412.9 4.2 396.3 3.3 400.3 5.1 400.6 8.7 405.6 10.1 404.4 7.8 406.0 7.0 411.9 8.5 413.9 7.9 412.3 6.1 417.9 3.7 422.4 4.7 423.9 3.0 421.2 -1.4 428.0 -0.6 429.4 0.8 426.3 1.1 426.4 2.4 428.3 3.2 446.2 -2.1 448.0 -2.0 445.6 -0.5 458.5 -2.1 461.3 -0.7 464.0 -2.3 461.5 -3.7 462.8 -4.5 482.1 -0.2 483.7 -1.5 478.3 -3.5 477.7 -7.4 483.8 -11.8 492.0 -11.6 490.2 -8.3 492.5 -5.8 491.9 -2.5 494.6 -1.0 488.8 4.1 491.6 4.4 498.0 0.6 496.6 -0.8 497.7 -2.4 494.5 -4.0 496.4 -6.4 493.2 -8.4 497.6 -10.0 497.0 -11.8 499.5 -10.5 498.6 -8.1 501.2 -7.7 500.1 -9.4 504.1 -10.4 513.6 -9.1 511.2 -13.8 526.6 -14.5 524.6 -15.7 527.4 -17.3 560.4 -20.5 569.1 -23.6 573.3 -22.8 570.0 -22.2ZM87.8 -23.2 81.5 -23.9 88.1 -23.5ZM48.1 -23.6 40.0 -23.7 48.9 -24.3ZM375.8 -24.0 366.0 -23.6 367.7 -24.2 366.3 -25.0 372.3 -24.5ZM49.4 -25.8 42.4 -25.3 46.2 -26.3ZM83.0 -24.5 77.4 -24.5 76.2 -26.5 83.6 -25.4ZM72.7 -25.1 60.3 -25.3 62.6 -26.0 59.5 -27.5 70.9 -26.3ZM570.9 -25.1 557.2 -24.2 563.6 -27.6 571.6 -26.1ZM360.0 -28.5 368.0 -26.7 361.9 -25.7 357.3 -21.4 354.4 -21.4 349.1 -22.8 351.3 -23.7 341.1 -28.4 357.0 -29.3ZM377.5 -30.2 382.3 -29.4 378.7 -28.0 364.5 -28.2 357.9 -30.0 371.4 -30.8ZM439.9 -30.5 431.3 -29.2 424.6 -30.7 440.8 -30.9ZM558.4 -26.5 546.4 -26.9 537.2 -30.0 548.7 -32.3 559.0 -28.7ZM104.4 -28.4 107.3 -27.6 95.2 -24.9 90.2 -25.2 87.5 -26.2 89.5 -27.7 80.8 -29.6 85.6 -32.2 91.3 -32.3 102.5 -30.0ZM149.4 -36.8 165.4 -35.0 151.4 -32.9 156.7 -32.9 142.8 -28.7 128.9 -27.6 132.3 -27.3 130.6 -26.8 132.6 -25.6 122.0 -22.4 126.6 -21.4 106.6 -20.2 98.1 -21.8 102.6 -22.3 101.4 -24.1 109.3 -23.2 102.1 -25.3 109.1 -27.6 104.6 -29.8 116.9 -30.3 103.0 -30.5 93.3 -33.8 123.1 -36.8 144.1 -36.9ZM249.9 -37.8 265.1 -35.9 239.5 -34.1 260.1 -34.3 262.1 -33.4 259.4 -32.0 277.4 -33.9 286.1 -32.4 267.0 -29.6 272.7 -29.5 267.9 -26.2 267.9 -23.5 270.9 -21.9 263.1 -21.0 267.5 -19.7 268.1 -17.6 265.5 -17.4 268.7 -15.3 263.3 -15.2 266.1 -14.2 265.3 -13.3 258.5 -12.9 261.6 -10.2 255.5 -10.5 262.0 -8.4 262.9 -6.5 258.6 -6.0 253.7 -8.4 254.5 -6.7 251.7 -5.4 261.4 -5.2 248.3 -1.1 238.5 -0.3 232.7 3.2 219.0 6.2 215.7 11.0 211.7 12.9 212.7 14.8 210.4 19.2 206.9 19.4 203.4 17.4 198.5 17.4 190.3 10.6 184.6 2.0 187.0 -0.9 190.7 -1.8 192.2 -4.7 182.9 -3.9 183.7 -6.9 190.9 -6.3 180.1 -8.9 182.8 -11.2 176.5 -16.3 166.9 -19.7 149.3 -19.6 142.3 -21.9 153.6 -22.8 138.0 -25.4 156.1 -27.7 157.1 -28.6 150.5 -29.5 164.6 -32.4 163.6 -33.5 193.3 -35.2 207.6 -33.3 202.1 -35.6 230.5 -38.1Z";
+  let s='';
+  for(let lon=-120;lon<=150;lon+=30) s+=`<line class="grat" x1="${px(lon)}" y1="0" x2="${px(lon)}" y2="${H}"/>`;
+  for(let lat=15;lat<=60;lat+=15) s+=`<line class="grat" x1="0" y1="${py(lat)}" x2="${W}" y2="${py(lat)}"/>`;
+  s+=`<path class="land" fill-rule="evenodd" d="${LAND_PATH}" stroke="#EFE5D3" stroke-opacity=".06" stroke-width="1" stroke-linejoin="round"/>`;
+  const yx=px(115.5), yy=py(39.35);
+  EX2_SITES.forEach(site=>{
+    const x=px(site.lon), y=py(site.lat);
+    const mx=(x+yx)/2, my=(y+yy)/2 - 30;
+    s+=`<path class="arc" d="M${yx.toFixed(1)} ${yy.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}"/>`;
+  });
+  const LAB={london:[-9,-9,'end'],paris:[10,3,'start'],spetersburg:[10,-4,'start'],karuizawa:[-9,3,'end']};
+  EX2_SITES.forEach((site)=>{
+    const x=px(site.lon), y=py(site.lat);
+    const lb=LAB[site.id];
+    s+=`<g class="site-g" data-site="${site.id}" style="cursor:pointer">
+      <circle cx="${x}" cy="${y}" r="11" fill="transparent"/>
+      <circle class="ring" cx="${x}" cy="${y}" r="6.4"/>
+      <circle class="dot" cx="${x}" cy="${y}" r="2.8"/>`;
+    if(lb) s+=`<text class="lab" x="${x+lb[0]}" y="${y+lb[1]}" text-anchor="${lb[2]}">${exPick(site.city).toUpperCase()}</text>`;
+    s+=`</g>`;
+  });
+  s+=`<text class="lab" x="${px(-96)}" y="${py(34)}" text-anchor="middle">${lang==='zh'?'北美 · 5':'N. AMERICA · 5'}</text>`;
+  s+=`<g><circle cx="${yx}" cy="${yy}" r="3.4" class="site"/><circle cx="${yx}" cy="${yy}" r="8.5" fill="none" stroke="#A5432F" stroke-width=".7" opacity=".55"/>
+     <text class="lab" x="${yx-11}" y="${yy-11}" text-anchor="end" style="fill:#D98A72">YIXIAN 易县</text></g>`;
+  svg.innerHTML=s;
+  svg.querySelectorAll('.site-g').forEach(g=>{
+    g.addEventListener('click',()=>selectSite(g.dataset.site));
+  });
+  const chips=document.getElementById('ex2Chips');
+  if(chips){
+    chips.innerHTML=EX2_SITES.map(s=>`<button class="js-button shrink-0 px-3 h-[28px] rounded-full font-sans text-[9px] tracking-[.06em]" data-site="${s.id}">${exPick(s.city)}${s.n>1?' ×'+s.n:''}</button>`).join('');
+    chips.querySelectorAll('[data-site]').forEach(b=>b.addEventListener('click',()=>selectSite(b.dataset.site)));
+  }
+  selectSite('london');
+}
+
+function selectSite(id){
+  const s=EX2_SITES.find(x=>x.id===id)||EX2_SITES[0];
+  const c=document.getElementById('ex2MapCity');
+  const n=document.getElementById('ex2MapName');
+  const b=document.getElementById('ex2MapBody');
+  const l=document.getElementById('ex2MapLink');
+  if(!c) return;
+  c.textContent = exPick(s.city).toUpperCase() + (s.n>1?` · ${s.n}`:'');
+  n.textContent = exPick(s.name);
+  b.textContent = exPick(s.b);
+  if(s.inner!=null){
+    l.textContent = lang==='zh'?'在本应用中查看 →':'Open in this app →';
+    l.onclick=()=>{ selected=s.inner; showScreen('detail'); };
+  } else {
+    l.textContent = lang==='zh'?'前往馆藏记录 →':'Visit the catalogue record →';
+    l.onclick=()=>{ window.open(s.u,'_blank','noopener'); };
+  }
+  document.querySelectorAll('#ex2Chips [data-site]').forEach(x=>{
+    const on=x.dataset.site===s.id;
+    x.style.background = on?'#C6A15B':'transparent';
+    x.style.color = on?'#12100E':'#A5937B';
+    x.style.border = '1px solid rgba(198,161,91,'+(on?'.9':'.28')+')';
+  });
+  document.querySelectorAll('#ex2Map .site-g').forEach(g=>{
+    const on=g.dataset.site===s.id;
+    const d=g.querySelector('.dot');
+    d.style.fill = on?'#A5432F':'';
+    d.setAttribute('r', on?'3.6':'2.8');
+  });
+}
+
+function renderEx2Hotspots(){
+  const t=document.getElementById('ex2HsTitle'), b=document.getElementById('ex2HsBody');
+  if(!t) return;
+  const set=(k)=>{ t.textContent=exPick(EX2_HOTSPOTS[k].t); b.textContent=exPick(EX2_HOTSPOTS[k].b); };
+  document.querySelectorAll('#ex2Gaze .hs').forEach(h=>{
+    h.classList.toggle('on', h.dataset.hs==='0');
+    h.onclick=()=>{
+      document.querySelectorAll('#ex2Gaze .hs').forEach(x=>x.classList.remove('on'));
+      h.classList.add('on'); set(+h.dataset.hs);
+    };
+  });
+  set(0);
+}
+
+/* ---------- reveal + reading progress ---------- */
+let exObserver=null;
+function observeReveals(scope){
+  if(exObserver) exObserver.disconnect();
+  exObserver=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); exObserver.unobserve(e.target); } });
+  },{root:null,rootMargin:'0px 0px -8% 0px',threshold:.08});
+  scope.querySelectorAll('.rv:not(.in)').forEach((el,i)=>{
+    el.style.transitionDelay=(Math.min(i,6)*40)+'ms';
+    exObserver.observe(el);
+  });
+}
+function bindExProgress(){
+  const bar=document.querySelector('.screen.is-active .js-exprog');
+  if(!bar) return;
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  const p=h>0?Math.min(1,window.scrollY/h):0;
+  bar.style.width=(p*100)+'%';
+}
+
+function bindExhibitions(){
+  const t=document.getElementById('ex2WallToggle');
+  if(t && !t.dataset.bound){
+    t.dataset.bound='1';
+    t.addEventListener('click',()=>{
+      ex2WallMode = ex2WallMode==='then' ? 'now' : 'then';
+      renderEx2Wall();
+    });
+  }
+}
+
+function renderExhibitions(){
+  renderEx1Timeline(); renderEx1Gaps();
+  renderEx2Hotspots(); renderEx2Wall(); renderEx2Map();
+}
+
 /* JS MOUNT: render repeated components (cards, grid) */
 function renderReusable(){
   const list = document.getElementById('browseList');
@@ -893,7 +1704,7 @@ function renderEvidence(){
     </details>`).join('') || `<p class="js-text font-serif italic text-[12px] text-brown/60">${tr('ev.empty')}</p>`;
   document.querySelectorAll('#evidenceFilters [data-filter]').forEach(b=>{
     const on=b.dataset.filter===evidenceFilter;
-    b.classList.toggle('bg-rust',on); b.classList.toggle('text-cream',on);
+    b.classList.toggle('accent-on',on);
     b.classList.toggle('bg-labelcream',!on); b.classList.toggle('border-labelstroke',!on); b.classList.toggle('text-ink',!on);
     b.setAttribute('aria-pressed', on);
   });
@@ -975,6 +1786,19 @@ let history = ['home'];
 function showScreen(name, {push=true}={}){
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('is-active', s.dataset.screen===name));
   if(name==='detail') renderDetail();
+  if(name==='ex1'||name==='ex2'){
+    const sc=document.querySelector(`.screen[data-screen="${name}"]`);
+    if(sc){
+      renderExhibitions();
+      observeReveals(sc);
+      setTimeout(()=>{
+        sc.querySelectorAll('.rv').forEach(el=>{
+          if(el.getBoundingClientRect().top < window.innerHeight*0.96) el.classList.add('in');
+        });
+        bindExProgress();
+      },80);
+    }
+  }
   if(push){ if(history[history.length-1]!==name) history.push(name); }
   else { history[history.length-1]=name; }
   const nav = document.getElementById('bottomNav');
@@ -1093,7 +1917,7 @@ function applyTheme(mode){
   try{localStorage.setItem('btl-theme',mode)}catch(err){}
   document.querySelectorAll('#themeToggle [data-theme-mode]').forEach(b=>{
     const on=b.dataset.themeMode===mode;
-    b.classList.toggle('bg-rust',on); b.classList.toggle('text-cream',on);
+    b.classList.toggle('accent-on',on);
     b.classList.toggle('bg-labelcream',!on); b.classList.toggle('border-labelstroke',!on); b.classList.toggle('text-ink',!on);
   });
 }
@@ -1117,10 +1941,13 @@ function applyLang(){
   });
   document.querySelectorAll('.js-lang-btn').forEach(b=>{
     const on=b.dataset.lang===lang;
-    b.classList.toggle('bg-rust',on); b.classList.toggle('text-cream',on);
+    b.classList.toggle('accent-on',on);
     b.classList.toggle('bg-labelcream',!on); b.classList.toggle('border-labelstroke',!on); b.classList.toggle('text-ink',!on);
   });
   renderReusable();
+  document.querySelectorAll('[data-ex]').forEach(el=>{ el.textContent = trEx(el.dataset.ex); });
+  document.querySelectorAll('.js-only-en').forEach(el=>{ el.style.display = lang==='zh' ? 'none' : 'block'; });
+  renderExhibitions();
   const cap=document.getElementById('galleryCaption');
   if(cap && ARTIFACTS[galleryCurrent]) cap.textContent = pick(ARTIFACTS[galleryCurrent].en, ARTIFACTS[galleryCurrent].zh);
   const active=document.querySelector('.screen.is-active');
@@ -1140,6 +1967,9 @@ function bindLang(){
 renderReusable();
 bindRouter();
 bindGallery();
+bindExhibitions();
+window.addEventListener('scroll', bindExProgress, {passive:true});
+window.addEventListener('resize', bindExProgress);
 bindDetailUI();
 bindModals();
 bindTheme();
