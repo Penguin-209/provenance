@@ -99,11 +99,11 @@
   <!-- ============ 02 · BROWSE (list) ============ -->
   <section class="screen" data-screen="browse">
     <div class="px-[33px] pt-[48px] flex items-center gap-2 js-view-toggle">
-      <button class="js-button js-toggle-grid w-[46px] h-[33px] rounded-full bg-black/[.06] grid place-items-center" data-goto="grid" data-replace="true" aria-label="Grid view">
-        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
-      </button>
       <button class="js-button js-toggle-list w-[46px] h-[33px] rounded-full bg-black/[.18] grid place-items-center" data-goto="browse" data-replace="true" aria-label="List view">
         <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>
+      </button>
+      <button class="js-button js-toggle-grid w-[46px] h-[33px] rounded-full bg-black/[.06] grid place-items-center" data-goto="grid" data-replace="true" aria-label="Grid view">
+        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
       </button>
     </div>
     <div class="js-list mt-[29px] px-[33px] space-y-[21px]" id="browseList"></div>
@@ -112,11 +112,11 @@
   <!-- ============ 03 · BROWSE (grid) ============ -->
   <section class="screen" data-screen="grid">
     <div class="px-[33px] pt-[48px] flex items-center gap-2 js-view-toggle">
-      <button class="js-button js-toggle-grid w-[46px] h-[33px] rounded-full bg-black/[.18] grid place-items-center" data-goto="grid" data-replace="true" aria-label="Grid view">
-        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
-      </button>
       <button class="js-button js-toggle-list w-[46px] h-[33px] rounded-full bg-black/[.06] grid place-items-center" data-goto="browse" data-replace="true" aria-label="List view">
         <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>
+      </button>
+      <button class="js-button js-toggle-grid w-[46px] h-[33px] rounded-full bg-black/[.18] grid place-items-center" data-goto="grid" data-replace="true" aria-label="Grid view">
+        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
       </button>
     </div>
     <div class="mt-[29px] px-[33px] overflow-x-auto no-scrollbar">
@@ -210,7 +210,7 @@
 
   <!-- ============ 11 · OBJECT DETAIL ============ -->
   <section class="screen" data-screen="detail">
-    <header class="h-[122px] bg-deepcream border-b border-brown/[.18] pl-[72px] pr-[33px] pt-[48px]">
+    <header class="min-h-[122px] pb-3 bg-deepcream border-b border-brown/[.18] pl-[72px] pr-[33px] pt-[48px]">
       <p class="js-detail-en font-serif font-semibold text-[15px] leading-5"></p>
       <p class="js-detail-zh font-cjk text-[12px] text-brown/80 mt-1"></p>
       <p class="js-detail-meta font-sans text-[9px] tracking-[.09em] text-brown/55 mt-1"></p>
@@ -433,8 +433,8 @@ const pick = (en, zh) => lang==='zh' ? (zh||en) : en;
 const ARTIFACTS = [
   {
     en:'Silk Banner with a Bodhisattva', zh:'唐 · 菩萨绢幡（敦煌莫高窟第 17 窟藏经洞）', meta:'Tang dynasty · c. 9th century', img:'assets/card-banner.jpg', model:true,
-    era:'Tang dynasty · c. 9th century', material:'Silk, ink and colour; attached silk streamers and a wooden finial', dims:'H 172.5 cm × W 26.6 cm', reg:'1919,0101,0.120 (old Ch.0025)', display:'Asian collections; shown in Dunhuang-themed exhibitions',
-    intro:'A standing bodhisattva on a lotus, painted on both faces of very thin silk, so the banner could be read in procession or hung from a stupa. Its three-part canopy, two streamers and finial/pressure board survive complete. It came from Cave 17, the Library Cave at Mogao, sealed around the 11th century and reopened by Wang Yuanlu in 1900.',
+    era:'Tang dynasty · c. 9th century', material:'Silk, ink and colour; attached silk streamers and a wooden finial', dims:'H 172.5 cm × W 26.6 cm × D 0.7 cm', reg:'1919,0101,0.120 (old Ch.0025)', display:'Not on display; lent to Dunhuang exhibitions (Getty 2016; Gallery 33, 2017–18)',
+    intro:'A standing bodhisattva on a lotus, holding a glass beaker with a lotus blossom — unusually shown from behind, the face in profile. Ink and colour on very fine silk, with a canopy of scrolling leaves below the figure. The triangular headpiece, both streamers and the weighting board survive almost complete. It came from Cave 17, the Library Cave at Mogao, sealed around the 11th century and reopened by Wang Yuanlu in 1900.',
     source:'Source basis · British Museum collection record 1919,0101,0.120; International Dunhuang Programme (IDP) manuscript and image record.',
     stages:[
       {tag:'Findspot', status:'Recorded', title:'Made at Dunhuang · Cave 17', body:'Production placed in a Dunhuang or Hexi workshop and weaving system, a shared scholarly inference; the discovery location is clear: Mogao Cave 17 (Library Cave), Dunhuang. The cave’s sealing, reopening and catalogue system are supported by expedition records.'},
@@ -443,38 +443,38 @@ const ARTIFACTS = [
       {tag:'Accession', status:'Recorded', title:'Registered at the British Museum, 1919', body:'Registered in January 1919 under the 1919,0101 series, old number Ch.0025 (Chien-fo-tung survey number). It has since been a core Stein-group object for research, publication and international exhibition.'}
     ],
     doubts:['The price and voluntary nature of the handover rest largely on Stein’s own account and remain open to discussion.','1907–1919 allocation and transit batches still need to be reconciled entry by entry with the IDP catalogue.','The banner’s original hanging position in the cave — offerings inside or outside the sanctuary — has no direct record.','The 9th-century date follows the online record; dating by pictorial style remains discussible.'],
-    structure:[['Triangular canopy','Pieced silk stiffened so the banner hangs true.',''],['Painted panel','Mineral pigments on very fine silk; the image reads through from the reverse.'],['Side streamers and finial','Moss-green strips that frame the figure, with the pressure board completing the hanging structure.']],
+    structure:[['Triangular canopy','Pieced silk stiffened so the banner hangs true.'],['Painted panel','Mineral pigments on very fine silk; the image reads through from the reverse.'],['Side streamers and finial','Moss-green strips that frame the figure, with the pressure board completing the hanging structure.']],
     perspQ:['Where might evidence of the cave’s original devotion survive?','How should research questions be set when the donor’s voice is absent?','Who should help shape how the banner is interpreted and shared digitally?','What would a fair discussion of digital access versus physical return include?'],
     instLabel:'A painted silk banner of a bodhisattva standing on a lotus, from Mogao Cave 17 at Dunhuang. Acquired by Aurel Stein in 1907 and registered at the British Museum in 1919 (1919,0101,0.120).',
     collLabel:'The banner’s documented history runs from a sealed cave to a London gallery. Its handover terms and original hanging context remain unresolved. Whose evidence and participation should shape how that story is told?'
   },
   {
     en:'Kang Hou Gui', zh:'西周 · 康侯簋', meta:'Western Zhou · 11th c. BCE', img:'assets/card-kanghou.jpg', model:false,
-    era:'Early Western Zhou, c. 1050–1000 BCE', material:'Bronze', dims:'H c. 21.6 cm; diameter c. 42 cm', reg:'1977,0404.1 (Asia OA series)', display:'Gallery 33 · China and South Asia, permanent display',
-    intro:'A ritual food vessel (gui) for offering grain and millet to ancestors. The two ears carry beast-head and bird forms; the belly has clear beast-mask and spiral relief, four ring feet and animal knobs. An inscription on the base records the enfeoffment of Kang Hou by King Wu of Zhou and the campaign against the San Jian rebellion, corroborated by the Shiji and a key to early Western Zhou chronology.',
+    era:'Early Western Zhou, c. 1050–1000 BCE', material:'Bronze', dims:'H 21.6 cm × W 42 cm × D 26.8 cm', reg:'1977,0404.1 (Asia OA series)', display:'Gallery 33, display case 4b (permanent)',
+    intro:'A ritual food vessel (gui) for offering grain and millet to ancestors. The deep bowl has an S-shaped profile, its lower two-thirds covered in dense vertical ribbing; the large handles take the form of tusked animal heads with upright horns, swallowing birds whose beaks just emerge from their jaws. The inscription inside was cast by Mei Situ Yi: it records the Zhou attack on the Shang, the establishment of Kang Hou (Marquis of Kang) at Wei near modern Huixian, and the grant of territory that followed.',
     source:'Source basis · British Museum collection record 1977,0404.1; inscription and provenance summary on the Wikipedia entry for Kang Hou gui.',
     stages:[
       {tag:'Findspot', status:'Mixed', title:'Royal workshop · a hearsay findspot', body:'The casting place is inferred from the inscription and vessel form as an early Western Zhou royal workshop; the excavation location survives only as hearsay — “said to have been taken from Huixian, Henan”. Scholars place the original fief at Wei (modern Hui County), an inference from the inscription rather than an excavation record.'},
       {tag:'Transfer', status:'Unknown', title:'From vessel to 20th-century market', body:'The step from excavation or outflow to the art market — intermediaries, timing and any earlier domestic collection — has no public record. The earliest confirmed owner is the British diplomat Dugald Malcolm; after this the vessel entered the London art market.'},
       {tag:'Transit', status:'Unknown', title:'London market passage', body:'The dealers, transaction date and price through which the vessel entered a British collection are unrecorded. The market network for Chinese bronzes in early 20th-century Britain is the frame for this open gap.'},
-      {tag:'Accession', status:'Recorded', title:'Acquired, 1977', body:'In 1977 the Museum purchased the vessel with funds from the Brooke Sewell bequest, registered 1977,0404.1, and it has since been on permanent display in the Asia collection. The year, fund and registration are all in the official record.'}
+      {tag:'Accession', status:'Recorded', title:'Acquired, 1977', body:'In 1977 the Museum bought the vessel from Bluett & Sons with funds from the Brooke Sewell bequest, registered 1977,0404.1, and it has since been on permanent display in the Asia collection. Purchaser, fund and registration are all in the official record.'}
     ],
     doubts:['“Huixian, Henan” is hearsay only; there is no archive or excavation proof.','The chain from excavation or outflow to the 20th-century market is missing entirely (Unknown).','The London dealers and transaction details are unrecorded.','The reading of individual inscription glyphs and their correspondence to early Zhou history are still discussed in scholarship.'],
-    structure:[['Beast-head bird-form ears','Twin ears rising from beast and bird masks.'],['Belly relief','Spiral and four-lobed-eye ornament around the body.'],['Ring feet and base inscription','Four beast feet; the base inscription carries the dedicatory record, with modern gloss and open readings.']],
+    structure:[['Beast-head bird-form handles','Tusked animal heads with upright horns, each swallowing a bird.'],['Vertical ribbing','The dense ribbed register over the lower two-thirds of the bowl.'],['High ring foot and interior inscription','The tall foot ring; the cast text sits inside the bowl, not on the base.']],
     perspQ:['Where might an archive trail for the Huixian hearsay be checked?','How do you reconstruct context for an object that was not scientifically excavated?','Whose reading of the inscription should carry weight in interpretation?','What does digital sharing of rubbings and 3D scans make possible for research?'],
     instLabel:'Bronze ritual food vessel (gui), early Western Zhou, cast with an inscription recording the enfeoffment of Kang Hou and the campaign against the San Jian. Acquired in 1977 with the Brooke Sewell bequest (1977,0404.1).',
     collLabel:'The vessel speaks in its own inscription, yet its findspot is only hearsay. What can a non-excavated object tell us, and whose scholarship should fill the gap around its original context?'
   },
   {
     en:'The Admonitions Scroll', zh:'传顾恺之 · 女史箴图卷（唐摹本）', meta:'5th–7th c. · ink and colour on silk', img:'assets/card-admonitions.jpg', model:false,
-    era:'Traditionally Gu Kaizhi (345–406); Museum dates c. 400–700 (5–7th c.)', material:'Ink and colour on silk, handscroll; remounted on boards from 1914', dims:'Nine scenes 25.0 × 348.5 cm; side 25.0 × 329.0 cm; detached colophon 24.8 × 74.0 cm', reg:'1903,0408,0.1 (old Ch.Ptg.1)', display:'Gallery 91a, shown ~6 weeks a year for conservation; Gallery 33 digital screen year-round',
+    era:'Traditionally Gu Kaizhi (345–406); Museum dates c. 400–700 (5–7th c.)', material:'Ink and colour on silk, handscroll; remounted on boards 1914–15', dims:'Painting H 24.4 cm × L 343.75 cm; tapestry frontispiece 26 cm high; Zou Yigui landscape now mounted separately', reg:'1903,0408,0.1 (old Ch.Ptg.1)', display:'Not on display; shown only in short conservation-limited rotations (last in Gallery 91a)',
     intro:'The scroll illustrates Zhang Hua’s Admonitions to the Instructress to the Court Ladies, nine scenes surviving from the original twelve — court beauty, childbearing, family ethics and hunting. The line drawing is prized as an early “spring silkworm” thread manner; text and painting alternate in the Han tradition of picturing instruction. Its surface carries nearly a miniature history of Chinese collecting: Song record, Jin and Ming seals, Qianlong “Four Beauties” mounting, some fifty collector seals.',
     source:'Source basis · British Museum collection record 1903,0408,0.1; exhibition page on the Admonitions; Wikipedia entry for the scroll.',
     stages:[
       {tag:'Findspot', status:'Mixed', title:'Made and copied · three dating views', body:'The “source” is the place of making and copying. The painting has traditionally been ascribed to Gu Kaizhi and carries no artist signature; the Museum dates it to c. 400–700. Scholars divide between a late Southern Dynasties copy and a Sui–Tang copy (Wen Fong vs Yang Xin); the copying place and original appearance remain open.'},
       {tag:'Transfer', status:'Recorded', title:'Song to Qing imperial collection', body:'The recorded chain runs from the Northern Song: Mi Fu noted it in 1103; the Xuanhe Huapu of 1120 lists nine Gu Kaizhi works; Jin dynasty seals and Ming collector seals follow. Qianlong counted it among the “Four Beauties”, added title calligraphy and painting, thirty-seven seals, and a 1746 remount. Post-1799 survival in the Qing collection and an 1870 Cixi order to move the scroll are marked as hypotheses.'},
       {tag:'Transit', status:'Unknown', title:'The missing 1900 transfer', body:'During the 1900 Allied occupation of Beijing, Captain Clarence A. K. Johnson of the 1st Bengal Lancers is associated with the scroll. Sources say he “somehow managed to acquire” it; the family story of escorting a high-ranking lady and her family to safety is unverified. The timing, transferor, terms and authority of the handover are all undocumented — the key gap in the chain.'},
-      {tag:'Accession', status:'Recorded', title:'Purchased from Johnson, 1903', body:'In 1903 the British Museum bought the scroll from Captain Johnson; registration 1903,0408,0.1. Between 1914 and 1915 the sectioned painting was mounted on boards; it has since been digitised to high resolution and shown for limited periods, with year-round digital display in Gallery 33.'}
+      {tag:'Accession', status:'Recorded', title:'Purchased from Johnson, 1903', body:'In 1903 Johnson brought the scroll to the Museum for an opinion and sold it; registration 1903,0408,0.1. Between 1914 and 1915 the painting was sectioned and mounted on boards. It has since been digitised to high resolution and is shown only in short, conservation-limited rotations.'}
     ],
     doubts:['The 1900 transfer — who handed it over, on what terms, and with whose authority — has no archive record (Unknown).','The Johnson family “escort gift” story is unverified and survives only as oral history.','The “1870 move” and “post-1799 survival in the palace” are hypotheses without direct documents.','Copy-date debates persist among Southern Dynasties, Sui and Tang schools; pre-1127 transfer rests largely on inference.'],
     structure:[['Nine scene passages','Court beauty, children, family ethics and hunting, read against the text of the Admonitions.'],['Collector seals and colophons','Jin seals, Xiang Yuanbian seals, Qianlong title calligraphy and painting layered onto the scroll.'],['Silk wrapping and 1914 remount','The silk cord wrapping and the later board mounting that hold the painting flat.']],
@@ -484,31 +484,31 @@ const ARTIFACTS = [
   },
   {
     en:'One of the David Vases', zh:'元 · 青花云龙纹象耳大瓶一对（大维德花瓶）', meta:'Yuan dynasty · dated 1351', img:'assets/card-david.jpg', model:false,
-    era:'Dated inscription 1351 · Jingdezhen kiln', material:'Porcelain, underglaze blue, transparent glaze', dims:'H 63.5 cm; diameter 20.7 cm', reg:'PDF,B.613 / PDF,B.614 (one of a pair)', display:'Gallery 95 · Sir Percival David Collection, permanent display',
-    intro:'Among the best-known Yuan blue-and-white porcelain: dated inscriptions anchor the mature blue-and-white style to 1351, overturning the older view that blue-and-white was made for export. The neck carries elephant ears; layered bands of chrysanthemum, plantain, phoenix and peony, cloud-and-dragon and peony scrolls wrap the body in deep cobalt. The inscription records the benefactor Zhang Wenjin of Yushan, Xinzhou, donating a pair for a temple altar; the matching incense burner is lost.',
+    era:'Dated inscription 1351 · Jingdezhen kiln', material:'Porcelain, underglaze blue, transparent glaze', dims:'H 63.6 cm; diameter 22 cm', reg:'PDF,B.613 / PDF,B.614 (one of a pair)', display:'Room 95 · Sir Percival David Collection, display case 1',
+    intro:'Among the best-known Yuan blue-and-white porcelain: dated inscriptions anchor the mature blue-and-white style to 1351, overturning the older view that such wares were made only for export. The neck carries elephant-head handles; layered bands of chrysanthemum, plantain, phoenix and peony, cloud-and-dragon and peony scrolls wrap the body in deep cobalt. The inscription records the benefactor Zhang Wenjin of Yushan, Xinzhou, offering a set of one incense burner and a pair of vases to a Daoist temple at Xingyuan; the matching incense burner is lost.',
     source:'Source basis · British Museum collection records PDF,B.613 and PDF,B.614; Wikipedia entries for the David Vases and the Percival David Foundation.',
     stages:[
       {tag:'Findspot', status:'Recorded', title:'Commissioned and donated, 1351', body:'The 1351 inscription is the direct evidence: the vases were commissioned and donated by the benefactor Zhang Wenjin. The kiln is said to be Jingdezhen; the temple location — Yushan, or the “Xingyuan” temple — carries two scholarly readings that remain discussible.'},
       {tag:'Transfer', status:'Unknown', title:'Six hundred years off the altar', body:'When and how the vases left the temple is undocumented — the longest gap in the chain. Before the 20th century the pair were split: one entered Mountstuart Elphinstone’s collection in the 1920s, the other Charles E. Russell’s. Russell said he bought it from the Chinese collector Wu Rangxi, who claimed it came from a monk at a Beijing eastern temple; Wikipedia marks this account unverifiable.'},
-      {tag:'Transit', status:'Recorded', title:'Market reassembly, 1935', body:'In 1935 Russell’s vase went to auction; Sir Percival David bought it and matched it with the Elphinstone example. The auction record closes this step: the two were reassembled through the market and collector network.'},
-      {tag:'Accession', status:'Recorded', title:'David Foundation and the Museum, 1950–2025', body:'The Percival David Foundation of Chinese Art was founded in 1950 on the lifelong collection and held the vases on long display. The Foundation collection entered the British Museum on 23 April 2009; on 2 April 2025 the pieces were formally transferred to the Museum. The online records catalogue the two vases separately.'}
+      {tag:'Transit', status:'Recorded', title:'Market reassembly, 1935', body:'In 1935 Russell’s vase went to auction through Sotheby’s; Sir Percival David bought it for £360 and matched it with the Elphinstone example. The sale record closes this step: the two were reassembled through the market.'},
+      {tag:'Accession', status:'Recorded', title:'David Foundation and the Museum, 1950–2024', body:'The Percival David Foundation of Chinese Art was founded in 1950 and held the vases on long-term loan to the Museum from 2009. In 2024 the Foundation’s trustees gifted the collection to the Museum. The online records catalogue the two vases separately.'}
     ],
     doubts:['The six-hundred-year gap from 1351 to the 1920s is entirely unrecorded (Unknown).','The “Beijing eastern temple monk” provenance claim rests on an unverifiable retelling.','The “Xingyuan temple” location carries two competing scholarly readings.','The original incense burner is lost; the altar pairing is reconstructed from the inscription and comparable objects.'],
     structure:[['Scroll bands','Chrysanthemum, plantain, phoenix/peony, cloud-and-dragon and peony bands, each legible at close range.'],['Neck inscription','A reading layer: original text, gloss, and the awkward/pitiful characters showing a lay donor’s hand.'],['Elephant ears','The pair of neck handles, copied after ancient bronze ritual forms.']],
     perspQ:['What archive might survive for the six-hundred-year gap?','What does “market reassembly” mean for ownership and interpretation?','How should the folk-belief inscription be read in a famous ceramic name?','What can a foundation’s transfer model teach about digital co-ownership?'],
-    instLabel:'Pair of blue-and-white altar vases with dated 1351 inscriptions from Jingdezhen, one of the Percival David Collection. Held by the David Foundation from 1950, the collection entered the British Museum in 2009; the vases were formally transferred in 2025 (PDF,B.613 / B.614).',
+    instLabel:'Pair of blue-and-white altar vases with dated 1351 inscriptions from Jingdezhen, one of the Percival David Collection. Held by the David Foundation from 1950 and on loan to the Museum from 2009; gifted to the Museum by the Foundation’s trustees in 2024 (PDF,B.613 / B.614).',
     collLabel:'These vases travelled by market and foundation rather than war or plunder — a different kind of provenance gap. How should decisions about their ownership, reading and digital sharing be made?'
   },
   {
     en:'Seated Luohan Figure', zh:'辽三彩罗汉像 · 河北易县罗汉', meta:'Liao dynasty · 10th–12th century', img:'assets/card-luohan.jpg', model:false,
-    era:'Liao 907–1125; some scholars place it 12th century or later (Gillman c.1210; Hsu 1519)', material:'Earthenware, sancai glaze; segmented moulding with an iron armature', dims:'Life-size seated figure (per online record)', reg:'1913,1221.1', display:'Asian collections; companion figures dispersed to institutions worldwide',
-    intro:'One of the Yixian sancai luohan group, usually counted at sixteen or eighteen figures, set in rows along a cave-temple hall on mountain-shaped openwork bases. Scholarship calls it one of the most important ceramic sculpture groups in the world. The figure is built in segmented moulds around an internal iron armature, twice fired with multi-lead glazes; the long ears and green robe follow an early Buddhist image程式, while face, hand and robe approach a real monk’s portrait.',
+    era:'Liao 907–1125; some scholars place it 12th century or later (Gillman c.1210; Hsu 1519)', material:'Lead-glazed earthenware (sancai ware), built up in sections and joined with slip', dims:'H 103 cm (life-size)', reg:'1913,1221.1', display:'Gallery 33, open display; companion figures dispersed worldwide',
+    intro:'One of the Yixian sancai luohan group, usually counted at sixteen or eighteen figures, set in rows along a cave-temple hall on openwork bases with pierced fronts. Scholarship calls it one of the most important ceramic sculpture groups in the world. The figure is built up in sections, glazed in green, brown and cream, and fired with lead glazes; the long ears and green robe follow an early Buddhist image type, while face, hands and robe approach a real monk’s portrait.',
     source:'Source basis · British Museum collection record 1913,1221.1; Wikipedia entry for the Yixian glazed pottery luohans.',
     stages:[
       {tag:'Findspot', status:'Mixed', title:'Cave group near Yixian, Hebei', body:'The findspot is said to be the cave group at Yixian (Yizhou), south-west of Beijing, discovered in the early 20th century. The group was made for a luohan hall in row display; the 1912 so-called discovery location was not the original hall, and the exact cave and original position remain Unknown.'},
       {tag:'Transfer', status:'Mixed', title:'Removed to Europe, 1912–13', body:'In 1912 the Chinese-descent sinologist Friedrich Perzynski acquired several luohan for Europe; two were in Paris by 1913. His account of visiting “ruins” is treated with caution by scholars; damage during removal (some heads only) records the perilous export. Perzynski’s intermediary is documented, but destination, order and price are Unknown.'},
       {tag:'Transit', status:'Recorded', title:'Through S. M. Franck & Co., London', body:'The Museum’s figure was purchased through the London dealer S. M. Franck & Co., as stated in the official record. Parallel Paris, Berlin and New York routes are recorded in other institution entries.'},
-      {tag:'Accession', status:'Recorded', title:'Registered December 1913', body:'Registered in December 1913, 1913,1221.1; purchase funds came from the National Art Collections Fund (Art Fund) and a Government Grant-in-aid. In May 1914 director R. L. Hobson introduced it as “A New Chinese Masterpiece” in the Burlington Magazine.'}
+      {tag:'Accession', status:'Recorded', title:'Registered December 1913', body:'Registered in December 1913, 1913,1221.1; purchase funds came from the National Art Collections Fund (Art Fund) and a Government Grant-in-aid. The Burlington Magazine illustrated the new acquisition in May 1914.'}
     ],
     doubts:['The exact cave and original location are unknown; the record itself notes original position unknown.','The removal’s lead, order and price are unrecorded; the reliability of Perzynski’s own account is disputed.','Dating schools coexist: Liao, early 12th-century (Gillman) or 1519 (Hsu).','The surviving count and damage record across all luohans still await a reconciled catalogue; the kiln site is a chemical inference.'],
     structure:[['Face and hands','The portrait-like detail of features, hands and fingertips.'],['Robe pattern and glaze zones','Sancai segmentation in copper green, iron brown and cream.'],['Openwork mountain base and armature','The rocky “mountain” seat and the hidden iron support structure.']],
@@ -517,14 +517,14 @@ const ARTIFACTS = [
     collLabel:'The luohan were removed as a dispersed group across a dozen institutions. A digital reunion can show what stood together honestly — what questions should that reconstruction raise about return and shared custody?'
   },
   {
-    en:'Sancai Bactrian Camel', zh:'唐三彩载丝骆驼俑 · 河南洛阳刘廷荀墓出土', meta:'Tang dynasty · early 8th century', img:'assets/card-camel.jpg', model:false,
-    era:'Tang, early 8th century; tomb of Liu Tingxun dated 728', material:'Earthenware sancai (copper green, iron brown, cream glaze)', dims:'H c. 86.3 cm (per record citation)', reg:'1936,1012.228', display:'Gallery 33, core of the Tang tomb figure group on permanent display',
-    intro:'A double-humped camel standing alert, its saddle loaded with rolls of silk and folded textiles and packs on its sides. Sancai oxides fire copper green and iron brown against a cream glaze at around 750–800°C; the large body was moulded in sections and slurry-joined. It belongs to a set of thirteen tomb figures — five pairs plus three — said to come from the tomb of Liu Tingxun, a Tang general and privy councillor who died in 728.',
+    en:'Sancai Bactrian Camel', zh:'唐三彩载丝骆驼俑 · 传河南洛阳刘廷荀墓', meta:'Tang dynasty · early 8th century', img:'assets/card-camel.jpg', model:false,
+    era:'Tang, early 8th century; tomb of Liu Tingxun dated 728', material:'Earthenware sancai (copper green, iron brown, cream glaze)', dims:'H 82.4 cm × W 68.3 cm × D 28.8 cm', reg:'1936,1012.228', display:'Gallery 33, display case 31',
+    intro:'A double-humped camel standing alert, its saddle loaded with rolls of silk and folded textiles and a saddlebag carrying a monster mask on both sides. A ewer and a flask of Central or West Asian shape hang from the saddle, with a bird and a cut of rib meat; the oxides fire copper green and iron brown against a cream glaze. The large body was moulded in sections and slurry-joined. It belongs to a set of thirteen tomb figures — five pairs plus three — said to come from the tomb of Liu Tingxun, a Tang general who died in 728.',
     source:'Source basis · British Museum collection record 1936,1012.228; Wikipedia entry for the Tang dynasty tomb figures of Liu Tingxun.',
     stages:[
       {tag:'Findspot', status:'Mixed', title:'Luoyang kilns · a hearsay tomb', body:'Production is placed in the Luoyang sancai kiln zone (said, a hypothesis); the online record notes Luoyang as findspot and “said to be from the tomb of General Liu Tingxun”. The “said to be” marks tomb attribution as hearsay; the link rests on an unclear rubbing. Luoyang city is Recorded, the Liu tomb attribution a hypothesis.'},
       {tag:'Transfer', status:'Unknown', title:'Tomb to market, early 20th century', body:'The figure appears as an “early 20th-century recovered” outflow. The step from tomb excavation or robbery to the antique market — timing, intermediary and route — has no archive record, a general gap for Tang mingqi and the starting point for reconstructing the tomb’s original context.'},
-      {tag:'Transit', status:'Recorded', title:'Eumorfopoulos collection', body:'The figure entered the collection of George Eumorfopoulos (1863–1939) before reaching an institution. The Times of 28 January 1938 reported he ceded the large collection to the British Museum and the Victoria and Albert Museum jointly, below market terms.'},
+      {tag:'Transit', status:'Recorded', title:'Eumorfopoulos collection', body:'The figure entered the collection of George Eumorfopoulos (1863–1939) before reaching an institution. In January 1935 the joint purchase by the British Museum and the Victoria and Albert Museum was announced, assisted by the National Art-Collections Fund and at well below market value.'},
       {tag:'Accession', status:'Recorded', title:'Registered October 1936', body:'Purchased 1935–36 from Eumorfopoulos and registered in October 1936 as 1936,1012.228; the thirteen figures were registered with close numbers. The set has remained on permanent display in the China galleries and is listed as BBC A History of the World in 100 Objects no. 55.'}
     ],
     doubts:['Tomb attribution relies on a missing rubbing; the record notes the rubbing’s whereabouts are unknown.','The tomb-to-market transfer chain has no archive record (Unknown).','The “thirteen figures from one tomb” completeness rests on Hobson’s 1921 retelling, not independent excavation.','Liu Tingxun’s biographical details derive from the rubbing text, which cannot be independently verified.'],
@@ -532,14 +532,61 @@ const ARTIFACTS = [
     perspQ:['Where might the tomb rubbing and early trade archives be traced?','How should the silk-road narrative be interpreted from a contemporary source perspective?','What is the boundary between source-culture reconstruction and funerary display?','How should the tomb master’s own voice be heard beside the camel’s image?'],
     instLabel:'Sancai-glazed pottery Bactrian camel carrying silk, from a Tang tomb figure group associated with Liu Tingxun (d. 728). Purchased 1935–36 from George Eumorfopoulos; registered 1936,1012.228.',
     collLabel:'The camel carries the visible evidence of the Silk Road, but its tomb and owner rest on a missing rubbing. What should future visitors learn about that uncertainty before they read the figure as a straightforward tomb record?'
+  },
+  {
+    en:'Imperial Jade Seal of the Garden of Pure Ripples', zh:'清乾隆 · 青玉龙钮“万寿山清漪园”玺', meta:'Qing dynasty, Qianlong · dated 1764', img:'assets/card-seal.jpg', model:false,
+    era:'Qing dynasty, Qianlong reign · inscription dated spring 1764 (乾隆甲申)', material:'Pale green jade, carved; silk tassel', dims:'H 10 cm × W 12.8 cm × D 12.8 cm', reg:'As.3572 (old Christy 3572; also OA+.958)', display:'Gallery 33, display case 26',
+    intro:'A square imperial seal under a crouching dragon, carved in pale green jade and hung with a silk tassel. The four sides carry Qianlong’s own “Record of the Garden of Pure Ripples at Longevity Hill”, dated spring 1764; the seal face reads 萬壽山清漪園 — Longevity Hill, Garden of Pure Ripples, begun in 1750 and renamed Yihe Yuan, the Summer Palace, in 1888. The Museum’s findspot field reads “Summer Palace (Beijing)”. The text is unusually self-critical: the emperor concedes that building the garden contradicted his earlier promise not to spend the people’s wealth on another park.',
+    source:'Source basis · British Museum collection record As.3572 (four-sided inscription, dimensions, Christy slip); Zhang, Christou & Mullagh, EVA London 2026, on how this record frames the object.',
+    stages:[
+      {tag:'Findspot', status:'Recorded', title:'Imperial jade workshop · 1764', body:'The four-sided inscription is dated to spring 1764 and names the garden; the Museum records production in China in that year. The seal belonged to the Qing palace collections and the findspot field is given as Summer Palace (Beijing). The inscription identifies that palace precisely as the Garden of Pure Ripples at Longevity Hill — burned in 1860, rebuilt from 1888 as the Yihe Yuan.'},
+      {tag:'Transfer', status:'Mixed', title:'Out of the garden, October 1860', body:'The looting and burning of the Qing summer palaces by Anglo-French forces in October 1860 is fully documented as an event. The seal’s own departure — when, by whom, in what circumstances — has no public record. That silence is the gap this entry is built around.'},
+      {tag:'Transit', status:'Unknown', title:'From Beijing to a London collection', body:'No dealer, route, date or price is recorded between the garden and the Christy collection. Research on summer-palace material (Tythacott; Pearce 2018) notes that the acquisition histories of these objects have long stayed in specialist literature rather than entering public catalogue records.'},
+      {tag:'Accession', status:'Recorded', title:'Christy bequest, registered 1865–66', body:'The Museum records the seal as bequeathed by Henry Christy, under the old number Christy 3572, with a slip reading “Imperial seal … from the Summer Palace at Pekin with a poem of the emperor Keew-lung”. The bequest and its register entry are documented; how Christy obtained the seal is not.'}
+    ],
+    doubts:['The seal’s own exit from the garden in 1860 is undocumented, although the looting itself is not in doubt.','How Henry Christy acquired it is unrecorded; the bequest fixes only the moment it entered the Museum.','The findspot field “Summer Palace (Beijing)” has to be read against the inscription, which names the Garden of Pure Ripples — the same garden under its pre-1888 name, not the Yuanming Yuan.','The seal-face reading follows the Museum’s transliteration (Wanshoushan Qingyiyuan); a full scholarly edition of the four-sided text is still to be published.'],
+    structure:[['Dragon finial','The crouching dragon carved in the round, its body coiled over the block.'],['Square block and jade tone','The pale green block whose colour and translucency carry the imperial jade signature.'],['Silk tassel','The orange cord knotted at the finial.'],['Seal face and dated inscription','The 1764 text on four sides and the base seal — the object’s own account of itself.']],
+    perspQ:['Where would an 1860 archive trail for this seal be looked for?','Should the record lead with the object’s beauty or with how it left the garden?','Who reads a Qianlong inscription, and who publishes that reading?','What would a shared edition of the seal-face text look like?'],
+    instLabel:'Square imperial jade seal with a dragon finial, inscribed on four sides with Qianlong’s record of the Garden of Pure Ripples, dated 1764; the seal face reads 萬壽山清漪園. Bequeathed by Henry Christy, As.3572.',
+    collLabel:'The seal carries the emperor’s own account of the garden it came from — and no account at all of how it left. Which of those two texts should a label put first?'
+  },
+  {
+    en:'Inscribed Oracle Bone', zh:'商 · 刻辞甲骨', meta:'Shang dynasty · c. 1200–1050 BCE', img:'assets/card-oracle.jpg', model:false,
+    era:'Late Shang, c. 1200–1050 BCE', material:'Bone (ox scapula)', dims:'L 21.6 cm × W 10 cm × D 2.6 cm', reg:'1911,1111.2', display:'Not on display; Asia collections',
+    intro:'A trimmed ox scapula prepared for divination: hollows drilled and chiselled on the reverse, heated until the front cracked, the crack read as an answer, and the question — sometimes the outcome — cut into the surface. The Museum’s record is brief (“oracle bone, made of bone”), dating it c. 1200–1050 BCE. These are the earliest known systematic records of Chinese writing, yet they entered modern knowledge only in 1899; before that, inscribed bones dug up around Anyang were sold as “dragon bones” and ground into medicine.',
+    source:'Source basis · British Museum collection record 1911,1111.2; Wikipedia entry on oracle bones (1899 identification, market history, dispersal figures).',
+    stages:[
+      {tag:'Findspot', status:'Mixed', title:'Anyang by inference; “China” in the record', body:'Scholarship places the burial of these archives at Yinxu, near Xiaotun in Anyang, the last Shang capital; Luo Zhenyu worked out the findspot in 1908 from objects already on the market. This bone’s own record says only “Found/Acquired: China”, with no site and no layer.'},
+      {tag:'Transfer', status:'Recorded', title:'The market after 1899', body:'Once Wang Yirong recognised the inscriptions in 1899, prices rose fast. Dealers concealed the true source, at one point claiming the bones came from Tangyin in Henan to protect their supply, while decades of unsystematic digging fed the trade. The concealment is itself documented: this gap was made, not merely lost.'},
+      {tag:'Transit', status:'Mixed', title:'Out through dealers and missionaries', body:'From the 1900s bones left in quantity through dealer and missionary networks: Frank H. Chalfant handled some 803 pieces between 1903 and 1908, James Mellon Menzies assembled more than 35,000. The general outflow is documented; this piece’s own route is not.'},
+      {tag:'Accession', status:'Recorded', title:'Donated by Julius Spier, 1911', body:'Registered in the 1911,1111 series and recorded as donated by Julius Spier. The year and the donor are in the register; the price, the seller behind the donation, and the route from Anyang are not. The Museum also holds a separate Franks-numbered series of oracle bones, entered by a different mechanism.'}
+    ],
+    doubts:['The findspot in the record is “China”; Anyang is inferred from the wider corpus, not from this bone.','Nothing records how this piece passed from a dealer to Julius Spier before 1911.','The Franks-numbered bones came in by another route and still need separate checking.','The inscription is read and rejoined by specialists; readings differ, and fragments of the same bone may sit in other collections.','The number of bones ground up as medicine before 1899 cannot be counted at all.'],
+    structure:[['Divination hollows','The drilled and chiselled pits on the reverse that controlled where the crack would run.'],['Crack and reading','The heat crack on the face, read as the answer, with the question cut beside it.'],['Inscription field','Columns of incised characters, some cut after the event as a record.'],['“Dragon bone” layer','The medicine-shop history: the same surface that was once ground to powder.']],
+    perspQ:['How does a deliberately concealed findspot change what a catalogue can claim?','Who should publish a reading of a text still being rejoined across collections?','Should the loss of bones to medicine be shown as part of the object, or beside it?','What would shared inscription databases do to the idea of a single owning museum?'],
+    instLabel:'Inscribed oracle bone (ox scapula), late Shang, c. 1200–1050 BCE. Donated by Julius Spier and registered in 1911 (1911,1111.2); the record gives the findspot only as China.',
+    collLabel:'This bone was dug up to be sold, sold under a false place-name, and recognised as writing only in 1899. Which part of that belongs on the label: the script, or the concealment?'
+  },
+  {
+    en:'Album of 82 Drawings of China', zh:'清乾隆 · 马戛尔尼使团见闻画稿（亚历山大绘，82 幅）', meta:'1793–1796 · watercolour, ink and graphite', img:'assets/card-macartney.jpg', model:false,
+    era:'Sketched 1793–1794 on the embassy; worked up 1795–1796 in London', material:'Watercolour, ink and graphite on paper', dims:'Album cover H 44.3 cm; sheets c. 21 × 29.6 cm', reg:'1865,0520.193–.245 (82 sheets); related watercolour 1872,0210.4', display:'Prints and Drawings; not on display',
+    intro:'William Alexander (1767–1816) went to China as draughtsman to the Macartney embassy, the first British mission to the Qing court, and drew constantly through 1793–1794 — at Jehol, in Beijing, along the Grand Canal to Guangzhou. Back in London he reworked the sketches into watercolours for publication. This album of 82 drawings is what that project left behind: canal inclines and capstans, boats, dress, temples, trades, funerals. The images shaped how Britain pictured China for a century; in 1808 Alexander became the Museum’s first Keeper of Prints and Drawings.',
+    source:'Source basis · British Museum collection records 1865,0520.194 and 1872,0210.4; Yushu (2019) on Alexander’s image of Qing China; Brighton Museums research article on Alexander.',
+    stages:[
+      {tag:'Findspot', status:'Recorded', title:'Drawn along the embassy route, 1793–94', body:'Alexander travelled with the embassy from Macao to Beijing and on to Jehol for the September 1793 audience, then south by the canal. The album’s sheets carry his own captions; the itinerary is documented in Staunton’s official account of 1797.'},
+      {tag:'Transfer', status:'Mixed', title:'Kept, reworked and published by the artist', body:'Alexander retained the drawings, reworked them as watercolours and supplied images for print publication. The line from his hand to the 1865 album is documented at both ends; the years between 1796 and 1865, and any intermediate owner, are not.'},
+      {tag:'Transit', status:'Recorded', title:'Purchased from Rev. Charles Burney, 1865', body:'The Museum bought the album in 1865 from the Rev. Charles Burney; the register also names Charles Parr Burney as a previous owner. The related audience watercolour came later, in 1872, bought from William Benoni White. Buyer and seller are named; the prices are not in the public record.'},
+      {tag:'Accession', status:'Recorded', title:'Registered 1865 and 1872', body:'The album is registered as 1865,0520.193–.245, its 82 sheets numbered in sequence; the audience scene is 1872,0210.4. Both series match the collection records.'}
+    ],
+    doubts:['The 1865 price and the terms of the Burney sale are not published.','How the album passed from Alexander to the Burney family is not documented in the public record.','Some sheets are studio watercolours reworked in London rather than on-the-spot sketches; the proportion is still being checked.','Every caption is Alexander’s own, naming places and people from the embassy’s point of view.'],
+    structure:[['Audience scene','The emperor carried in his chair towards the tent at Jehol, the British party at the right.'],['Canal and boat plates','Inclined planes, capstans and cargo boats on the Grand Canal.'],['Dress, trades and temples','Figures, occupations and buildings recorded as types.'],['Caption layer','Alexander’s English titles, set against a source-culture reading of the same image.']],
+    perspQ:['Who should be able to rename and annotate these images today?','Is an image archive a form of collecting, and does it need its own provenance?','What would a Chinese caption beside Alexander’s change about the picture?','How should a museum show an archive made by the observer rather than the observed?'],
+    instLabel:'Album of 82 drawings of China by William Alexander, watercolour, ink and graphite, made 1793–1796 during and after the Macartney embassy. Purchased from the Rev. Charles Burney in 1865 (1865,0520.193–.245).',
+    collLabel:'Nothing here was taken by force: these are drawings, made by a visitor who was allowed to look. Does that make the album innocent — or does it only move the question to who holds the pencil?'
   }
 ];
-const GRID_TILES = [
-  {img:'assets/card-banner.jpg', index:0}, {img:null}, {img:'assets/card-david.jpg', index:3},
-  {img:null}, {img:null}, {img:'assets/card-kanghou.jpg', index:1}, {img:null},
-  {img:'assets/card-admonitions.jpg', index:2}, {img:null}, {img:null}, {img:null},
-  {img:'assets/card-luohan.jpg', index:4}, {img:null}, {img:null}, {img:'assets/card-camel.jpg', index:5}
-];
+/* grid columns: each column lists ARTIFACTS indexes, odd columns drop for the staggered look */
+const GRID_COLUMNS = [[0,1,4],[3,7],[2,6],[5,8]];
 const PERSPECTIVES = [
   ['Care and access','Keep the current arrangement for now, with a public commitment to research and clear disclosure of the gap.'],
   ['Provenance research','Publish a research plan and invite researchers to help trace the transfer before making a long-term decision.'],
@@ -602,6 +649,30 @@ const COMMENTS = [
     {name:"Sofía Morales", nameZh:'索菲娅·莫拉莱斯', country:"Spain", countryZh:'西班牙',
       en:"The camel is associated with General Liu Tingxun's tomb, but the link rests on a rubbing whose whereabouts are now unknown. Without that rubbing, the 'set of thirteen figures from one tomb' is a story told by a 1921 account. The silk on the saddle is easy to read; the tomb is not.",
       zh:'这匹骆驼被说成出自刘廷荀墓，可依据是如今下落不明的一张拓片。没有那张拓片，“同一座墓出土十三件俑”就只是 1921 年一段转述里的说法。驼背上的丝绢一目了然，它的墓却不是。'}
+  ],
+  [ // Imperial Jade Seal
+    {name:"Iris Chen", nameZh:'陈以理', country:"Singapore", countryZh:'新加坡',
+      en:"The tassel is the first thing you see, then the dragon's paws gripping the block. The surprise is the text: four sides of an emperor arguing with himself about whether building the garden broke his own promise. It reads less like a monument than an apology.",
+      zh:'先看到的是丝穗，然后是龙爪扣住印台的样子。真正意外的是那四面铭文：皇帝在跟自己辩，建这座园算不算违背了自己从前的话。它不像纪功，倒像一份自辩。'},
+    {name:"Thomas Reid", nameZh:'托马斯·里德', country:"United Kingdom", countryZh:'英国',
+      en:"The catalogue calls this 'from the Summer Palace' and says nothing more. The inscription names the Garden of Pure Ripples, the palace burned in 1860. Between that fire and a Christy bequest there is a gap with no names in it — and that gap is the real exhibit here.",
+      zh:'目录写它“出自夏宫”，便不再多说。铭文点明的是清漪园，也就是 1860 年被焚的那座园子。从那场火到 Christy 遗赠之间，是一段没有名字的空白——而这段空白才是真正要看的展品。'}
+  ],
+  [ // Inscribed Oracle Bone
+    {name:"Ravi Menon", nameZh:'拉维·梅农', country:"India", countryZh:'印度',
+      en:"You lean in expecting scratches and find grammar. The columns run in order, the strokes are cut with a single blade, and you can see where a crack was read before the question was written down. It is a conversation with a crack in a bone, held four thousand years ago.",
+      zh:'凑近看本以为只是划痕，结果看到的是语法。刻辞成行，笔画一刀刻成，还能看出先读裂纹、后写问辞的次序。这是四千年前一场与骨上裂纹的对话。'},
+    {name:"Anna Berg", nameZh:'安娜·贝里', country:"Germany", countryZh:'德国',
+      en:"The label says the findspot is unknown, but it was made unknown: dealers hid Anyang behind a false name, Tangyin, to keep their supply quiet. Most catalogues record that silence as a blank. It is not a blank — it is a decision someone took.",
+      zh:'展签说出土地不明，但这个“不明”是被造出来的：古董商为保住货源，用汤阴这个假地名遮住了安阳。多数目录把这份沉默记成一片空白。它不是空白，是有人做过的决定。'}
+  ],
+  [ // Album of 82 Drawings of China
+    {name:"Lucia Ferrante", nameZh:'露琪亚·费兰特', country:"Italy", countryZh:'意大利',
+      en:"The tent is the still point and everyone else is arranged around it: the emperor's chair, the officials in blue, the British party at the right edge, slightly apart. It is a picture of a meeting, painted by the side that had travelled a long way to be in it.",
+      zh:'帐殿是画面的定点，其余一切都围着它排开：皇帝的乘舆、蓝袍的官员、被安排在右缘、略略分开的英方。这是一幅“会面图”，画它的是远道而来的那一方。'},
+    {name:"Zhao Wenjing", nameZh:'赵文静', country:"China", countryZh:'中国',
+      en:"Every caption is in Alexander's English: 'a boat drawn by capstans', 'a mandarin'. The objects are accurate; the naming is not neutral. A shared label would not have to erase his words — it could print them beside a reading made by the people who were drawn.",
+      zh:'每一条题注都是亚历山大的英文：“用绞盘拉上陡坡的船”“一位官员”。画得准确，命名却不中立。共写展签不必抹掉他的原话——可以把原话与被画者自己的读法并排印在一起。'}
   ]
 ];
 const PERSPECTIVES_ZH = [
@@ -614,12 +685,12 @@ const PERSPECTIVES_ZH = [
 const ART_ZH = [
   {
     meta:'唐代 · 约 9 世纪',
-    era:'唐代 · 约 9 世纪', material:'绢本，墨与设色；附丝织飘带与木质幡足构件', dims:'高 172.5 厘米 × 宽 26.6 厘米', reg:'1919,0101,0.120（旧号 Ch.0025）', display:'亚洲部收藏，多次参与敦煌主题国际展览',
-    intro:'画面为立于莲花之上的菩萨，薄绢正反两面皆绘形象，可在仪仗中举持，也可悬挂于佛塔。三角幡头、两条飘带与幡足压板保存完整。它出自莫高窟第 17 窟藏经洞，该窟约 11 世纪初被封闭，1900 年由王圆箓重新发现。',
+    era:'唐代 · 约 9 世纪', material:'绢本，墨与设色；附丝织飘带与木质幡足构件', dims:'高 172.5 厘米 × 宽 26.6 厘米 × 厚 0.7 厘米', reg:'1919,0101,0.120（旧号 Ch.0025）', display:'现未展出；曾借展敦煌主题展览（2016 盖蒂；2017–18 33 号厅）',
+    intro:'画面为立于莲花之上的菩萨，手持插莲的玻璃杯——少见地取背影、侧脸示人，人物下方绘卷草纹。绢本墨与设色，绢质极薄；三角幡头、两条飘带与幡足压板几乎完整保存。它出自莫高窟第 17 窟藏经洞，该窟约 11 世纪初被封闭，1900 年由王圆箓重新发现。',
     source:'资料依据 · 大英博物馆藏品记录 1919,0101,0.120；国际敦煌项目（IDP）写本与图像记录。',
     stages:[
       {title:'敦煌制作 · 第 17 窟', body:'制作地归入敦煌本地或河西画坊与织坊系统，属学界共识性推断；发现地明确：莫高窟第 17 窟（藏经洞），敦煌。窟址封闭、发现经过与编目体系均有考察记录支撑。'},
-      {title:'王圆箓与斯坦因，1907', body:'王圆箓约 1900 年发现藏经洞后，英籍考古学家奥雷尔·斯坦因于 1907 年抵达敦煌，在首批写本与绘画 bundle 中取得此幡。以捐助庙宇名义进行交易的说法仍是学界持续讨论的材料；此幡单独价格无记载。'},
+      {title:'王圆箓与斯坦因，1907', body:'王圆箓约 1900 年发现藏经洞后，英籍考古学家奥雷尔·斯坦因于 1907 年抵达敦煌，在首批写本与绘画捆包中取得此幡。以捐助庙宇名义进行交易的说法仍是学界持续讨论的材料；此幡单独价格无记载。'},
       {title:'跨洲转运与分配', body:'斯坦因采集品按与印度官方的协定在英印之间分配，英国部分于 1907–1919 年间陆续运抵伦敦整理编目。分配批次、装箱清单与转运细节仍需对照 IDP 编目逐项核对。'},
       {title:'1919 年入藏登记', body:'1919 年 1 月以 1919,0101 系列登记入藏大英博物馆，旧号 Ch.0025（千佛洞考察编号）。此后长期作为斯坦因集团核心品类参与研究、出版与国际展览。'}
     ],
@@ -630,14 +701,14 @@ const ART_ZH = [
   },
   {
     meta:'西周早期 · 公元前 11 世纪',
-    era:'西周早期，约公元前 1050–前 1000 年', material:'青铜', dims:'高约 21.6 厘米；径约 42 厘米', reg:'1977,0404.1（亚洲部 OA 系列）', display:'33 号展厅 · 中国与南亚厅，常设展出',
-    intro:'一件盛放黍稷、献祭祖先的青铜食器（簋）。双耳饰兽首与鸟形，腹饰清晰兽面纹与涡纹，四足带兽首，纹饰繁密有序。器底铭文记载周王封康侯于卫、征讨商遗民及周公平定三监之乱，与《史记》等传世文献互证，是推定西周初年年代序列的关键材料之一。',
+    era:'西周早期，约公元前 1050–前 1000 年', material:'青铜', dims:'高 21.6 厘米 × 宽 42 厘米 × 深 26.8 厘米', reg:'1977,0404.1（亚洲部 OA 系列）', display:'33 号展厅第 4b 号展柜，常设展出',
+    intro:'一件盛放黍稷、献祭祖先的青铜食器（簋）。器身呈 S 形深腹，下三分之二满饰密集竖棱纹；双耳作带獠牙、直立犄角的兽首，口中吞鸟，鸟喙自颌下露出。器内铭文由沬司徒疑铸造，记周人攻商、封建康侯于卫（今辉县一带），以及乱平之后赐土之事，是推定西周初年年代序列的关键材料之一。',
     source:'资料依据 · 大英博物馆藏品记录 1977,0404.1；铭文与流传汇总见维基百科“Kang Hou gui”条目。',
     stages:[
       {title:'王畿作坊 · 传闻出土地', body:'铸造地由铭文与器形综合推定为西周初年王畿作坊；出土地仅存传闻——“传出自河南辉县”。学者据铭文推测其原属卫国封地（今辉县一带），属文献推断而非发掘记录。'},
       {title:'器物流入 20 世纪市场', body:'从出土（或流出）到进入市场之间的环节——经手人、时点、是否曾在国内藏家手中递藏——均无公开资料记载。最早可确认的收藏者为英国外交官 Dugald Malcolm；此后器物进入伦敦艺术品市场。'},
       {title:'伦敦市场流转', body:'器物经何种机构、何时、以何价进入英国收藏，未见记载。20 世纪上半叶英国收藏中国青铜器的通行渠道即此类市场网络，此环节标注为存疑缺口。'},
-      {title:'1977 年入藏', body:'1977 年，博物馆以 Brooke Sewell 遗赠基金购入此器，登记号 1977,0404.1，此后列亚洲部常设展出。入藏年份、基金与登记信息均见官方记录，判定为有记载。'}
+      {title:'1977 年入藏', body:'1977 年，博物馆经 Bluett & Sons 购得此器，资金出自 Brooke Sewell 遗赠，登记号 1977,0404.1，此后列亚洲部常设展出。购藏方、基金与登记信息均见官方记录，判定为有记载。'}
     ],
     doubts:['“河南辉县”仅为传闻记载，无档案或发掘记录佐证。','出土（或流出）至 20 世纪市场之间的递藏环节整体缺失（存疑）。','伦敦市场经手商行与交易细节未见记载。','个别铭文释读及其与西周初年史事的对应关系，学界仍在讨论。'],
     perspQ:['辉县传闻的档案线索可以从何处核查？','非科学发掘的器物应如何重建原境？','铭文的哪一种释读应在解读中占优先位置？','拓片与三维扫描的数字共享能为研究提供什么？'],
@@ -646,14 +717,14 @@ const ART_ZH = [
   },
   {
     meta:'5–7 世纪 · 绢本墨笔设色',
-    era:'传统传顾恺之（345–406）；馆方断代约 400–700 年（5–7 世纪）', material:'绢本，墨与设色，手卷；1914 年起分段装裱于板面', dims:'九段 25.0 × 348.5 厘米；侧段 25.0 × 329.0 厘米；佚失题跋 24.8 × 74.0 厘米', reg:'1903,0408,0.1（旧号 Ch.Ptg.1）', display:'91a 展厅因保护每年仅展约六周；33 号厅数字屏常年展示',
+    era:'传统传顾恺之（345–406）；馆方断代约 400–700 年（5–7 世纪）', material:'绢本，墨与设色，手卷；1914–15 年分段装裱于板面', dims:'画心高 24.4 厘米 × 长 343.75 厘米；卷首缂丝包首高 26 厘米；邹一桂山水今另裱', reg:'1903,0408,0.1（旧号 Ch.Ptg.1）', display:'现未展出；仅作短期保护性轮换（最近一次在 91a 厅）',
     intro:'画卷取材西晋张华《女史箴》，现存九段（原十二段）：修容、婕妤挡熊、家庭伦理与山水弓箭等场景。线描被誉为“春蚕吐丝”典范，图文交替是汉代“图佐文传”传统的实物样本。卷面叠压着一部微缩的中国收藏史：宋著录、金明藏印、明代递藏、乾隆“四美”藏、约五十方藏印。',
     source:'资料依据 · 大英博物馆藏品记录 1903,0408,0.1；女史箴图专题展览页；维基百科条目。',
     stages:[
       {title:'制作与摹写 · 三种断代观点', body:'“来源”即制作与摹写之地。画卷传统归名顾恺之，卷上无画家署款；馆方断代为约 400–700 年。学界在南朝晚期摹本与隋唐摹本之间分歧（Wen Fong 说 vs 杨新说）；摹写地点与原本面貌均属开放问题。'},
       {title:'宋至清宫递藏', body:'有记载的链条始于北宋：米芾 1103 年记其在宦官刘有方处；《宣和画谱》1120 年著录顾恺之作品九件；金章宗题签与南宋权相贾似道藏印为实物证据；明代项元汴递藏，卷上留约五十方藏印。乾隆将其列为“四美”之一，加题引首“彤管芳”，钤印三十七方，1746 年重装。“1799 年后仍存清内府”“1870 年慈禧命移殿”标注为假设推断。'},
       {title:'1900 年缺失的转移环节', body:'1900 年八国联军占领北京期间，第 1 孟加拉枪骑队军官 Clarence A. K. Johnson 上尉与此卷相关。资料称他“设法获得”此卷；家族后人称其因护送一位出身高贵的夫人及家人脱险而获赠此卷——该说法迄今未获证实。转移的确切时间、转交人、条件与授权均无档案记载，是链条上最关键的缺口。'},
-      {title:'1903 年自 Johnson 处购入', body:'1903 年大英博物馆自 Johnson 上尉处购入此卷，登记号 1903,0408,0.1。1914–1915 年间分段揭裱、固定于板面；此后完成高精度数字化，限时展出，并在 33 号厅以数字屏常年展示。'}
+      {title:'1903 年自 Johnson 处购入', body:'1903 年 Johnson 携卷至博物馆求鉴定，随后售出，登记号 1903,0408,0.1。1914–1915 年间画卷分段揭裱、固定于板面；此后完成高精度数字化，仅作短期保护性轮换展出。'}
     ],
     doubts:['1900 年转移环节——转交方、条件、授权——均无档案记载（存疑）。','Johnson 家族“护送获赠”说法未获证实，仅存家族口述。','“1870 年移殿”“1799 年后仍存内府”均为假设推断，缺少直接文献。','摹本年代在南朝晚期、隋、唐三说间仍有分歧；1127 年以前流转大体依据推测。'],
     perspQ:['1900 年缺口的档案可能留存于何处？','展期限制与数字访问之间应如何平衡？','解读中如何引入中国研究者的声音？','数字共享与实物返还讨论之间应是什么关系？'],
@@ -662,30 +733,30 @@ const ART_ZH = [
   },
   {
     meta:'元代 · 1351 年纪年',
-    era:'铭文纪年 1351 年 · 景德镇窑', material:'瓷，钴蓝釉下彩，透明釉罩面', dims:'高 63.5 厘米；径 20.7 厘米', reg:'PDF,B.613 / PDF,B.614（一对各一号）', display:'95 号展厅 · 大维德中国陶瓷馆，常设展出',
-    intro:'最负盛名的元青花之一：颈部纪年铭文将成熟青花工艺锚定在 1351 年，推翻了青花始于明代的旧说。颈部饰象耳；器身自口沿至足部分层排布菊花、蕉叶、凤穿莲、云龙赶珠与牡丹缠枝纹，钴蓝色浓。铭文记述信州路玉山县奉圣弟子张文进，为“星源祖殿”打供一对花瓶及香炉；原配香炉今未传世。',
+    era:'铭文纪年 1351 年 · 景德镇窑', material:'瓷，钴蓝釉下彩，透明釉罩面', dims:'高 63.6 厘米；径 22 厘米', reg:'PDF,B.613 / PDF,B.614（一对各一号）', display:'95 号展厅 · 大维德中国陶瓷馆第 1 号展柜',
+    intro:'最负盛名的元青花之一：颈部纪年铭文将成熟青花工艺锚定在 1351 年，推翻了青花仅作外销的旧说。颈部饰象首耳；器身自口沿至足部分层排布菊花、蕉叶、凤穿莲、云龙赶珠与牡丹缠枝纹，钴蓝色浓。铭文记述信州路玉山县奉圣弟子张文进，向星源（今婺源）一座道观敬献香炉一件与花瓶一对；原配香炉今未传世。',
     source:'资料依据 · 大英博物馆藏品记录 PDF,B.613、PDF,B.614；大维德花瓶与大维德基金会维基条目。',
     stages:[
       {title:'1351 年定购与捐赠', body:'1351 年铭文是直接证据：花瓶由奉圣弟子张文进定购并捐赠。窑口说为景德镇；所涉祠庙方位——玉山本地或“星源”婺源一带——存在两种学术释读，均属可讨论之处。'},
       {title:'离庙后的早期流转', body:'两瓶何时、以何种方式离开祠庙，无记载——这是链条上最长的缺口。20 世纪前对分两处：其一 1920 年代归英国藏家 Mountstuart Elphinstone，另一归 Charles E. Russell；Russell 称购自中国藏家吴赖熙，吴氏称得自北京东部一座寺院的僧人，维基百科明确指出此说未能核实，判定为存疑记载。'},
-      {title:'市场重聚，1935', body:'1935 年 Russell 一件出拍卖；珀西瓦尔·大维德爵士（1892–1964）竞得，与 Elphinstone 旧藏一件重聚成对。拍卖记录闭合了这一环节：两瓶经拍卖行与藏家体系完成“市场重聚”，判定为有记载。'},
-      {title:'基金会成立与移交，1950–2025', body:'大维德基金会 1950 年以毕生收藏为基础成立，藏品长期公开展陈。2009 年 4 月 23 日基金会藏品整体进入大英博物馆，列 95 号展厅；2025 年 4 月 2 日器物正式移交博物馆。官网以“One of the David Vases”分别著录两瓶。'}
+      {title:'市场重聚，1935', body:'1935 年 Russell 一件经苏富比出拍卖；珀西瓦尔·大维德爵士（1892–1964）以 360 英镑竞得，与 Elphinstone 旧藏一件重聚成对。拍卖记录闭合了这一环节：两瓶经市场完成“重聚”，判定为有记载。'},
+      {title:'基金会成立与赠予，1950–2024', body:'大维德中国艺术基金会 1950 年成立，藏品自 2009 年起长期借展于大英博物馆，列 95 号展厅。2024 年，基金会理事会将整批藏品赠予博物馆。官网以“One of the David Vases”分别著录两瓶。'}
     ],
     doubts:['1351 年至 1920 年代间六百年流转整体缺环（存疑）。','“北京东部寺院僧人”来源陈述未能核实，仅存转述。','“星源祖殿”方位存在两种学术释读。','原配香炉今未传世，供器组合原貌依铭文与同期器物推演。'],
     perspQ:['六百年缺环可能存在哪些档案可能？','“市场重聚”对器物所有权与解读意味着什么？','民间信仰铭文应如何进入青花名品的历史叙述？','基金会移藏模式对数字共享制度有何设计启示？'],
-    instLabel:'元青花云龙纹象耳大瓶一对，带 1351 年纪年铭文，景德镇窑产。1950 年起归大维德基金会，藏品 2009 年进入大英博物馆；两瓶于 2025 年正式移交（PDF,B.613 / B.614）。',
+    instLabel:'元青花云龙纹象首耳大瓶一对，带 1351 年纪年铭文，景德镇窑产。1950 年起归大维德基金会，2009 年起借展大英博物馆；2024 年由基金会理事会赠予博物馆（PDF,B.613 / B.614）。',
     collLabel:'这对花瓶经市场与基金会接力而来，而非战火劫掠——另一种来历缺口。所有权、解读与数字共享的决策，应在哪些制度主体之间展开？'
   },
   {
     meta:'辽代 · 10–12 世纪',
-    era:'辽 907–1125；近年有 12 世纪后期乃至更晚说（Gillman 中心约 1210；Hsu 1519 说）', material:'陶胎，釉彩多色（三彩）；分块模制并内设铁条支撑', dims:'与真人等身坐像（依官网藏品数据）', reg:'1913,1221.1', display:'亚洲部收藏；同组造像散落全球十余家机构',
-    intro:'易县三彩罗汉组像中的一尊，原组通常认为有十六或十八尊，沿石窟罗汉堂壁面列置，下配镂空须弥山式底座。学界称其为“世界最重要的陶瓷雕塑组像之一”。造像分块模制、内插铁条支掌，两次烧成、多色铅釉；长耳与绿袍遵循早期佛教造像程式，面相、手姿与衣纹却接近真实僧人像。',
+    era:'辽 907–1125；近年有 12 世纪后期乃至更晚说（Gillman 中心约 1210；Hsu 1519 说）', material:'铅釉陶（三彩），分块模制、接胎成型', dims:'高 103 厘米（与真人等身）', reg:'1913,1221.1', display:'33 号展厅开放陈列；同组造像散落全球十余家机构',
+    intro:'易县三彩罗汉组像中的一尊，原组通常认为有十六或十八尊，沿石窟罗汉堂壁面列置，下配正面镂空的座基。学界称其为“世界最重要的陶瓷雕塑组像之一”。造像分块模制、接胎成型，施铜绿、铁棕与奶白铅釉烧成；长耳与绿袍遵循早期佛教造像程式，面相、手姿与衣纹却接近真实僧人像。',
     source:'资料依据 · 大英博物馆藏品记录 1913,1221.1；易县三彩罗汉维基条目。',
     stages:[
       {title:'河北易县洞窟背景', body:'出土地通说为河北易县（易州）山洞群，20 世纪初发现于北京以南河北易县一带洞窟。组像原为罗汉堂列像；1912 年所谓发现地并非原堂，确切洞窟与原始位置为存疑。'},
       {title:'移出洞窟进入市场，1912–13', body:'1912 年，中国古董商、德裔汉学家 Friedrich Perzynski 购得数尊罗汉运往欧洲；1913 年已有两尊在巴黎。其“造访只剩残件洞窟”的叙述近年受到学者质疑，真实描述有所保留地采信。移出过程中的破损（部分仅存头部）记录了危险的运输。Perzynski 经手有记载，目的地、次序与对价为存疑细节。'},
       {title:'经手转运，有记载', body:'博物馆所藏一尊经伦敦商行 S. M. Franck & Co. 购入，官方藏品记录明确记载“Purchased from S M Franck & Co”。其余巴黎、柏林、纽约流转路径另见各馆记录。'},
-      {title:'1913 年 12 月入藏', body:'1913 年 12 月登记入藏，号 1913,1221.1；购藏资金来自国家艺术藏品基金（Art Fund）与政府补助金（Grant-in-aid）。1914 年 5 月馆长 R. L. Hobson 在《伯灵顿杂志》撰文“A New Chinese Masterpiece in the British Museum”予以介绍，一时评轰动。'}
+      {title:'1913 年 12 月入藏', body:'1913 年 12 月登记入藏，号 1913,1221.1；购藏资金来自国家艺术藏品基金（Art Fund）与政府补助金（Grant-in-aid）。1914 年 5 月《伯灵顿杂志》刊出介绍（页 69），引起时评关注。'}
     ],
     doubts:['确切洞窟与“发现地是否原始位置”不明（维基明示 original location unknown）。','移出洞窟的主导者、次序与对价无档案，Perzynski 自述真实性存疑。','断代诸说并存：辽代、12 世纪后期说（Gillman）、1519 年说（Hsu）。','现存约九至十尊的完整清单与各尊损修记录仍待系统核对；窑口（通说龙泉务窑）依料化学比对推定，属假设推断。'],
     perspQ:['原组的全球完整清单应如何建档？','虚拟团聚与实物返还讨论是什么关系？','原型罗汉是否可考为某一具体僧人？','破损与修复史如何在借展记录中透明呈现？'],
@@ -694,19 +765,70 @@ const ART_ZH = [
   },
   {
     meta:'唐代 · 8 世纪前期',
-    era:'唐代，8 世纪前期；以刘廷荀墓纪年 728 年为制作年代记录', material:'陶胎三彩（铜绿、铁棕与奶白釉）', dims:'高约 86.3 厘米（据馆藏尺寸转录，以官网为准）', reg:'1936,1012.228', display:'33 号厅常设展出，为该厅唐代明器组合核心展品之一',
-    intro:'一尊昂首直立的双峰骆驼，鞍上满载成卷丝绸与折叠织物，旁有兽面驮囊。三彩以铜氧化物成绿、铁氧化物成棕，配合奶白釉面，烧成约 750–800°C；大件器身分段模塑后以泥浆黏接。它属于十三件一组的墓俑（五对加三件），墓主通说为唐代将军与枢密重臣刘廷荀，卒于 728 年。',
+    era:'唐代，8 世纪前期；以刘廷荀墓纪年 728 年为制作年代记录', material:'陶胎三彩（铜绿、铁棕与奶白釉）', dims:'高 82.4 厘米 × 宽 68.3 厘米 × 深 28.8 厘米', reg:'1936,1012.228', display:'33 号展厅第 31 号展柜',
+    intro:'一尊昂首直立的双峰骆驼，鞍上满载成卷丝绸与折叠织物，两侧驮囊各饰兽面；鞍侧悬挂中亚或西亚式样的胡瓶与小壶，另系一只鸟与一块肋肉。三彩以铜氧化物成绿、铁氧化物成棕，配奶白釉烧成；大件器身分段模塑后以泥浆黏接。它属于十三件一组的墓俑（五对加三件），墓主通说为唐代将军刘廷荀，卒于 728 年。',
     source:'资料依据 · 大英博物馆藏品记录 1936,1012.228；刘廷荀墓唐三彩俑维基条目。',
     stages:[
       {title:'洛阳窑口 · 传闻墓葬', body:'制作地记为洛阳一带三彩窑口（通说，属推断）；出土地官网记为洛阳，并标注“传出自刘廷荀将军墓”。“传为”二字说明墓葬归属是传闻性记载；俑群与墓俑的关联依赖一份下落不明的拓片。洛阳城为有记载，刘廷荀墓归属为存疑推断。'},
       {title:'墓内到市场', body:'俑群在 20 世纪早期以“早期二十世纪流出”的品类出现。从墓葬出土（或被盗）到进入古董市场之间的时点、经手人与途径，无公开档案记载，属存疑缺口，也是重建墓葬原境需要追问的起点。'},
-      {title:'进入收藏体系', body:'俑群先入英国藏家 George Eumorfopoulos（1863–1939）收藏，后转入机构视野。《泰晤士报》1935 年 1 月 28 日报道：Eumorfopoulos 以低于市价条件将其庞大藏品让予大英博物馆与维多利亚和艾尔伯特博物馆联合收藏。'},
+      {title:'进入收藏体系', body:'俑群先入英国藏家 George Eumorfopoulos（1863–1939）收藏，后转入机构视野。1935 年 1 月，大英博物馆与维多利亚和艾尔伯特博物馆联合购藏的消息公布，国家艺术藏品基金（NACF）参与支持，价格远低于市价。'},
       {title:'1936 年入藏登记', body:'此俑 1935–36 年购自 Eumorfopoulos，1936 年 10 月以 1936,1012 系列登记，号 1936,1012.228；同组十三件以相近编号并列登记。俑群自此成为中国厅常设组合，并被 BBC《百件文物中的世界史》列为第 55 件。'}
     ],
     doubts:['墓葬归属依赖一份下落不明的墓志拓片（维基明示 whereabouts unknown）。','墓内到市场的流转环节无档案记载（存疑）。','“十三件同出一墓”的完整性依 Hobson 1921 年转述，无独立发掘记录。','刘廷荀生平细节以拓片译文为源，拓片本身不可核实。'],
     perspQ:['墓志拓片与早期贸易档案可以从何处核查？','丝路叙事应如何做当代解读？','源文化语境复原与丧葬展示之间的边界在哪里？','墓主本人的声音应如何与骆驼形象并列呈现？'],
     instLabel:'三彩釉陶载丝双峰骆驼俑，属刘廷荀（卒于 728 年）墓俑组。1935–36 年购自 George Eumorfopoulos，1936 年登记入藏（1936,1012.228）。',
     collLabel:'骆驼驮着可见的丝路丝绸，墓葬与墓主却依托一份下落不明的拓片。在把它读作直接的墓葬记录之前，未来访客应当了解哪些不确定性？'
+  },
+  {
+    meta:'清代乾隆 · 1764 年纪年',
+    era:'清乾隆时期 · 四壁铭文纪年 1764 年（乾隆甲申）', material:'青玉雕刻，附丝质穗饰', dims:'高 10 厘米 × 宽 12.8 厘米 × 深 12.8 厘米', reg:'As.3572（旧藏编号 Christy 3572；另编号 OA+.958）', display:'33 号展厅第 26 号展柜',
+    intro:'方形御玺，上承蹲踞龙钮，淡青玉雕成，附丝穗。印台四壁刻乾隆御制《万寿山清漪园记》，纪年乾隆甲申（1764）春；印面为“万寿山清漪园”——即 1750 年始建、1888 年改名颐和园的清代皇家园林。馆方出土地字段记为“Summer Palace (Beijing)”。铭文难得地自陈其过：皇帝承认建园与自己此前“不肯舍此重费民力建园囿”的话相悖。',
+    source:'资料依据 · 大英博物馆藏品记录 As.3572（四壁铭文、尺寸、Christy 旧签）；Zhang、Christou、Mullagh《EVA London 2026》论文对该记录叙事框架的分析。',
+    stages:[
+      {title:'内府玉作 · 1764', body:'四壁铭文纪年乾隆甲申春，明载园名；馆方记录制作地为 China、制作年代 1764 年。原属清宫收藏体系，出土地字段记为“Summer Palace (Beijing)”。铭文把这座“夏宫”精确指认为万寿山清漪园——1860 年被焚、1888 年重建后改称颐和园。'},
+      {title:'1860 年 10 月离园', body:'1860 年 10 月英法联军劫掠并焚毁清廷西郊诸园，是学界与公众均有充分记载的史事；但此玺本身何时、经何人、以何种方式离开园林，无公开记录。记录的这处沉默，正是本条目讨论的核心。'},
+      {title:'自北京至伦敦收藏', body:'从园林到 Christy 收藏之间，经手商、路线、时间与价格均无记载。关于清廷西郊园林流散文物的研究（Tythacott；Pearce 2018）指出，这类器物的获取史长期停留在专门出版物中，迟迟未进入面向公众的藏品记录。'},
+      {title:'Christy 遗赠 · 1865–66 登记', body:'馆方记录入藏名称为 Henry Christy 遗赠，旧编号 Christy 3572；旧签写有“Imperial seal ... from the Summer Palace at Pekin with a poem of the emperor Keew-lung”。遗赠与登记环节有据；Christy 如何得到此玺，则无记载。'}
+    ],
+    doubts:['此玺 1860 年自身的离园经过无档案记载，尽管劫掠事件本身确凿。','Henry Christy 的获取途径无记载；遗赠只固定了它进入博物馆的那一刻。','出土地字段“Summer Palace (Beijing)”须与铭文对读：铭文所指为清漪园（颐和园前身），并非圆明园。','印面释读依馆方转写（Wanshoushan Qingyiyuan）；四壁长铭的完整学术整理本尚待刊布。'],
+    structure:[['龙钮','圆雕蹲龙盘踞印台之上，龙身与印体连为一体。'],['方形印台与玉色','淡青玉的色泽与半透感，是乾隆朝宫廷玉作的标志。'],['丝穗','系于钮上的橙黄丝穗，保存至今。'],['印面与纪年铭文','四壁 1764 年长铭与印面玺文，是器物对自身的陈述。']],
+    perspQ:['1860 年缺页的档案线索应当从何处查起？','藏品记录应以器物之美开篇，还是以它如何离园开篇？','乾隆铭文由谁释读，释读成果又由谁发布？','玺文的合作整理本可以是什么样子？'],
+    instLabel:'方形青玉龙钮御玺，四壁刻乾隆《万寿山清漪园记》，纪年 1764 年；印面为“万寿山清漪园”。Henry Christy 遗赠，编号 As.3572。',
+    collLabel:'这方玺自带皇帝对园林的自述，却对自身如何离园一字未留。展签应当先读哪一段？'
+  },
+  {
+    meta:'商代晚期 · 约前 1200–前 1050 年',
+    era:'商代晚期，约公元前 1200–前 1050 年', material:'骨（牛肩胛骨）', dims:'长 21.6 厘米 × 宽 10 厘米 × 厚 2.6 厘米', reg:'1911,1111.2', display:'现未展出；亚洲部收藏',
+    intro:'一片经修治的牛肩胛骨：背面钻凿出规整的槽穴，灼烧后正面爆出裂纹，贞人据裂纹判读吉凶，并把问辞——有时连同结果——契刻于骨面。馆方记录极简（“甲骨，以骨制成”），断代约前 1200–前 1050 年。甲骨文是迄今所知最早的成体系汉字记录，却直到 1899 年才被认出；在那之前，安阳一带出土的刻骨被当作“龙骨”磨粉入药。',
+    source:'资料依据 · 大英博物馆藏品记录 1911,1111.2；维基百科“甲骨”条目（1899 年辨识、市场兴起、外流数字）。',
+    stages:[
+      {title:'安阳为推断 · 记录仅作 China', body:'学界通说将甲骨埋藏地指向殷墟（今河南安阳小屯一带，商代末都）；1908 年罗振玉据市场上已流通的器物考订出此说。本件记录仅有“Found/Acquired: China”，无具体遗址与层位。'},
+      {title:'1899 年之后的市场', body:'1899 年王懿荣认出刻痕为古文字后，甲骨价格迅速攀升。古董商为保护货源而隐瞒真实出土地，一度谎称出自河南汤阴；数十年无序盗掘持续为市场供货。这一“刻意遮蔽”本身有明确记载——此处的缺页是被做出来的，而不只是丢失的。'},
+      {title:'经古董商与传教士网络外流', body:'1900 年代起，甲骨经古董商与传教士网络大量流出：方法敛（Frank H. Chalfant）1903–1908 年间经手约 803 片，明义士（James Mellon Menzies）私人收藏逾 35,000 片。总体外流史有据；本件自身的路径无记载。'},
+      {title:'1911 年 Julius Spier 捐赠', body:'1911 年以 1911,1111 系列登记，馆方记录入藏名称为 Julius Spier 捐赠。年份与捐赠人有据；价格、捐赠背后的卖家，以及自安阳到伦敦的路径均无记载。馆内另藏一批以 Franks 编号登记的甲骨，入藏机制不同。'}
+    ],
+    doubts:['记录中的出土地只有“China”；“安阳”是由整个甲骨群推定的，并非此骨自身的证据。','1911 年之前，此片如何从古董商手中转到 Julius Spier，无任何记载。','Franks 编号系列甲骨入藏机制不同，仍需专项核查。','卜辞释读与缀合由专门学者完成，各家读法有别，同一版骨的残片可能分藏数处。','1899 年之前被磨作药材的甲骨数量，根本无从统计。'],
+    structure:[['钻凿槽穴','背面钻、凿出的槽穴，决定灼烧时裂纹的走向。'],['灼痕与兆纹','正面的裂纹即“兆”，贞人据此判吉凶，问辞刻于其旁。'],['契刻辞例','数行刻辞，部分为事后追刻的应验记录。'],['“龙骨”药材史','同一片骨面，曾经是可以磨成粉末的药材。']],
+    perspQ:['出土地被刻意隐瞒，会如何改变藏品记录能够主张的内容？','一部仍在跨馆缀合中的文本，释读应由谁发布？','甲骨入药造成的损失，应作为器物的一部分呈现，还是并列一旁？','共享的卜辞数据库，会如何改变“单一收藏机构”这一前提？'],
+    instLabel:'商代刻辞甲骨（牛肩胛骨），约前 1200–前 1050 年。Julius Spier 捐赠，1911 年登记入藏（1911,1111.2）；记录出土地仅作 China。',
+    collLabel:'这片骨被挖出来是为了卖，卖时用了假地名，直到 1899 年才被认出是文字。展签该讲文字，还是该讲那场隐瞒？'
+  },
+  {
+    meta:'1793–1796 · 水彩、墨与石墨',
+    era:'1793–1794 随团写生；1795–1796 于伦敦整理重绘', material:'纸本水彩、墨与石墨', dims:'画册封面高 44.3 厘米；画心约 21 × 29.6 厘米', reg:'1865,0520.193–.245（画册 82 张）；相关觐见图 1872,0210.4', display:'印刷与图画部收藏；现未展出',
+    intro:'威廉·亚历山大（1767–1816）以随团画师身份参加马戛尔尼使团——英国派往清廷的第一个官方使团——1793 至 1794 年间在热河、北京与运河沿线一路写生，归国后把速写整理重绘为水彩，供版画出版。这册 82 张的画稿即那次工程的产物：运河陡坡与绞盘、船只、服饰、寺庙、市井行业、丧葬。这些图像塑造了此后一个世纪英国对中国的想象；1808 年，亚历山大出任大英博物馆印刷与图画部首任部长。',
+    source:'资料依据 · 大英博物馆藏品记录 1865,0520.194、1872,0210.4；Yushu（2019）《威廉·亚历山大的清代中国图像》；布莱顿博物馆研究文章。',
+    stages:[
+      {title:'使团沿途写生，1793–94', body:'亚历山大随使团自澳门北上北京，1793 年 9 月赴热河觐见，随后沿运河南下。画册各页保留他本人的英文题注；行程另见斯当东 1797 年官方纪事。'},
+      {title:'作者自存、重绘与出版', body:'画稿长期由亚历山大本人保存，并据以重绘水彩、供应版画出版。从作者之手到 1865 年画册，两端均有记载；1796 至 1865 年之间的保存与递藏细节，以及中间是否另有藏家，均无记载。'},
+      {title:'1865 年购自 Charles Burney 牧师', body:'1865 年博物馆自 Charles Burney 牧师处购入画册，登记另记 Charles Parr Burney 为前藏家。相关觐见水彩于 1872 年入藏，购自 William Benoni White。买卖双方有据；价格不在公开记录中。'},
+      {title:'1865 与 1872 两次登记', body:'画册以 1865,0520.193–.245 登记，82 页编号相连；觐见场景为 1872,0210.4。两个登记系列均与官方藏品页互证。'}
+    ],
+    doubts:['1865 年的成交价格与 Burney 出售的具体条件未公布。','画册如何从亚历山大转入 Burney 家族，公开记录未载。','部分图版是归国后重绘的水彩而非现场速写，两者比例仍在核对。','所有题注均为亚历山大本人所写，地名与人名出自使团视角。'],
+    structure:[['觐见场景','乾隆乘舆赴热河帐殿，英方使团列于右侧。'],['运河与舟楫图版','运河陡坡、绞盘与货船的运作细节。'],['服饰、行业与寺庙','以“类型”方式记录的人物、职业与建筑。'],['题注层','亚历山大的英文原题，与源文化视角的重新校读并置。']],
+    perspQ:['今天谁有权为这些图像重新命名与注解？','图像档案是否也是一种收藏，是否同样需要来历说明？','在亚历山大的题注旁加上中文校读，会改变画面什么？','博物馆应如何呈现一份由“观看者”而非“被观看者”制作的档案？'],
+    instLabel:'威廉·亚历山大绘中国题材画册，纸本水彩、墨与石墨，1793–1796 年使团期间及归国后所作，共 82 张。1865 年购自 Charles Burney 牧师（1865,0520.193–.245）。',
+    collLabel:'这里没有一样东西是被抢来的：只是一个人被允许观看，然后画了下来。这册画稿因此清白吗，还是问题只是换成了——谁握着那支笔？'
   }
 ];
 
@@ -729,13 +851,11 @@ function renderReusable(){
     </button>`;
   }).join('');
 
-  const cols=[[],[],[],[],[]];
-  GRID_TILES.forEach((t,i)=>cols[i%5].push(t));
-  const tile=t=>`
-    <button class="js-button js-grid-tile w-[125px] h-[125px] rounded-[2px] overflow-hidden ${t.img?'':'bg-sand'}" ${t.index!=null?`data-goto="detail" data-index="${t.index}"`:''}>
-      ${t.img?`<img src="${t.img}" alt="" class="w-full h-full object-cover">`:''}
+  const tile=idx=>`
+    <button class="js-button js-grid-tile w-[125px] h-[125px] rounded-[2px] overflow-hidden" data-goto="detail" data-index="${idx}">
+      <img src="${ARTIFACTS[idx].img}" alt="${ARTIFACTS[idx].en}" class="w-full h-full object-cover">
     </button>`;
-  document.getElementById('browseGrid').innerHTML = cols.map((col,ci)=>`
+  document.getElementById('browseGrid').innerHTML = GRID_COLUMNS.map((col,ci)=>`
     <div class="flex flex-col gap-y-[21px] ${ci%2?'mt-[63px]':''}">${col.map(tile).join('')}</div>`).join('');
 }
 
